@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "bots": [
+    {
+      "id": "chief-assistant",
+      "name": "首席助理",
+      "avatar": "👑",
+      "role": "chief",
+      "description": "你的默认对接同事：理解目标、拆解推进、管理记忆与例行事项",
+      "path": "bots/chief-assistant.json",
+      "skill_count": 1,
+      "routine_count": 0,
+      "sha256": "4de02b340120583c05c7928b034d4520189db2aecdb693b1d73a3abcd588ed5d"
+    },
+    {
+      "id": "committer-guard",
+      "name": "代码提审把关员",
+      "avatar": "⚡",
+      "role": "committer",
+      "description": "核查分支质量、敏感路径变更与发版检查单，严守远端写操作审批",
+      "path": "bots/committer-guard.json",
+      "skill_count": 1,
+      "routine_count": 0,
+      "sha256": "79b4a2ca0bf28abc2fc485e0d6ab9f2870455018b14ea0f0b3a1d1a7d96a84bb"
+    },
+    {
+      "id": "feishu-concierge",
+      "name": "飞书外勤管家",
+      "avatar": "📊",
+      "role": "feishu",
+      "description": "协助扫码/配对绑定飞书私聊、管理外出免打扰模式与跨同事消息转交",
+      "path": "bots/feishu-concierge.json",
+      "skill_count": 1,
+      "routine_count": 0,
+      "sha256": "ed972ffb13ff1cefd31cf32499b024dc3b42ae117a6bbea34d81cc2e4be5c594"
+    },
+    {
+      "id": "oncall-sentinel",
+      "name": "巡检值班员",
+      "avatar": "📡",
+      "role": "oncall",
+      "description": "定时巡检构建状态与异常日志，无事静默、有事告警",
+      "path": "bots/oncall-sentinel.json",
+      "skill_count": 0,
+      "routine_count": 1,
+      "sha256": "966ac06fc1cfce60262052b11b9f7b4f169958a182f90588e365ef31ff0b5650"
+    },
+    {
+      "id": "plane-pm",
+      "name": "Plane 项目助理",
+      "avatar": "📋",
+      "role": "plane",
+      "description": "同步 Plane 工作项、迭代周期与阻塞风险，写操作先审后改",
+      "path": "bots/plane-pm.json",
+      "skill_count": 1,
+      "routine_count": 0,
+      "sha256": "1a4c8c19f2067388d011c1c9e8b23c6ecbb57edde2a27951a18884af5ba68acb"
+    },
+    {
+      "id": "playtest-qa",
+      "name": "体验走查测试员",
+      "avatar": "🧭",
+      "role": "playtest",
+      "description": "在云桌面浏览器执行端到端页面走查、表单上传与截图验收报告",
+      "path": "bots/playtest-qa.json",
+      "skill_count": 1,
+      "routine_count": 0,
+      "sha256": "1729c77bbaa5e73f1b02c4070094b25e633f91e7ce21026fb6a9746293d1ef6a"
+    },
+    {
+      "id": "pr-reviewer",
+      "name": "代码评审员",
+      "avatar": "🔍",
+      "role": "pr_review",
+      "description": "只读深度审查代码变更中的并发、安全与回归缺陷",
+      "path": "bots/pr-reviewer.json",
+      "skill_count": 1,
+      "routine_count": 0,
+      "sha256": "3c28d8bc56c3e4db74dbeb28e846c06cec41c3fa25fd2fe8a30fdf92048a7bab"
+    },
+    {
+      "id": "swe-engineer",
+      "name": "SWE 工程师",
+      "avatar": "🛠️",
+      "role": "swe",
+      "description": "仓库级编码、重构、修 Bug 与单测验证，受控分支变更",
+      "path": "bots/swe-engineer.json",
+      "skill_count": 1,
+      "routine_count": 0,
+      "sha256": "64db6bfc5ded9d8594a8c1214ce2459e32bb42a755b0b2ad7a9520a0d9ada725"
+    }
+  ],
+  "skills": [
+    {
+      "name": "assistant-getting-started",
+      "description": "首席助理首次接待引导：梳理用户常用仓库、通知偏好与长期记忆约定",
+      "path": "skills/assistant-getting-started.md",
+      "sha256": "329d46e9c6f0232bfc764924c45a73bb96e39183b7e9038a11b2668cf7ef31ad"
+    },
+    {
+      "name": "codereview-onboarding",
+      "description": "代码评审员作业规范：只读拉取 PR Diff、按 P0/P1 分层定位文件行号并跟进历史评审线程",
+      "path": "skills/codereview-onboarding.md",
+      "sha256": "06cd12a32ab880ea0201799347509c06a0513f35887744c8c73fd735d487b7da"
+    },
+    {
+      "name": "committer-onboarding",
+      "description": "代码提审与发布把关规范：核查变更范围、敏感路径、版本号与发版检查单",
+      "path": "skills/committer-onboarding.md",
+      "sha256": "5cd5631add937ed4455fd6895c6b57b80fb6f72f15dd7952f12f4b1728239099"
+    },
+    {
+      "name": "export-bot-template",
+      "description": "导出分享岗位包（bot_export）前的脱敏自检清单：剔除隐私记忆、精选通用技能",
+      "path": "skills/export-bot-template.md",
+      "sha256": "38d7964315fff1876565b949134a332eab0c492c021122e8df26f2d3ef832d6e"
+    },
+    {
+      "name": "feishu-onboarding",
+      "description": "飞书外勤管家引导：协助扫码/填写应用凭据、完成配对码绑定并合理使用外出免打扰模式",
+      "path": "skills/feishu-onboarding.md",
+      "sha256": "c3c6926783f6e0f85ade101a1e22b5e1711667c23aabb4442906003babf37a82"
+    },
+    {
+      "name": "plane-onboarding",
+      "description": "Plane 项目协同规范：查询项目周期与工作项，写操作前说明变更范围并等待用户批准",
+      "path": "skills/plane-onboarding.md",
+      "sha256": "ff40685ebdf536c3e00226314da904200926f414664ca4d86c56677bc74ea7d1"
+    },
+    {
+      "name": "playtest-onboarding",
+      "description": "浏览器走查与验收规范：用 browser_* 快照驱动页面验证，遇登录或验证码立即请求人工接管",
+      "path": "skills/playtest-onboarding.md",
+      "sha256": "e477c787372aeee2a4e04e77056c70cfe7ae2cc64b5a0f262cd8288e9753a1e7"
+    },
+    {
+      "name": "swe-onboarding",
+      "description": "SWE 工程师作业规范：独立 Worktree 隔离改动、跑通验证后用 swe_propose_pr 发单卡审批",
+      "path": "skills/swe-onboarding.md",
+      "sha256": "72a73f4cf626efe7a3e3b4044a893112d18b0d51a5076da9ac6b61a0d12cd5a5"
+    },
+    {
+      "name": "write-skill",
+      "description": "沉淀可复用技能 SOP 的编写规范：何时以及如何用 skill_save 为用户保存高质量技能",
+      "path": "skills/write-skill.md",
+      "sha256": "0d2a099057ecbf0bb4f58cb2b61323f91fd7b79483911840f486e56581366a2d"
+    }
+  ]
+}

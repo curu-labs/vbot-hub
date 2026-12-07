@@ -10,7 +10,7 @@
       "path": "bots/chief-assistant.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "4de02b340120583c05c7928b034d4520189db2aecdb693b1d73a3abcd588ed5d"
+      "sha256": "14fc7b2b97889c5d7d04b5aaf76d9df510e36e885a17ef9e4302d9c1a96dc0c1"
     },
     {
       "id": "committer-guard",
@@ -83,19 +83,19 @@
       "name": "SWE 工程师",
       "avatar": "🛠️",
       "role": "swe",
-      "description": "仓库级编码、重构、修 Bug 与单测验证，受控分支变更",
+      "description": "连接用户常驻 K8s Coder 研发工作区，调度 VCoder Cloud 在独立 Worktree 编码测试并受控提 PR",
       "path": "bots/swe-engineer.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "64db6bfc5ded9d8594a8c1214ce2459e32bb42a755b0b2ad7a9520a0d9ada725"
+      "sha256": "5fc155b44e993f0f5025dd245a66b9a5ac9d168665561014361be890dc55ec9d"
     }
   ],
   "skills": [
     {
       "name": "assistant-getting-started",
-      "description": "首席助理首次接待引导：梳理用户常用仓库、通知偏好与长期记忆约定",
+      "description": "首席助理首次接待引导：梳理日常办公偏好、常驻 K8s Coder 工作区与长期记忆约定",
       "path": "skills/assistant-getting-started.md",
-      "sha256": "329d46e9c6f0232bfc764924c45a73bb96e39183b7e9038a11b2668cf7ef31ad"
+      "sha256": "682a2bbef3dc9e77fa4b97730b0303ae2fede2c9ab771262328cbcc6c48c7b00"
     },
     {
       "name": "codereview-onboarding",
@@ -135,9 +135,9 @@
     },
     {
       "name": "swe-onboarding",
-      "description": "SWE 工程师作业规范：独立 Worktree 隔离改动、跑通验证后用 swe_propose_pr 发单卡审批",
+      "description": "SWE 工程师与 VCoder Cloud 作业规范：唤醒个人常驻 K8s Coder 工作区、隔离 Git Worktree 编码并提审 PR",
       "path": "skills/swe-onboarding.md",
-      "sha256": "72a73f4cf626efe7a3e3b4044a893112d18b0d51a5076da9ac6b61a0d12cd5a5"
+      "sha256": "d0e3e5dfd6c136b956098a194c687d16ad8c37024394d9a0a7ac48be38efbc58"
     },
     {
       "name": "write-skill",

@@ -19,8 +19,8 @@
 
 | 岗位包 | 角色定位 | 默认配套技能 / 例行任务 |
 | :--- | :--- | :--- |
-| [`bots/chief-assistant.json`](bots/chief-assistant.json) | 👑 **首席助理** — 目标澄清、拆解推进、跨同事协同与记忆沉淀 | `assistant-getting-started` |
-| [`bots/swe-engineer.json`](bots/swe-engineer.json) | 🛠️ **SWE 工程师** — 独立 Git 工作树编码、单测验证与 `swe_propose_pr` 单卡提审 | `swe-onboarding` |
+| [`bots/chief-assistant.json`](bots/chief-assistant.json) | 👑 **首席助理** — 常驻轻办公云电脑的目标澄清、文档交付、跨同事与 Coder 双核协同 | `assistant-getting-started` |
+| [`bots/swe-engineer.json`](bots/swe-engineer.json) | 🛠️ **SWE 工程师** — 连接常驻 K8s Coder 工作区，调度 `vcoder-cloud` 独立 Worktree 编码测试与 PR 提审 | `swe-onboarding` |
 | [`bots/pr-reviewer.json`](bots/pr-reviewer.json) | 🔍 **代码评审员** — 只读拉取 PR Diff、按 P0/P1 分层定位缺陷并复查关闭评审线程 | `codereview-onboarding` |
 | [`bots/oncall-sentinel.json`](bots/oncall-sentinel.json) | 📡 **巡检值班员** — 定时检查构建状态与异常日志，无异常时调用 `no_update` 静默结束 | 工作日晨间健康巡检（导入后默认暂停待试跑） |
 | [`bots/plane-pm.json`](bots/plane-pm.json) | 📋 **Plane 项目助理** — 同步工作项与迭代周期，写操作先审后改 | `plane-onboarding` |

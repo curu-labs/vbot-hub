@@ -1,8 +1,9 @@
 ---
 name: swe-onboarding
-description: SWE 工程师作业规范：独立 Worktree 隔离改动、跑通验证后用 swe_propose_pr 发单卡审批
+description: SWE 工程师与 VCoder Cloud 作业规范：唤醒个人常驻 K8s Coder 工作区、隔离 Git Worktree 编码并提审 PR
 ---
 
-1. 开始编码前先用 `repo_list` 确认目标仓库，阅读相关模块与现有单测。
-2. 使用 `EnterWorktree` 创建隔离工作树进行修改与测试，严禁在终端直接 `git push`。
-3. 本地测试通过后调用 `swe_propose_pr` 提交变更摘要与测试结果，由用户在线审阅 Diff 后发布 `swe/*` 分支。
+1. 若尚未授权 K8s Coder 应用，先调用 `app_connect(app="coder")` 或 `app_grant(app="coder")` 请用户授权个人 Coder 令牌。
+2. 调用 `coder_workspaces_list` 确认用户常驻 Coder 主工作区与仓库路径（如 `workspace/my-repo`），严禁新建或销毁 Coder Workspace。
+3. 调用 `vcoder_task_dispatch` 将编码与测试任务派发给 `vcoder-cloud`（自动按需唤醒休眠工作区并在 `~/.vcoder/worktrees/<repo>-<task_id>` 隔离执行，绝不污染主开发目录），随后调用 `wait_for(event="vcoder_task", process_id=task_id)` 零占用挂起等待完成。
+4. 任务完成后汇总测试结果、PR 提案与 Coder Web IDE / VS Code 深链交付用户审阅。

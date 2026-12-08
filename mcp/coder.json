@@ -1,0 +1,13 @@
+{
+  "app_id": "builtin-coder",
+  "slug": "coder",
+  "title": "K8s Coder",
+  "description": "连接个人常驻 K8s Coder 远程研发工作区，供办公同事向 VCoder Cloud 派发独立 Git Worktree 编程任务并一键跳转 Web IDE",
+  "kind": "coder",
+  "auth_type": "token",
+  "endpoint_url": "https://coder.example.com",
+  "token_header": "Coder-Session-Token",
+  "token_prefix": "",
+  "token_hint": "在 Coder → Account → Tokens 创建个人访问令牌粘贴至此（遵循 Coder 自身权限与配额）",
+  "enabled": true
+}

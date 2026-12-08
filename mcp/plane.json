@@ -1,0 +1,13 @@
+{
+  "app_id": "builtin-plane",
+  "slug": "plane",
+  "title": "Plane",
+  "description": "管理 Plane 项目、工作项、迭代周期与模块，写操作默认需用户审批确认",
+  "kind": "mcp_http",
+  "auth_type": "token",
+  "endpoint_url": "https://mcp.plane.so/http/mcp",
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "token_hint": "在 Plane → 个人设置 → API 令牌 → 创建个人访问令牌粘贴至此",
+  "enabled": true
+}

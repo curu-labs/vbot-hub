@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Validates `bots/*.json` (`vcoderbot.grok/1`) and `skills/*.md`, scans for accidental secrets,
- * and generates or verifies `catalog.json`.
+ * Validates `bots/*.json` (`vcoderbot.grok/1`), `skills/*.md`, and `mcp/*.json` (declarative App/MCP catalog),
+ * scans for accidental secrets, and generates or verifies `catalog.json`.
  *
  * Usage:
  *   node scripts/validate.mjs          # Validate all entries and write catalog.json
@@ -15,10 +15,14 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BOTS_DIR = path.join(ROOT, "bots");
 const SKILLS_DIR = path.join(ROOT, "skills");
+const MCP_DIR = path.join(ROOT, "mcp");
 const CATALOG_PATH = path.join(ROOT, "catalog.json");
 
-const SKILL_NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const SECRET_RE = /\b(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,})\b/;
+const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const SECRET_RE = /\b(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|PMAK-[A-Za-z0-9-]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,})\b/;
+
+const VALID_MCP_KINDS = new Set(["github", "gitea", "coder", "mcp_http"]);
+const VALID_AUTH_TYPES = new Set(["token", "oauth", "none"]);
 
 const MAX_SKILL_NAME_BYTES = 64;
 const MAX_SKILL_DESC_BYTES = 1024;
@@ -55,7 +59,7 @@ function parseSkillMarkdown(raw, fileLabel) {
     if (k === "description") description = v.replace(/\s+/g, " ").trim();
   }
   const body = after.trim();
-  if (!name || Buffer.byteLength(name) > MAX_SKILL_NAME_BYTES || !SKILL_NAME_RE.test(name)) {
+  if (!name || Buffer.byteLength(name) > MAX_SKILL_NAME_BYTES || !SLUG_RE.test(name)) {
     throw new Error(`${fileLabel}: invalid skill name '${name}'`);
   }
   if (!description || Buffer.byteLength(description) > MAX_SKILL_DESC_BYTES) {
@@ -93,7 +97,7 @@ function validateBotSpec(raw, fileLabel) {
     throw new Error(`${fileLabel}: 'skills' and 'routines' must be arrays`);
   }
   const id = path.basename(fileLabel, ".json");
-  if (!SKILL_NAME_RE.test(id)) {
+  if (!SLUG_RE.test(id)) {
     throw new Error(`${fileLabel}: filename slug '${id}' must be lowercase kebab-case`);
   }
   return {
@@ -105,6 +109,41 @@ function validateBotSpec(raw, fileLabel) {
     path: `bots/${id}.json`,
     skill_count: spec.skills.length,
     routine_count: spec.routines.length,
+    sha256: sha256(raw),
+  };
+}
+
+function validateMcpCatalogEntry(raw, fileLabel) {
+  if (SECRET_RE.test(raw)) {
+    throw new Error(`${fileLabel}: potential credential/token pattern detected`);
+  }
+  const app = JSON.parse(raw);
+  const slug = path.basename(fileLabel, ".json");
+  if (!SLUG_RE.test(slug) || app.slug !== slug) {
+    throw new Error(`${fileLabel}: 'slug' (${app.slug}) must match lowercase kebab-case filename '${slug}'`);
+  }
+  if (!app.app_id || !app.title || !app.description || !app.endpoint_url) {
+    throw new Error(`${fileLabel}: 'app_id', 'title', 'description', and 'endpoint_url' are required`);
+  }
+  if (!VALID_MCP_KINDS.has(app.kind)) {
+    throw new Error(`${fileLabel}: unsupported kind '${app.kind}'`);
+  }
+  if (!VALID_AUTH_TYPES.has(app.auth_type)) {
+    throw new Error(`${fileLabel}: unsupported auth_type '${app.auth_type}'`);
+  }
+  if (app.oauth_client_secret) {
+    throw new Error(`${fileLabel}: public catalog JSON must never embed 'oauth_client_secret'`);
+  }
+  new URL(app.endpoint_url);
+  return {
+    app_id: app.app_id,
+    slug: app.slug,
+    title: app.title,
+    description: app.description,
+    kind: app.kind,
+    auth_type: app.auth_type,
+    endpoint_url: app.endpoint_url,
+    path: `mcp/${slug}.json`,
     sha256: sha256(raw),
   };
 }
@@ -121,7 +160,12 @@ const skills = skillFiles.map((f) => {
 const botFiles = fs.readdirSync(BOTS_DIR).filter((f) => f.endsWith(".json")).sort();
 const bots = botFiles.map((f) => validateBotSpec(fs.readFileSync(path.join(BOTS_DIR, f), "utf8"), f));
 
-const catalogJson = JSON.stringify({ version: 1, bots, skills }, null, 2) + "\n";
+const mcpFiles = fs.existsSync(MCP_DIR)
+  ? fs.readdirSync(MCP_DIR).filter((f) => f.endsWith(".json")).sort()
+  : [];
+const mcp = mcpFiles.map((f) => validateMcpCatalogEntry(fs.readFileSync(path.join(MCP_DIR, f), "utf8"), f));
+
+const catalogJson = JSON.stringify({ version: 1, bots, skills, mcp }, null, 2) + "\n";
 
 if (process.argv.includes("--check")) {
   if (!fs.existsSync(CATALOG_PATH)) {
@@ -133,8 +177,12 @@ if (process.argv.includes("--check")) {
     console.error("catalog.json is out of date. Run `node scripts/validate.mjs` and commit the result.");
     process.exit(1);
   }
-  console.log(`Validated ${bots.length} bots and ${skills.length} skills (catalog.json up to date).`);
+  console.log(
+    `Validated ${bots.length} bots, ${skills.length} skills, and ${mcp.length} MCP/app entries (catalog.json up to date).`,
+  );
 } else {
   fs.writeFileSync(CATALOG_PATH, catalogJson, "utf8");
-  console.log(`Validated ${bots.length} bots and ${skills.length} skills; wrote catalog.json.`);
+  console.log(
+    `Validated ${bots.length} bots, ${skills.length} skills, and ${mcp.length} MCP/app entries; wrote catalog.json.`,
+  );
 }

@@ -1,0 +1,13 @@
+{
+  "app_id": "builtin-github",
+  "slug": "github",
+  "title": "GitHub",
+  "description": "读取仓库、Issue 与 Pull Request；支持零密钥进沙箱的 PR 评审与 swe/* 分支提审（亦可启用 GitHub 设备码登录）",
+  "kind": "github",
+  "auth_type": "token",
+  "endpoint_url": "https://api.github.com",
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "token_hint": "在 GitHub → Settings → Developer settings → Personal access tokens 创建令牌粘贴至此（或使用设备码登录）",
+  "enabled": true
+}

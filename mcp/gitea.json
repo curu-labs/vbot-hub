@@ -1,0 +1,13 @@
+{
+  "app_id": "builtin-gitea",
+  "slug": "gitea",
+  "title": "Gitea",
+  "description": "读取自建或云端 Gitea 仓库、PR Diff、行内评审线程收口与受控分支推送",
+  "kind": "gitea",
+  "auth_type": "token",
+  "endpoint_url": "https://gitea.cn/api/v1",
+  "token_header": "Authorization",
+  "token_prefix": "",
+  "token_hint": "在 Gitea → 设置 → 应用 → 生成新令牌（勾选 repo / issue / pull_request）粘贴至此",
+  "enabled": true
+}

@@ -145,5 +145,106 @@
       "path": "skills/write-skill.md",
       "sha256": "0d2a099057ecbf0bb4f58cb2b61323f91fd7b79483911840f486e56581366a2d"
     }
+  ],
+  "mcp": [
+    {
+      "app_id": "builtin-coder",
+      "slug": "coder",
+      "title": "K8s Coder",
+      "description": "连接个人常驻 K8s Coder 远程研发工作区，供办公同事向 VCoder Cloud 派发独立 Git Worktree 编程任务并一键跳转 Web IDE",
+      "kind": "coder",
+      "auth_type": "token",
+      "endpoint_url": "https://coder.example.com",
+      "path": "mcp/coder.json",
+      "sha256": "5237fa094f09ade1f9473b77b9e9f8eb03b29863e1bbc85c992a0b2087abb5bd"
+    },
+    {
+      "app_id": "builtin-confluence",
+      "slug": "confluence",
+      "title": "Confluence",
+      "description": "搜索和读取 Confluence 知识库页面、评论与架构文档，新建或修改页面需用户批准",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "http://confluence-mcp/mcp",
+      "path": "mcp/confluence.json",
+      "sha256": "0504527c443c46f3be3b43a012a49b47692e800fcda0c3af7698eb035904da2e"
+    },
+    {
+      "app_id": "builtin-feishu",
+      "slug": "feishu",
+      "title": "飞书云文档",
+      "description": "读取、搜索、创建与更新飞书云文档/知识库及评论（支持 OAuth 授权登录，写操作默认需审批）",
+      "kind": "mcp_http",
+      "auth_type": "oauth",
+      "endpoint_url": "https://mcp.feishu.cn/mcp",
+      "path": "mcp/feishu.json",
+      "sha256": "2184a47cd6e2c38a9f7441057c71b318d54bd8a858fc1d9422d62f865966c7ff"
+    },
+    {
+      "app_id": "builtin-gitea",
+      "slug": "gitea",
+      "title": "Gitea",
+      "description": "读取自建或云端 Gitea 仓库、PR Diff、行内评审线程收口与受控分支推送",
+      "kind": "gitea",
+      "auth_type": "token",
+      "endpoint_url": "https://gitea.cn/api/v1",
+      "path": "mcp/gitea.json",
+      "sha256": "242756aa7a6e193d259dcabf843d6f48a70ed06c8c8a9cf1afc29afae579c0b7"
+    },
+    {
+      "app_id": "builtin-github",
+      "slug": "github",
+      "title": "GitHub",
+      "description": "读取仓库、Issue 与 Pull Request；支持零密钥进沙箱的 PR 评审与 swe/* 分支提审（亦可启用 GitHub 设备码登录）",
+      "kind": "github",
+      "auth_type": "token",
+      "endpoint_url": "https://api.github.com",
+      "path": "mcp/github.json",
+      "sha256": "a9bb1fe12353c3479969cb0953085211440f45086dda0983fd7735ec948182d3"
+    },
+    {
+      "app_id": "builtin-jira",
+      "slug": "jira",
+      "title": "Jira",
+      "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "http://jira-mcp/mcp",
+      "path": "mcp/jira.json",
+      "sha256": "170302f12814da032f4328a855be3bf53c7436b5c33ededd4283234cd6c4d64b"
+    },
+    {
+      "app_id": "builtin-plane",
+      "slug": "plane",
+      "title": "Plane",
+      "description": "管理 Plane 项目、工作项、迭代周期与模块，写操作默认需用户审批确认",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "https://mcp.plane.so/http/mcp",
+      "path": "mcp/plane.json",
+      "sha256": "a8a63f980a259badc37f23df6adab7ca5f5983aeef1c6e1adac96204055a0220"
+    },
+    {
+      "app_id": "builtin-postman",
+      "slug": "postman",
+      "title": "Postman",
+      "description": "查询与维护 Postman API 集合、环境变量与接口规范，写操作需用户批准",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "https://mcp.postman.com/mcp",
+      "path": "mcp/postman.json",
+      "sha256": "0afa9e5d5a165d222dfba387d9278014c788ae2e75d6d60f0bf9b1e28c4f6a2c"
+    },
+    {
+      "app_id": "builtin-rancher",
+      "slug": "rancher",
+      "title": "Rancher",
+      "description": "查询与管理 Rancher Kubernetes 集群和工作负载，默认开启审批保护",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "https://mock.rancher.mcp",
+      "path": "mcp/rancher.json",
+      "sha256": "1f45d76c830686ca427b52f583aedb9c8753636df9be5ff7fa0893202401b7fc"
+    }
   ]
 }

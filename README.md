@@ -3,9 +3,9 @@
 [![Validate Hub Catalog](https://github.com/curu-labs/vbot-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/curu-labs/vbot-hub/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**[VBot](https://github.com/curu-labs/vbot) 官方与社区声明式岗位模板（`BotSpec`）及可复用技能（`Skills`）仓库。**
+**VBot（[`vbot-app`](https://github.com/curu-labs/vbot-app) / [`vbot-controld`](https://github.com/curu-labs/vbot-controld)）官方与社区声明式岗位模板（`BotSpec`）、可复用技能（`Skills`）及外部 MCP / 应用目录（`MCP Catalog`）仓库。**
 
-本仓库统一沉淀经过脱敏校验的 AI 同事角色包与标准化作业 SOP，供开发者在 VBot 桌面或 Web 工作台中直接导入复用，也欢迎社区通过 Pull Request 贡献新岗位与通用技能。
+本仓库将角色定义、作业 SOP 与外部连接器元数据完全声明式化（JSON / Markdown），无需重新编译控制面即可扩展岗位与外部应用目录。
 
 ## 目录结构
 
@@ -13,7 +13,8 @@
 | :--- | :--- |
 | [`bots/`](bots/) | 兼容 `vcoderbot.grok/1` 规范的声明式岗位包（JSON），包含角色指令、工具白名单、审批规则、配套入门技能与建议例行任务 |
 | [`skills/`](skills/) | 带 YAML 头部的标准 Markdown 技能文档（单篇上限 32KB），遵循 `^[a-z0-9]+(-[a-z0-9]+)*$` 命名规范 |
-| [`catalog.json`](catalog.json) | 自动生成的岗位与技能索引清单（含 SHA-256 摘要），由 [`scripts/validate.mjs`](scripts/validate.mjs) 维护并受 CI 守卫 |
+| [`mcp/`](mcp/) | 预置外部服务与 Streamable HTTP MCP 应用目录定义（JSON），可直接由 `vbot-controld` 启动加载或由管理员导入 |
+| [`catalog.json`](catalog.json) | 自动生成的岗位、技能与 MCP 应用索引清单（含 SHA-256 摘要），由 [`scripts/validate.mjs`](scripts/validate.mjs) 维护并受 CI 守卫 |
 
 ## 官方预置岗位包
 
@@ -28,16 +29,23 @@
 | [`bots/committer-guard.json`](bots/committer-guard.json) | ⚡ **代码提审把关员** — 核查敏感配置路径、测试完备度与发版检查单 | `committer-onboarding` |
 | [`bots/feishu-concierge.json`](bots/feishu-concierge.json) | 📊 **飞书外勤管家** — 扫码建应用、配对绑定私聊与外出推送模式管理 | `feishu-onboarding` |
 
-## 如何使用
+## 预置外部服务与 MCP 应用目录（`mcp/`）
 
-1. **导入岗位包**：下载 `bots/` 下任意 `.json` 文件，在 VBot 工作台左侧点击 **「新建同事」→「导入岗位包 (BotSpec JSON)」** 即可一键创建对应角色（含随包附带的技能与默认暂停的例行任务草稿）。
-2. **复用单篇技能**：复制 `skills/` 下对应 `.md` 内容，在同事详情抽屉的「技能库」中新建保存，或在对话中让同事参考 [`skills/write-skill.md`](skills/write-skill.md) 沉淀团队专属技能。
+| 配置文件 | 类型 (`kind`) | 鉴权模式 | 说明 |
+| :--- | :---: | :---: | :--- |
+| [`mcp/github.json`](mcp/github.json) | `github` | `token` (+ Device Flow) | GitHub 仓库、PR Diff 拉取与零密钥分支提审 |
+| [`mcp/gitea.json`](mcp/gitea.json) | `gitea` | `token` | Gitea 仓库、行内评审线程收口与受控分支推送 |
+| [`mcp/coder.json`](mcp/coder.json) | `coder` | `token` | 连接个人常驻 K8s Coder 工作区，协同 `vcoder-cloud` 派单编码 |
+| [`mcp/feishu.json`](mcp/feishu.json) | `mcp_http` | `oauth` | 飞书云文档与知识库 Streamable HTTP MCP |
+| [`mcp/plane.json`](mcp/plane.json) | `mcp_http` | `token` | Plane 项目、工作项与迭代周期 MCP |
+| [`mcp/jira.json`](mcp/jira.json) | `mcp_http` | `token` | Jira 项目与工作项看板 MCP |
+| [`mcp/confluence.json`](mcp/confluence.json) | `mcp_http` | `token` | Confluence 企业知识库文档 MCP |
+| [`mcp/rancher.json`](mcp/rancher.json) | `mcp_http` | `token` | Rancher Kubernetes 集群与负载 MCP |
+| [`mcp/postman.json`](mcp/postman.json) | `mcp_http` | `token` | Postman API 集合与规范 MCP |
 
 ## 贡献与脱敏校验规范
 
-提交新岗位包或技能前，请务必确认：
-1. **零敏感信息**：剔除所有个人姓名、私有仓库路径、内部域名及任何 API Key / Token / Cookie（参考 [`skills/export-bot-template.md`](skills/export-bot-template.md)）。
-2. **刷新并校验索引**：在仓库根目录运行以下命令，确保格式合规且 `catalog.json` 已同步更新：
+提交新岗位包、技能或 MCP 目录项前，请确认零敏感凭据并在根目录执行：
 
 ```bash
 node scripts/validate.mjs

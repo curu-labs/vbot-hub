@@ -1,0 +1,13 @@
+{
+  "app_id": "builtin-postman",
+  "slug": "postman",
+  "title": "Postman",
+  "description": "查询与维护 Postman API 集合、环境变量与接口规范，写操作需用户批准",
+  "kind": "mcp_http",
+  "auth_type": "token",
+  "endpoint_url": "https://mcp.postman.com/mcp",
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "token_hint": "在 Postman → Settings → API Keys 生成 PMAK-... 密钥粘贴至此",
+  "enabled": true
+}

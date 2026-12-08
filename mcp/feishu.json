@@ -1,0 +1,20 @@
+{
+  "app_id": "builtin-feishu",
+  "slug": "feishu",
+  "title": "飞书云文档",
+  "description": "读取、搜索、创建与更新飞书云文档/知识库及评论（支持 OAuth 授权登录，写操作默认需审批）",
+  "kind": "mcp_http",
+  "auth_type": "oauth",
+  "endpoint_url": "https://mcp.feishu.cn/mcp",
+  "token_header": "X-Lark-MCP-UAT",
+  "token_prefix": "",
+  "headers": {
+    "X-Lark-MCP-Allowed-Tools": "fetch-doc,search-doc,list-docs,get-comments,create-doc,update-doc,add-comments,fetch-file,get-user,search-user"
+  },
+  "oauth_authorize_url": "https://accounts.feishu.cn/open-apis/authen/v1/authorize",
+  "oauth_token_url": "https://open.feishu.cn/open-apis/authen/v2/oauth/token",
+  "oauth_token_body": "json",
+  "oauth_scopes": "docx:document:readonly docx:document:create docx:document:write_only wiki:node:read search:docs:read offline_access",
+  "token_hint": "在飞书开放平台自建应用开通云文档权限并配置回调地址后，填入 App ID 与 App Secret 发起登录授权（或直接填入 UAT 令牌）",
+  "enabled": true
+}

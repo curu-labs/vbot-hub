@@ -1,0 +1,13 @@
+{
+  "app_id": "builtin-jira",
+  "slug": "jira",
+  "title": "Jira",
+  "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准",
+  "kind": "mcp_http",
+  "auth_type": "token",
+  "endpoint_url": "http://jira-mcp/mcp",
+  "token_header": "Authorization",
+  "token_prefix": "Token ",
+  "token_hint": "在 Jira → 个人资料 → 个人访问令牌 创建令牌粘贴至此（部署后管理员可配置内网 Jira MCP 地址）",
+  "enabled": true
+}

@@ -1,0 +1,13 @@
+{
+  "app_id": "builtin-confluence",
+  "slug": "confluence",
+  "title": "Confluence",
+  "description": "搜索和读取 Confluence 知识库页面、评论与架构文档，新建或修改页面需用户批准",
+  "kind": "mcp_http",
+  "auth_type": "token",
+  "endpoint_url": "http://confluence-mcp/mcp",
+  "token_header": "Authorization",
+  "token_prefix": "Token ",
+  "token_hint": "在 Confluence → 设置 → 个人访问令牌 创建令牌粘贴至此",
+  "enabled": true
+}

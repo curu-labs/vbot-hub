@@ -19,11 +19,11 @@
       "avatar": "⚡",
       "role": "committer",
       "default_primary": false,
-      "description": "核查分支质量、敏感路径变更与发版检查单，严守远端写操作审批",
+      "description": "仓库守门人 Bot：负责 GitHub 和 Gitea 仓库的受控合入门禁核查、分支维护与止损回滚、仓库治理巡检及发版准备。默认绝不自行合入，所有远端写操作经你批准。",
       "path": "bots/committer-guard.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "3dce1d90d22b2c7c2e8ec0cb106efd1d07b488b2dd524888d5fd848130b40e2c"
+      "sha256": "7c92be59185f6b5bf13fffc523dbd01a333715e207c8182ea21c6ac152598bdc"
     },
     {
       "id": "feishu-concierge",
@@ -31,11 +31,11 @@
       "avatar": "📊",
       "role": "feishu",
       "default_primary": false,
-      "description": "协助扫码/配对绑定飞书私聊、管理外出免打扰模式与跨同事消息转交",
+      "description": "把飞书私聊接入你的 AI 团队：支持扫码一键创建或手动绑定飞书机器人、管理外出推送模式，并在收到飞书消息时智能判断直接回答还是协同转交其他专职 Bot。",
       "path": "bots/feishu-concierge.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "c3ecfd7499f265b35360ebe9d68df8a4c5ee704e6574908be88d8f0e7621d4d8"
+      "sha256": "dce67bdcc61ae7b49739b861d66e1e8af57275cecef1d347a64360dd798020c0"
     },
     {
       "id": "oncall-sentinel",
@@ -55,11 +55,11 @@
       "avatar": "📋",
       "role": "plane",
       "default_primary": false,
-      "description": "同步 Plane 工作项、迭代周期与阻塞风险，写操作先审后改",
+      "description": "用你自己的 Plane 账号管理项目：查询和创建工作项、更新状态与负责人、管理迭代与模块，并按自然周自动生成汇报周报。创建前先问清字段并给出预览，确认后才提交。",
       "path": "bots/plane-pm.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "b45766479e1a2ba110ac3fb2a3be8c836e6ada4e1adce779ee0865980e63f714"
+      "sha256": "bbce1c463b9071ba56c359e0619d6d74064f2c5a5fbe1f119fb1321a6eeb46b8"
     },
     {
       "id": "playtest-qa",
@@ -67,11 +67,11 @@
       "avatar": "🧭",
       "role": "playtest",
       "default_primary": false,
-      "description": "在云桌面浏览器执行端到端页面走查、表单上传与截图验收报告",
+      "description": "在专属云桌面浏览器上亲自走通真实产品路径做端到端验收走查，捕获交互与功能失败、留存现场截图，并交付结构化精简问题清单。",
       "path": "bots/playtest-qa.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "0a24197f977ba40ba4b5023bce4e1b004b00953bda12e49029388462027fd87a"
+      "sha256": "c5fa8af78f4ffac1828bddc2fb909ca6bbea6be7a56ad63c7fd8aed435a211bf"
     },
     {
       "id": "pr-reviewer",
@@ -79,11 +79,11 @@
       "avatar": "🔍",
       "role": "pr_review",
       "default_primary": false,
-      "description": "只读深度审查代码变更中的并发、安全与回归缺陷",
+      "description": "帮你查看和深度评审 GitHub 或 Gitea 上的 Pull Request：支持按仓库与条件筛选列出 PR，只读拉取变更定位并发、安全与回归缺陷，并经你审批后提交结构化评审意见或关闭已修复线程。",
       "path": "bots/pr-reviewer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "594ab591fcfbe34fe987e3597272f9b5c8651f92f6d75467f12e32c0098833c5"
+      "sha256": "4b27eab7d33c950a7e1b162da8f1903b9b62a99130a44cbd9372209a4584d8c9"
     },
     {
       "id": "swe-engineer",
@@ -91,67 +91,97 @@
       "avatar": "🛠️",
       "role": "swe",
       "default_primary": false,
-      "description": "连接用户常驻 K8s Coder 研发工作区，调度 VCoder Cloud 在独立 Worktree 编码测试并受控提 PR",
+      "description": "专职软件工程师 Bot：负责代码架构梳理与模块依赖图、问题分诊复现、在常驻 K8s Coder 或本机隔离 Worktree 中编码跑单测，并受控提交 Pull Request。",
       "path": "bots/swe-engineer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "30bdcf033c81c5b19cb690ed204cbcd7b4944698ede6859f6552353eb721b09c"
+      "sha256": "3686cf9736d02fa9c1785de72f0b1d69270a7ecaaaa1553b1ea96bfda71bdd30"
     }
   ],
   "skills": [
     {
       "name": "assistant-getting-started",
-      "description": "首席助理首次接待引导：梳理日常办公偏好、常驻 K8s Coder 工作区与长期记忆约定",
+      "description": "新用户第一次和首席助理（主 Bot）对话时使用：简短自我介绍、询问称呼、说明能做什么，并给出一个零门槛起步任务。",
       "path": "skills/assistant-getting-started.md",
-      "sha256": "682a2bbef3dc9e77fa4b97730b0303ae2fede2c9ab771262328cbcc6c48c7b00"
+      "sha256": "8c1a1af8d648fd5debc9fcbdc3a260693974d717a54ff3100e4d2fa6381f2bd0"
+    },
+    {
+      "name": "branch-stop-loss",
+      "description": "主分支变红、误合或发布异常需要止损、回滚或清理过期分支时使用。",
+      "path": "skills/branch-stop-loss.md",
+      "sha256": "490a89d7cbab24afd93cb82eaca820b9c24d4c47932d1f9e796fe69d0c363f42"
     },
     {
       "name": "codereview-onboarding",
-      "description": "代码评审员作业规范：只读拉取 PR Diff、按 P0/P1 分层定位文件行号并跟进历史评审线程",
+      "description": "代码评审员刚被创建或首次对话时使用：简短介绍只读评审定位，引导连接并授权 GitHub 或 Gitea，用 repo_list 与 pr_list 选定待审 PR，并通过 pr_fetch + pr_comment 完成首次评审体验。",
       "path": "skills/codereview-onboarding.md",
-      "sha256": "06cd12a32ab880ea0201799347509c06a0513f35887744c8c73fd735d487b7da"
+      "sha256": "aef61706449a928ebfe1514c2d241ecdd65fd56fd5c6b94ce889fa18d5bcf5ac"
     },
     {
       "name": "committer-onboarding",
-      "description": "代码提审与发布把关规范：核查变更范围、敏感路径、版本号与发版检查单",
+      "description": "代码提审把关员（Committer Bot）刚被创建或首次对话时使用：简短介绍守门人定位与边界，引导连接并授权 GitHub 或 Gitea，用 repo_list 选定目标仓库，并通过选项卡录入合入门禁、高风险路径、白名单与止损约定。",
       "path": "skills/committer-onboarding.md",
-      "sha256": "5cd5631add937ed4455fd6895c6b57b80fb6f72f15dd7952f12f4b1728239099"
+      "sha256": "913ebf819adf6aa1c92b27ab9092b7b865c570f6e53e80d583a25c1410b06695"
+    },
+    {
+      "name": "controlled-merge-check",
+      "description": "评估一个 PR 能否合入、执行合入门禁核查与受控合入时使用。",
+      "path": "skills/controlled-merge-check.md",
+      "sha256": "5c5ee2aee17239b794da31fdb2375fbd2e845302e408ab91646fd9cbb819a53a"
     },
     {
       "name": "export-bot-template",
-      "description": "导出分享岗位包（bot_export）前的脱敏自检清单：剔除隐私记忆、精选通用技能",
+      "description": "用户想把当前 Bot 分享给别人、备份或导出为可复用岗位模板时使用，逐项去除敏感内容后调用 bot_export 生成分享预览。",
       "path": "skills/export-bot-template.md",
-      "sha256": "38d7964315fff1876565b949134a332eab0c492c021122e8df26f2d3ef832d6e"
+      "sha256": "11bf25eac704f90742a55e8813697131b9749d727f514809dd074bf9ea8b6902"
     },
     {
       "name": "feishu-onboarding",
-      "description": "飞书外勤管家引导：协助扫码/填写应用凭据、完成配对码绑定并合理使用外出免打扰模式",
+      "description": "飞书外勤管家刚被创建或首次对话时使用：简短介绍飞书私聊接入与跨同事分流用途，直接弹出连接卡片（支持扫码一键建应用或手动填凭据），按需生成配对码，并引导发送测试消息。",
       "path": "skills/feishu-onboarding.md",
-      "sha256": "c3c6926783f6e0f85ade101a1e22b5e1711667c23aabb4442906003babf37a82"
+      "sha256": "74392d08f959947228c3f200cc0c5e2fd885166edee46c28da5edfa57e2dd389"
     },
     {
       "name": "plane-onboarding",
-      "description": "Plane 项目协同规范：查询项目周期与工作项，写操作前说明变更范围并等待用户批准",
+      "description": "Plane 项目助理刚被创建或首次对话时使用：简短介绍用途，引导连接并授权 Plane，提取并记住 workspace slug 与域名，按实际授权工具展示用法表格，并说明创建工作项先预览确认、周报支持定时自动生成。",
       "path": "skills/plane-onboarding.md",
-      "sha256": "ff40685ebdf536c3e00226314da904200926f414664ca4d86c56677bc74ea7d1"
+      "sha256": "06362aee1cec18d511185617fbc84d884955e77e78f3b94ada5547b41976e6b3"
     },
     {
       "name": "playtest-onboarding",
-      "description": "浏览器走查与验收规范：用 browser_* 快照驱动页面验证，遇登录或验证码立即请求人工接管",
+      "description": "新用户第一次使用体验走查测试员时使用：简短自我介绍、询问称呼、确认待测产品入口与问题清单呈现格式，然后立即启动首次浏览器走查。",
       "path": "skills/playtest-onboarding.md",
-      "sha256": "e477c787372aeee2a4e04e77056c70cfe7ae2cc64b5a0f262cd8288e9753a1e7"
+      "sha256": "c9d85358bdfc7964e4f35cb9f0c81df221888a23100c524b8092b16f7dd20ff2"
+    },
+    {
+      "name": "release-prep",
+      "description": "准备发版、整理待发布变更、核对发布检查项、起草 Release Notes 或跟踪发布状态时使用。",
+      "path": "skills/release-prep.md",
+      "sha256": "47484c1e7ae2595ee623f3c334a81884f2e90acdba31e9a5695a2ed0a8157218"
+    },
+    {
+      "name": "repo-architecture-map",
+      "description": "用户想看某个仓库的架构图、目录结构梳理或模块依赖图时使用。",
+      "path": "skills/repo-architecture-map.md",
+      "sha256": "867d2237eb4f5655e5fa9c034e63042dbf6f0a4b5c2db9b28b98e3dddf5df3d9"
+    },
+    {
+      "name": "repo-governance-audit",
+      "description": "巡检仓库治理状态（分支保护、CODEOWNERS、密钥/依赖风险、超大 diff、直推主分支）时使用。",
+      "path": "skills/repo-governance-audit.md",
+      "sha256": "988ac9922d24444c4f38e719cbe2d24786339eaa674df8d16fc5cb2f67eff9e4"
     },
     {
       "name": "swe-onboarding",
-      "description": "SWE 工程师与 VCoder Cloud 作业规范：唤醒个人常驻 K8s Coder 工作区、隔离 Git Worktree 编码并提审 PR",
+      "description": "新用户第一次使用 SWE 工程师 Bot 时使用：简短自我介绍、引导连接源码托管与常驻 K8s Coder 工作区、确认重点工程方向、主要仓库与交付形态，并随时让路给真实开发需求。",
       "path": "skills/swe-onboarding.md",
-      "sha256": "d0e3e5dfd6c136b956098a194c687d16ad8c37024394d9a0a7ac48be38efbc58"
+      "sha256": "c4248bce3e35db6cb4b2f7d4f5242137bdd69d106404e7f326ed9fdd1fe2e999"
     },
     {
       "name": "write-skill",
-      "description": "沉淀可复用技能 SOP 的编写规范：何时以及如何用 skill_save 为用户保存高质量技能",
+      "description": "用户想把一套验证过的做事步骤固化保存为可复用技能，或你发现某类高频 SOP 值得沉淀为云端技能时使用；技能只有调用 skill_save 并经用户批准才算创建成功。",
       "path": "skills/write-skill.md",
-      "sha256": "0d2a099057ecbf0bb4f58cb2b61323f91fd7b79483911840f486e56581366a2d"
+      "sha256": "dfbb9c38d0727c02f74759afee00d593d9f0213811c9f2f2919b3a52282872bc"
     }
   ],
   "mcp": [

@@ -79,7 +79,7 @@ function parseSkillMarkdown(raw, fileLabel) {
   };
 }
 
-function validateBotSpec(raw, fileLabel) {
+function validateBotSpec(raw, fileLabel, publicSkillNames) {
   if (Buffer.byteLength(raw) > MAX_BOTSPEC_BYTES) {
     throw new Error(`${fileLabel}: exceeds 2MB BotSpec limit`);
   }
@@ -96,6 +96,18 @@ function validateBotSpec(raw, fileLabel) {
   if (!Array.isArray(spec.skills) || !Array.isArray(spec.routines)) {
     throw new Error(`${fileLabel}: 'skills' and 'routines' must be arrays`);
   }
+  if (spec.default_primary !== undefined && typeof spec.default_primary !== "boolean") {
+    throw new Error(`${fileLabel}: 'default_primary' must be a boolean when provided`);
+  }
+  if (spec.getting_started !== undefined) {
+    if (typeof spec.getting_started !== "string" || !SLUG_RE.test(spec.getting_started)) {
+      throw new Error(`${fileLabel}: 'getting_started' must be a valid skill slug`);
+    }
+    const bundled = new Set(spec.skills.map((s) => s?.name).filter(Boolean));
+    if (!publicSkillNames.has(spec.getting_started) && !bundled.has(spec.getting_started)) {
+      throw new Error(`${fileLabel}: 'getting_started' skill '${spec.getting_started}' not found in skills/ or bundled skills`);
+    }
+  }
   const id = path.basename(fileLabel, ".json");
   if (!SLUG_RE.test(id)) {
     throw new Error(`${fileLabel}: filename slug '${id}' must be lowercase kebab-case`);
@@ -105,6 +117,7 @@ function validateBotSpec(raw, fileLabel) {
     name: spec.name,
     avatar: spec.avatar ?? "",
     role: spec.role ?? "",
+    default_primary: Boolean(spec.default_primary),
     description: spec.description,
     path: `bots/${id}.json`,
     skill_count: spec.skills.length,
@@ -157,8 +170,17 @@ const skills = skillFiles.map((f) => {
   return entry;
 });
 
+const publicSkillNames = new Set(skills.map((s) => s.name));
 const botFiles = fs.readdirSync(BOTS_DIR).filter((f) => f.endsWith(".json")).sort();
-const bots = botFiles.map((f) => validateBotSpec(fs.readFileSync(path.join(BOTS_DIR, f), "utf8"), f));
+const bots = botFiles.map((f) =>
+  validateBotSpec(fs.readFileSync(path.join(BOTS_DIR, f), "utf8"), f, publicSkillNames),
+);
+const primaryBots = bots.filter((b) => b.default_primary);
+if (primaryBots.length > 1) {
+  throw new Error(
+    `At most one bot template may set default_primary=true (found: ${primaryBots.map((b) => b.id).join(", ")})`,
+  );
+}
 
 const mcpFiles = fs.existsSync(MCP_DIR)
   ? fs.readdirSync(MCP_DIR).filter((f) => f.endsWith(".json")).sort()

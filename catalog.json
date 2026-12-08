@@ -6,39 +6,43 @@
       "name": "首席助理",
       "avatar": "👑",
       "role": "chief",
+      "default_primary": true,
       "description": "你的默认对接同事：理解目标、拆解推进、管理记忆与例行事项",
       "path": "bots/chief-assistant.json",
-      "skill_count": 1,
+      "skill_count": 0,
       "routine_count": 0,
-      "sha256": "14fc7b2b97889c5d7d04b5aaf76d9df510e36e885a17ef9e4302d9c1a96dc0c1"
+      "sha256": "8cb36beadc020a36d079162e6c81b94a2cd658bb0d646fef49392bbef8993b70"
     },
     {
       "id": "committer-guard",
       "name": "代码提审把关员",
       "avatar": "⚡",
       "role": "committer",
+      "default_primary": false,
       "description": "核查分支质量、敏感路径变更与发版检查单，严守远端写操作审批",
       "path": "bots/committer-guard.json",
-      "skill_count": 1,
+      "skill_count": 0,
       "routine_count": 0,
-      "sha256": "79b4a2ca0bf28abc2fc485e0d6ab9f2870455018b14ea0f0b3a1d1a7d96a84bb"
+      "sha256": "3dce1d90d22b2c7c2e8ec0cb106efd1d07b488b2dd524888d5fd848130b40e2c"
     },
     {
       "id": "feishu-concierge",
       "name": "飞书外勤管家",
       "avatar": "📊",
       "role": "feishu",
+      "default_primary": false,
       "description": "协助扫码/配对绑定飞书私聊、管理外出免打扰模式与跨同事消息转交",
       "path": "bots/feishu-concierge.json",
-      "skill_count": 1,
+      "skill_count": 0,
       "routine_count": 0,
-      "sha256": "ed972ffb13ff1cefd31cf32499b024dc3b42ae117a6bbea34d81cc2e4be5c594"
+      "sha256": "c3ecfd7499f265b35360ebe9d68df8a4c5ee704e6574908be88d8f0e7621d4d8"
     },
     {
       "id": "oncall-sentinel",
       "name": "巡检值班员",
       "avatar": "📡",
       "role": "oncall",
+      "default_primary": false,
       "description": "定时巡检构建状态与异常日志，无事静默、有事告警",
       "path": "bots/oncall-sentinel.json",
       "skill_count": 0,
@@ -50,44 +54,48 @@
       "name": "Plane 项目助理",
       "avatar": "📋",
       "role": "plane",
+      "default_primary": false,
       "description": "同步 Plane 工作项、迭代周期与阻塞风险，写操作先审后改",
       "path": "bots/plane-pm.json",
-      "skill_count": 1,
+      "skill_count": 0,
       "routine_count": 0,
-      "sha256": "1a4c8c19f2067388d011c1c9e8b23c6ecbb57edde2a27951a18884af5ba68acb"
+      "sha256": "b45766479e1a2ba110ac3fb2a3be8c836e6ada4e1adce779ee0865980e63f714"
     },
     {
       "id": "playtest-qa",
       "name": "体验走查测试员",
       "avatar": "🧭",
       "role": "playtest",
+      "default_primary": false,
       "description": "在云桌面浏览器执行端到端页面走查、表单上传与截图验收报告",
       "path": "bots/playtest-qa.json",
-      "skill_count": 1,
+      "skill_count": 0,
       "routine_count": 0,
-      "sha256": "1729c77bbaa5e73f1b02c4070094b25e633f91e7ce21026fb6a9746293d1ef6a"
+      "sha256": "0a24197f977ba40ba4b5023bce4e1b004b00953bda12e49029388462027fd87a"
     },
     {
       "id": "pr-reviewer",
       "name": "代码评审员",
       "avatar": "🔍",
       "role": "pr_review",
+      "default_primary": false,
       "description": "只读深度审查代码变更中的并发、安全与回归缺陷",
       "path": "bots/pr-reviewer.json",
-      "skill_count": 1,
+      "skill_count": 0,
       "routine_count": 0,
-      "sha256": "3c28d8bc56c3e4db74dbeb28e846c06cec41c3fa25fd2fe8a30fdf92048a7bab"
+      "sha256": "594ab591fcfbe34fe987e3597272f9b5c8651f92f6d75467f12e32c0098833c5"
     },
     {
       "id": "swe-engineer",
       "name": "SWE 工程师",
       "avatar": "🛠️",
       "role": "swe",
+      "default_primary": false,
       "description": "连接用户常驻 K8s Coder 研发工作区，调度 VCoder Cloud 在独立 Worktree 编码测试并受控提 PR",
       "path": "bots/swe-engineer.json",
-      "skill_count": 1,
+      "skill_count": 0,
       "routine_count": 0,
-      "sha256": "5fc155b44e993f0f5025dd245a66b9a5ac9d168665561014361be890dc55ec9d"
+      "sha256": "30bdcf033c81c5b19cb690ed204cbcd7b4944698ede6859f6552353eb721b09c"
     }
   ],
   "skills": [

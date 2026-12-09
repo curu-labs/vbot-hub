@@ -1,0 +1,7 @@
+# Owners follow TEAM_OWNERSHIP.md §4 (苏 @SYFNBNB, 夏宇航 @xyh-123, 吴 @BigJinBigJin).
+# Bots and skills must match the Agent Loop prompts and policies (夏宇航); MCP entries must
+# match the control-plane connectors (吴).
+*         @SYFNBNB
+/bots/    @SYFNBNB @xyh-123
+/skills/  @SYFNBNB @xyh-123
+/mcp/     @SYFNBNB @BigJinBigJin

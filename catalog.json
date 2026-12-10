@@ -200,89 +200,105 @@
       "app_id": "builtin-confluence",
       "slug": "confluence",
       "title": "Confluence",
+      "icon": "icons/confluence.svg",
+      "icon_sha256": "b737d7172f7e93889cf41fea5bfb72a1d58e710989a440123b0e48ca653d4b38",
       "description": "搜索和读取 Confluence 知识库页面、评论与架构文档，新建或修改页面需用户批准",
       "kind": "mcp_http",
       "auth_type": "token",
       "endpoint_url": "http://confluence-mcp/mcp",
       "path": "mcp/confluence.json",
-      "sha256": "0504527c443c46f3be3b43a012a49b47692e800fcda0c3af7698eb035904da2e"
+      "sha256": "8ab1c13f18062b0820ae964b4863cc7b76afed9d27f3b748268a7da435c87dae"
     },
     {
       "app_id": "builtin-feishu",
       "slug": "feishu",
       "title": "飞书云文档",
+      "icon": "icons/feishu.svg",
+      "icon_sha256": "3d1dbe62a46f31a6f5118ac63437e942318c88d3939a878c8991acd182c34cab",
       "description": "读取、搜索、创建与更新飞书云文档/知识库及评论（支持 OAuth 授权登录，写操作默认需审批）",
       "kind": "mcp_http",
       "auth_type": "oauth",
       "endpoint_url": "https://mcp.feishu.cn/mcp",
       "path": "mcp/feishu.json",
-      "sha256": "2184a47cd6e2c38a9f7441057c71b318d54bd8a858fc1d9422d62f865966c7ff"
+      "sha256": "2f04f30f8a5c3d02a715245739e25a160ea98cbc2e3f17feca919c4d7f5561d3"
     },
     {
       "app_id": "builtin-gitea",
       "slug": "gitea",
       "title": "Gitea",
+      "icon": "icons/gitea.svg",
+      "icon_sha256": "2989da5c9a899815de8987e7c11a808c3c682f91b100a73d9702edc63444d865",
       "description": "读取自建或云端 Gitea 仓库、PR Diff、行内评审线程收口与受控分支推送",
       "kind": "gitea",
       "auth_type": "token",
       "endpoint_url": "https://gitea.cn/api/v1",
       "path": "mcp/gitea.json",
-      "sha256": "242756aa7a6e193d259dcabf843d6f48a70ed06c8c8a9cf1afc29afae579c0b7"
+      "sha256": "cb7c4f9b7a172578d619d19ba5e3a8bec7970ad1814347a6a6c6df7877225c71"
     },
     {
       "app_id": "builtin-github",
       "slug": "github",
       "title": "GitHub",
+      "icon": "icons/github.svg",
+      "icon_sha256": "43b184a1a649368b3cd6a589cddb89eecd10f5e1dee3881af8c8fe07a1968194",
       "description": "读取仓库、Issue 与 Pull Request；支持零密钥进沙箱的 PR 评审与 swe/* 分支提审（亦可启用 GitHub 设备码登录）",
       "kind": "github",
       "auth_type": "token",
       "endpoint_url": "https://api.github.com",
       "path": "mcp/github.json",
-      "sha256": "a9bb1fe12353c3479969cb0953085211440f45086dda0983fd7735ec948182d3"
+      "sha256": "fb853b62d44e91fce7674a6da81d1e5d6d6cfa72e934c332b227870b3e4de11f"
     },
     {
       "app_id": "builtin-jira",
       "slug": "jira",
       "title": "Jira",
+      "icon": "icons/jira.svg",
+      "icon_sha256": "b4a9a7446d5590854ed3b3d2a31e2504314fba78b4e23eea9dca5f8b90993944",
       "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准",
       "kind": "mcp_http",
       "auth_type": "token",
       "endpoint_url": "http://jira-mcp/mcp",
       "path": "mcp/jira.json",
-      "sha256": "170302f12814da032f4328a855be3bf53c7436b5c33ededd4283234cd6c4d64b"
+      "sha256": "b80f8bfe1be0611e76de58b425ae8a6d8f8d01acf7d82d1da6be17f5598be7ba"
     },
     {
       "app_id": "builtin-plane",
       "slug": "plane",
       "title": "Plane",
+      "icon": "icons/plane.svg",
+      "icon_sha256": "ad56064c6a8559efa006b2382a5ac86a70609f45c94cf4ca8358a61aa014bb8a",
       "description": "管理 Plane 项目、工作项、迭代周期与模块，写操作默认需用户审批确认",
       "kind": "mcp_http",
       "auth_type": "token",
       "endpoint_url": "https://mcp.plane.so/http/mcp",
       "path": "mcp/plane.json",
-      "sha256": "a8a63f980a259badc37f23df6adab7ca5f5983aeef1c6e1adac96204055a0220"
+      "sha256": "264b88f82077275996138cb1e7aafb0c925487165946e2ac853601b56dc90f05"
     },
     {
       "app_id": "builtin-postman",
       "slug": "postman",
       "title": "Postman",
+      "icon": "icons/postman.svg",
+      "icon_sha256": "d4d8b5a70dc78b4424e95cbaa9173565c7030442902bf486413150777c2fa253",
       "description": "查询与维护 Postman API 集合、环境变量与接口规范，写操作需用户批准",
       "kind": "mcp_http",
       "auth_type": "token",
       "endpoint_url": "https://mcp.postman.com/mcp",
       "path": "mcp/postman.json",
-      "sha256": "0afa9e5d5a165d222dfba387d9278014c788ae2e75d6d60f0bf9b1e28c4f6a2c"
+      "sha256": "e6aec4a86f18eb55f1ed7426a8dd5c376610e07a98cbb019d8f11d2442bb3132"
     },
     {
       "app_id": "builtin-rancher",
       "slug": "rancher",
       "title": "Rancher",
+      "icon": "icons/rancher.svg",
+      "icon_sha256": "382379377eef041d31a22981e32c9e4dedbc827d0eac99ac8b09c14eb1e2bb5a",
       "description": "查询与管理 Rancher Kubernetes 集群和工作负载，默认开启审批保护",
       "kind": "mcp_http",
       "auth_type": "token",
       "endpoint_url": "https://mock.rancher.mcp",
       "path": "mcp/rancher.json",
-      "sha256": "1f45d76c830686ca427b52f583aedb9c8753636df9be5ff7fa0893202401b7fc"
+      "sha256": "63bb4d0da682f9add1499db4eabe96b5d06bab972f4cd1a0e7b027b6d025c5c7"
     }
   ]
 }

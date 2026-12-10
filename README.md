@@ -43,6 +43,19 @@
 | [`mcp/rancher.json`](mcp/rancher.json) | `mcp_http` | `token` | Rancher Kubernetes 集群与负载 MCP |
 | [`mcp/postman.json`](mcp/postman.json) | `mcp_http` | `token` | Postman API 集合与规范 MCP |
 
+### MCP 应用 Logo（`mcp/icons/`）
+
+`mcp/*.json` 可选声明 `"icon": "icons/<slug>.svg"`，指向 [`mcp/icons/`](mcp/icons/) 下的 SVG 文件。未声明（如 `coder`）时由客户端回退到首字母头像。约定如下（由 `scripts/validate.mjs` 强制校验）：
+
+- 路径必须形如 `icons/<小写-kebab>.svg`，且只能位于 `mcp/icons/` 内；推荐文件名与 `slug` 一致。
+- 单文件不超过 12KB；必须以 `<svg>` 开头（允许前置 XML 注释，用于保留上游版权声明）并声明 `viewBox`；不要写固定 `width` / `height`，以便客户端自适应缩放。
+- 禁止 `<script>`、`on*=` 事件属性、`<foreignObject>`、`DOCTYPE` / `ENTITY`、外部 `href` / `url()` 以及内嵌 `data:image`。
+- 图标内容的 SHA-256 会写入 `catalog.json`（`icon_sha256`），更换 logo 后需重新执行 `node scripts/validate.mjs`。
+- 纯黑或深色 logo（如 `github`、`plane`）在深色主题下需要由客户端加浅色底衬，hub 不处理主题适配。
+- 使用第三方品牌 logo 前，请确认其品牌使用规范。
+
+> 说明：`icon` 字段目前只由 hub 声明；`vbot-controld` 与 `vbot-app` 读取并展示它之前，界面行为不变。
+
 ## 贡献与脱敏校验规范
 
 提交新岗位包、技能或 MCP 目录项前，请确认零敏感凭据并在根目录执行：

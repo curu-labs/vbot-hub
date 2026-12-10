@@ -16,6 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BOTS_DIR = path.join(ROOT, "bots");
 const SKILLS_DIR = path.join(ROOT, "skills");
 const MCP_DIR = path.join(ROOT, "mcp");
+const MCP_ICONS_DIR = path.join(MCP_DIR, "icons");
 const CATALOG_PATH = path.join(ROOT, "catalog.json");
 
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -28,6 +29,19 @@ const MAX_SKILL_NAME_BYTES = 64;
 const MAX_SKILL_DESC_BYTES = 1024;
 const MAX_SKILL_BODY_BYTES = 32 * 1024;
 const MAX_BOTSPEC_BYTES = 2 * 1024 * 1024;
+const MAX_MCP_ICON_BYTES = 12 * 1024;
+const MCP_ICON_RE = /^icons\/[a-z0-9]+(-[a-z0-9]+)*\.svg$/;
+// SVG is rendered via <img> by clients, but the catalog is public content: reject anything active or external.
+const UNSAFE_SVG_RES = [
+  [/<script/i, "<script>"],
+  [/\son[a-z]+\s*=/i, "inline event handler (on*=)"],
+  [/<foreignObject/i, "<foreignObject>"],
+  [/<!DOCTYPE|<!ENTITY/i, "DOCTYPE/ENTITY declaration"],
+  [/<\?xml-stylesheet/i, "xml-stylesheet"],
+  [/<(image|use|a)\b[^>]*\bhref\s*=\s*["'](?!#)/i, "external href"],
+  [/\bdata:image/i, "embedded data:image"],
+  [/url\(\s*["']?\s*(?!#)/i, "external url() reference"],
+];
 
 function sha256(text) {
   return crypto.createHash("sha256").update(text, "utf8").digest("hex");
@@ -126,6 +140,43 @@ function validateBotSpec(raw, fileLabel, publicSkillNames) {
   };
 }
 
+/**
+ * Validates the optional `icon` of an MCP catalog entry (a relative path under `mcp/icons/`) and returns
+ * the SHA-256 of the SVG so catalog.json goes stale whenever the logo changes.
+ */
+function validateMcpIcon(icon, slug, fileLabel) {
+  if (typeof icon !== "string" || !MCP_ICON_RE.test(icon)) {
+    throw new Error(`${fileLabel}: 'icon' must match 'icons/<kebab-case>.svg' (got ${JSON.stringify(icon)})`);
+  }
+  const abs = path.resolve(MCP_DIR, icon);
+  if (path.dirname(abs) !== MCP_ICONS_DIR) {
+    throw new Error(`${fileLabel}: 'icon' must resolve inside mcp/icons/`);
+  }
+  if (!fs.existsSync(abs)) {
+    throw new Error(`${fileLabel}: icon file '${icon}' does not exist`);
+  }
+  const svg = fs.readFileSync(abs, "utf8");
+  const size = Buffer.byteLength(svg);
+  if (size > MAX_MCP_ICON_BYTES) {
+    throw new Error(`${fileLabel}: icon '${icon}' is ${size} bytes (max ${MAX_MCP_ICON_BYTES})`);
+  }
+  // Leading XML comments are allowed (they carry upstream copyright/licence notices); nothing else may precede <svg>.
+  const body = svg.replace(/^\s*(<!--[\s\S]*?-->\s*)*/, "");
+  if (!/^<svg[\s>]/.test(body) || !/<svg\b[^>]*\bviewBox\s*=/.test(body)) {
+    throw new Error(`${fileLabel}: icon '${icon}' must start with <svg> (after optional comments) and declare a viewBox`);
+  }
+  for (const [re, label] of UNSAFE_SVG_RES) {
+    if (re.test(svg)) {
+      throw new Error(`${fileLabel}: icon '${icon}' contains disallowed ${label}`);
+    }
+  }
+  if (SECRET_RE.test(svg)) {
+    throw new Error(`${fileLabel}: icon '${icon}' contains a potential credential/token pattern`);
+  }
+  // Same normalization as other hashes: independent of the checkout's line endings.
+  return sha256(svg.replace(/\r\n/g, "\n"));
+}
+
 function validateMcpCatalogEntry(raw, fileLabel) {
   if (SECRET_RE.test(raw)) {
     throw new Error(`${fileLabel}: potential credential/token pattern detected`);
@@ -148,10 +199,16 @@ function validateMcpCatalogEntry(raw, fileLabel) {
     throw new Error(`${fileLabel}: public catalog JSON must never embed 'oauth_client_secret'`);
   }
   new URL(app.endpoint_url);
+  const iconEntry = {};
+  if (app.icon !== undefined) {
+    iconEntry.icon = app.icon;
+    iconEntry.icon_sha256 = validateMcpIcon(app.icon, slug, fileLabel);
+  }
   return {
     app_id: app.app_id,
     slug: app.slug,
     title: app.title,
+    ...iconEntry,
     description: app.description,
     kind: app.kind,
     auth_type: app.auth_type,

@@ -2,6 +2,7 @@
   "app_id": "builtin-jira",
   "slug": "jira",
   "title": "Jira",
+  "icon": "icons/jira.svg",
   "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准",
   "kind": "mcp_http",
   "auth_type": "token",

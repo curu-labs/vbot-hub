@@ -2,6 +2,7 @@
   "app_id": "builtin-confluence",
   "slug": "confluence",
   "title": "Confluence",
+  "icon": "icons/confluence.svg",
   "description": "搜索和读取 Confluence 知识库页面、评论与架构文档，新建或修改页面需用户批准",
   "kind": "mcp_http",
   "auth_type": "token",

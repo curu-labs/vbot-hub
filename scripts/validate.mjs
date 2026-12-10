@@ -110,6 +110,39 @@ function validateBotSpec(raw, fileLabel, publicSkillNames) {
   if (!Array.isArray(spec.skills) || !Array.isArray(spec.routines)) {
     throw new Error(`${fileLabel}: 'skills' and 'routines' must be arrays`);
   }
+  if (spec.tools_allowlist !== undefined) {
+    if (!Array.isArray(spec.tools_allowlist) || spec.tools_allowlist.some((t) => typeof t !== "string" || !t.trim())) {
+      throw new Error(`${fileLabel}: 'tools_allowlist' must be an array of non-empty tool names`);
+    }
+  }
+  for (const field of ["require_rules", "allow_rules"]) {
+    if (spec[field] !== undefined) {
+      if (!Array.isArray(spec[field])) {
+        throw new Error(`${fileLabel}: '${field}' must be an array of regex strings`);
+      }
+      for (const pat of spec[field]) {
+        if (typeof pat !== "string" || !pat.trim()) {
+          throw new Error(`${fileLabel}: '${field}' contains an empty pattern`);
+        }
+        if (/^[a-zA-Z]{1,7}$/.test(pat)) {
+          throw new Error(`${fileLabel}: '${field}' pattern '${pat}' is an unanchored bare word that matches arbitrary tool arguments`);
+        }
+        try {
+          new RegExp(pat);
+        } catch (err) {
+          throw new Error(`${fileLabel}: invalid regex '${pat}' in '${field}': ${err.message}`);
+        }
+      }
+    }
+  }
+  for (const r of spec.routines) {
+    if (!r?.name || !r?.prompt || typeof r?.cron_expr !== "string") {
+      throw new Error(`${fileLabel}: every routine requires 'name', 'cron_expr', and 'prompt'`);
+    }
+    if (r.cron_expr.trim().split(/\s+/).length !== 5) {
+      throw new Error(`${fileLabel}: routine '${r.name}' cron_expr '${r.cron_expr}' must have 5 fields`);
+    }
+  }
   if (spec.default_primary !== undefined && typeof spec.default_primary !== "boolean") {
     throw new Error(`${fileLabel}: 'default_primary' must be a boolean when provided`);
   }

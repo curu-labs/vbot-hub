@@ -11,10 +11,16 @@
     "Glob",
     "Grep",
     "AskUserQuestion",
-    "TodoWrite"
+    "TodoWrite",
+    "skill_load",
+    "memory_save",
+    "memory_recall",
+    "app_connect",
+    "app_grant",
+    "schedule_create"
   ],
   "require_rules": [
-    "delete",
+    "^mcp__plane__.*delete",
     "rm\\s+"
   ],
   "skills": [],

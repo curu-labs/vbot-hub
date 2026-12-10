@@ -2,6 +2,7 @@
   "app_id": "builtin-plane",
   "slug": "plane",
   "title": "Plane",
+  "icon": "icons/plane.svg",
   "description": "管理 Plane 项目、工作项、迭代周期与模块，写操作默认需用户审批确认",
   "kind": "mcp_http",
   "auth_type": "token",

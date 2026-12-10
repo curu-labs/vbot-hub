@@ -2,6 +2,7 @@
   "app_id": "builtin-gitea",
   "slug": "gitea",
   "title": "Gitea",
+  "icon": "icons/gitea.svg",
   "description": "读取自建或云端 Gitea 仓库、PR Diff、行内评审线程收口与受控分支推送",
   "kind": "gitea",
   "auth_type": "token",

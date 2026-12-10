@@ -2,6 +2,7 @@
   "app_id": "builtin-postman",
   "slug": "postman",
   "title": "Postman",
+  "icon": "icons/postman.svg",
   "description": "查询与维护 Postman API 集合、环境变量与接口规范，写操作需用户批准",
   "kind": "mcp_http",
   "auth_type": "token",

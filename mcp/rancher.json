@@ -2,6 +2,7 @@
   "app_id": "builtin-rancher",
   "slug": "rancher",
   "title": "Rancher",
+  "icon": "icons/rancher.svg",
   "description": "查询与管理 Rancher Kubernetes 集群和工作负载，默认开启审批保护",
   "kind": "mcp_http",
   "auth_type": "token",

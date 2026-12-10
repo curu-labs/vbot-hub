@@ -11,11 +11,12 @@
     "Grep",
     "Bash",
     "TaskOutput",
-    "AskUserQuestion"
+    "AskUserQuestion",
+    "no_update"
   ],
   "require_rules": [
-    "git\\s+push",
-    "rm\\s+-rf"
+    "git\\s+(-C\\s+\\S+\\s+)?push",
+    "rm\\s+-[a-zA-Z]*r"
   ],
   "skills": [],
   "routines": [

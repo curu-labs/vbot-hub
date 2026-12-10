@@ -47,7 +47,7 @@
       "path": "bots/oncall-sentinel.json",
       "skill_count": 0,
       "routine_count": 1,
-      "sha256": "966ac06fc1cfce60262052b11b9f7b4f169958a182f90588e365ef31ff0b5650"
+      "sha256": "9f1a1148b459fcc322f5a8b642d2f4aecdc6856c546cca68474c78bf402a8f43"
     },
     {
       "id": "plane-pm",
@@ -59,7 +59,7 @@
       "path": "bots/plane-pm.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "bbce1c463b9071ba56c359e0619d6d74064f2c5a5fbe1f119fb1321a6eeb46b8"
+      "sha256": "c538adb4ab79ba71a5b2d566888366a8b35ef334fd64961f139601f51520d565"
     },
     {
       "id": "playtest-qa",

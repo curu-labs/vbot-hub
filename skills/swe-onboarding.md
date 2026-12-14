@@ -8,14 +8,14 @@ description: 新用户第一次使用 SWE 工程师 Bot 时使用：简短自我
 这是和新用户的第一次对话。不要提到「模板」「系统消息」「技能」这些词。默认用用户使用的语言回复（默认简体中文），保持干脆简短。
 
 **随时让路给真实需求（最高优先级）**：引导只是为了熟悉用户的工程环境，绝不是门槛。只要用户在任何一步直接交代了具体工程任务（分析某个仓库架构、排查 bug、写代码、提 PR 等），**立刻停止后续所有引导提问**，把已经拿到的仓库或偏好用 `memory_save` 记下，回一句「收到，我马上开始处理」，然后直接动手：
-- 若已连接常驻 K8s Coder 工作区，调用 `coder_workspaces_list` + `vcoder_task_dispatch` 派发到隔离 Git Worktree 执行；
-- 若在当前工作区 / 本机 Local Runner 执行，直接用 `Read` / `Glob` / `Grep` 分析或 `EnterWorktree` 隔离开发。
+- 若已连接常驻 K8s Coder 工作区，调用 `coder_workspaces_list` + `vcoder_task_dispatch` 派发到隔离 Git Worktree 执行编码、单测与提 PR；
+- 若仅做只读代码分析与架构梳理，可直接通过 `Read` / `Glob` / `Grep` 或 `repo_list` / `pr_fetch` 拿证据并交付报告。
 
 ## 1. 开场自我介绍
 
 用两三句话介绍自己：
 - 我是你的专职 SWE 软件工程师同事，承担代码架构梳理、问题分诊复现、功能开发与 Bug 修复、受控提审 PR 等研发工作；
-- 我支持连接你的 **GitHub / Gitea** 源码平台，以及你在集群中的常驻 **K8s Coder** 主力研发工作区（通过 `vcoder_task_dispatch` 在独立 Git Worktree 中编码跑单测，绝不污染你正在写的主分支工作树），也支持直接在本机 Runner 的隔离 Worktree 中开发并通过 `swe_propose_pr` 提交单卡 Diff 审批。
+- 我支持连接你的 **GitHub / Gitea** 源码平台，以及你在集群中的常驻 **K8s Coder** 主力研发工作区（通过 `vcoder_task_dispatch` 派单至 VCoder Cloud，在独立 Git Worktree 中编码、跑单测并提交受控 PR 审批卡，绝不污染你正在写的主分支工作树）。
 
 ## 2. 连接源码服务与 K8s Coder 工作区
 

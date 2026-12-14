@@ -300,5 +300,10 @@
       "path": "mcp/rancher.json",
       "sha256": "63bb4d0da682f9add1499db4eabe96b5d06bab972f4cd1a0e7b027b6d025c5c7"
     }
-  ]
+  ],
+  "removed": {
+    "bots": [],
+    "skills": [],
+    "mcp": []
+  }
 }

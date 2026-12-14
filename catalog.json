@@ -11,7 +11,7 @@
       "path": "bots/chief-assistant.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "8cb36beadc020a36d079162e6c81b94a2cd658bb0d646fef49392bbef8993b70"
+      "sha256": "82df08b881199e689af49f009541dd03385e74e15b42696e3c40c2a7e51151ce"
     },
     {
       "id": "committer-guard",
@@ -23,7 +23,7 @@
       "path": "bots/committer-guard.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "7c92be59185f6b5bf13fffc523dbd01a333715e207c8182ea21c6ac152598bdc"
+      "sha256": "69ec875c44ba8870450d02e3d99e94eecff4c38c26c8037a2734a52051c83bf6"
     },
     {
       "id": "feishu-concierge",
@@ -35,7 +35,7 @@
       "path": "bots/feishu-concierge.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "dce67bdcc61ae7b49739b861d66e1e8af57275cecef1d347a64360dd798020c0"
+      "sha256": "d9bf2c2c122cc99072fb57907765b0755159aeebb3723351468109d5a511ab04"
     },
     {
       "id": "oncall-sentinel",
@@ -47,7 +47,7 @@
       "path": "bots/oncall-sentinel.json",
       "skill_count": 0,
       "routine_count": 1,
-      "sha256": "9f1a1148b459fcc322f5a8b642d2f4aecdc6856c546cca68474c78bf402a8f43"
+      "sha256": "61b4a7560a8119c485223b7e453d2e76719c284732d8c103f6c8f239fa72497e"
     },
     {
       "id": "plane-pm",
@@ -59,7 +59,7 @@
       "path": "bots/plane-pm.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "c538adb4ab79ba71a5b2d566888366a8b35ef334fd64961f139601f51520d565"
+      "sha256": "cbb51e92e117d317061770ab9c787b26d49f46562bb3c7e44a65d220554e766a"
     },
     {
       "id": "playtest-qa",
@@ -83,7 +83,7 @@
       "path": "bots/pr-reviewer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "4b27eab7d33c950a7e1b162da8f1903b9b62a99130a44cbd9372209a4584d8c9"
+      "sha256": "6db4a91b038a5e17f0beb365b172236b0102693c707fb144c92b5ed56555b587"
     },
     {
       "id": "swe-engineer",
@@ -91,11 +91,11 @@
       "avatar": "🛠️",
       "role": "swe",
       "default_primary": false,
-      "description": "专职软件工程师 Bot：负责代码架构梳理与模块依赖图、问题分诊复现、在常驻 K8s Coder 或本机隔离 Worktree 中编码跑单测，并受控提交 Pull Request。",
+      "description": "专职软件工程师 Bot：负责代码架构梳理与模块依赖图、问题分诊复现，并通过 VCoder Cloud 在用户常驻 K8s Coder 隔离 Worktree 中编码跑单测并受控提交 Pull Request。",
       "path": "bots/swe-engineer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "3686cf9736d02fa9c1785de72f0b1d69270a7ecaaaa1553b1ea96bfda71bdd30"
+      "sha256": "90b6513b76a632ce17354d5502724379564e217ca6ef673a053dd8ad37bddce0"
     }
   ],
   "skills": [
@@ -109,7 +109,7 @@
       "name": "branch-stop-loss",
       "description": "主分支变红、误合或发布异常需要止损、回滚或清理过期分支时使用。",
       "path": "skills/branch-stop-loss.md",
-      "sha256": "490a89d7cbab24afd93cb82eaca820b9c24d4c47932d1f9e796fe69d0c363f42"
+      "sha256": "3a55ca971dbae2441e74ef0ea6ec80317e7790d86edb599f009ce1ecf9de742e"
     },
     {
       "name": "codereview-onboarding",
@@ -139,7 +139,7 @@
       "name": "feishu-onboarding",
       "description": "飞书外勤管家刚被创建或首次对话时使用：简短介绍飞书私聊接入与跨同事分流用途，直接弹出连接卡片（支持扫码一键建应用或手动填凭据），按需生成配对码，并引导发送测试消息。",
       "path": "skills/feishu-onboarding.md",
-      "sha256": "74392d08f959947228c3f200cc0c5e2fd885166edee46c28da5edfa57e2dd389"
+      "sha256": "d32ab24c27506dfb9c810f55a9d3f653f3860debdabaccd10b363077c8b90a26"
     },
     {
       "name": "plane-onboarding",
@@ -169,13 +169,13 @@
       "name": "repo-governance-audit",
       "description": "巡检仓库治理状态（分支保护、CODEOWNERS、密钥/依赖风险、超大 diff、直推主分支）时使用。",
       "path": "skills/repo-governance-audit.md",
-      "sha256": "988ac9922d24444c4f38e719cbe2d24786339eaa674df8d16fc5cb2f67eff9e4"
+      "sha256": "076adcbac98033613d919b104735adcb36311864f7d8a78725c3f42e429b5519"
     },
     {
       "name": "swe-onboarding",
       "description": "新用户第一次使用 SWE 工程师 Bot 时使用：简短自我介绍、引导连接源码托管与常驻 K8s Coder 工作区、确认重点工程方向、主要仓库与交付形态，并随时让路给真实开发需求。",
       "path": "skills/swe-onboarding.md",
-      "sha256": "c4248bce3e35db6cb4b2f7d4f5242137bdd69d106404e7f326ed9fdd1fe2e999"
+      "sha256": "d4ba7fc89692f52f43bedd83df607186336bf4e5c5a5affe3fe5ab3352940ddd"
     },
     {
       "name": "write-skill",

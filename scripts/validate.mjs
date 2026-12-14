@@ -24,6 +24,22 @@ const SECRET_RE = /\b(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-
 
 const VALID_MCP_KINDS = new Set(["github", "gitea", "coder", "mcp_http"]);
 const VALID_AUTH_TYPES = new Set(["token", "oauth", "none"]);
+const RETIRED_TOOLS = new Set([
+  "send_message",
+  "handoff",
+  "wait_for",
+  "no_update",
+  "swe_propose_pr",
+  "EnterWorktree",
+  "ExitWorktree",
+  "EnterPlanMode",
+  "ExitPlanMode",
+  "TodoWrite",
+  "TaskOutput",
+  "TaskStop",
+  "Agent",
+]);
+const RETIRED_TEXT_RE = /\b(send_message|handoff|no_update|swe_propose_pr|EnterWorktree|ExitWorktree|EnterPlanMode|ExitPlanMode|TodoWrite|TaskOutput|TaskStop)\b|wait_for\(/;
 
 const MAX_SKILL_NAME_BYTES = 64;
 const MAX_SKILL_DESC_BYTES = 1024;
@@ -85,6 +101,10 @@ function parseSkillMarkdown(raw, fileLabel) {
   if (SECRET_RE.test(raw)) {
     throw new Error(`${fileLabel}: potential credential/token pattern detected`);
   }
+  const retiredInSkill = body.match(RETIRED_TEXT_RE);
+  if (retiredInSkill) {
+    throw new Error(`${fileLabel}: references retired tool primitive '${retiredInSkill[0]}'`);
+  }
   return {
     name,
     description,
@@ -114,6 +134,15 @@ function validateBotSpec(raw, fileLabel, publicSkillNames) {
     if (!Array.isArray(spec.tools_allowlist) || spec.tools_allowlist.some((t) => typeof t !== "string" || !t.trim())) {
       throw new Error(`${fileLabel}: 'tools_allowlist' must be an array of non-empty tool names`);
     }
+    for (const tool of spec.tools_allowlist) {
+      if (RETIRED_TOOLS.has(tool)) {
+        throw new Error(`${fileLabel}: 'tools_allowlist' contains retired tool '${tool}'`);
+      }
+    }
+  }
+  const retiredInInstructions = spec.instructions.match(RETIRED_TEXT_RE);
+  if (retiredInInstructions) {
+    throw new Error(`${fileLabel}: 'instructions' references retired tool primitive '${retiredInInstructions[0]}'`);
   }
   for (const field of ["require_rules", "allow_rules"]) {
     if (spec[field] !== undefined) {
@@ -141,6 +170,10 @@ function validateBotSpec(raw, fileLabel, publicSkillNames) {
     }
     if (r.cron_expr.trim().split(/\s+/).length !== 5) {
       throw new Error(`${fileLabel}: routine '${r.name}' cron_expr '${r.cron_expr}' must have 5 fields`);
+    }
+    const retiredInRoutine = r.prompt.match(RETIRED_TEXT_RE);
+    if (retiredInRoutine) {
+      throw new Error(`${fileLabel}: routine '${r.name}' prompt references retired tool primitive '${retiredInRoutine[0]}'`);
     }
   }
   if (spec.default_primary !== undefined && typeof spec.default_primary !== "boolean") {

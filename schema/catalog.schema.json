@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/curu-labs/vbot-hub/main/schema/catalog.schema.json",
+  "title": "VBot Hub Catalog Index (catalog.json)",
+  "description": "Generated index manifest for bots, skills, MCP catalog entries, and tombstones maintained by scripts/validate.mjs.",
+  "type": "object",
+  "required": ["version", "bots", "skills", "mcp", "removed"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "bots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "avatar",
+          "role",
+          "default_primary",
+          "description",
+          "path",
+          "skill_count",
+          "routine_count",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "avatar": { "type": "string" },
+          "role": { "type": "string" },
+          "default_primary": { "type": "boolean" },
+          "description": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "pattern": "^bots/[a-z0-9]+(-[a-z0-9]+)*\\.json$" },
+          "skill_count": { "type": "integer", "minimum": 0 },
+          "routine_count": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "description": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "pattern": "^skills/[a-z0-9]+(-[a-z0-9]+)*\\.md$" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "mcp": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "app_id",
+          "slug",
+          "title",
+          "description",
+          "kind",
+          "auth_type",
+          "endpoint_url",
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "app_id": { "type": "string", "minLength": 1 },
+          "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "icon": { "type": "string", "pattern": "^icons/[a-z0-9]+(-[a-z0-9]+)*\\.svg$" },
+          "icon_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "description": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["github", "gitea", "coder", "mcp_http"] },
+          "auth_type": { "type": "string", "enum": ["token", "oauth", "none"] },
+          "endpoint_url": { "type": "string", "format": "uri" },
+          "path": { "type": "string", "pattern": "^mcp/[a-z0-9]+(-[a-z0-9]+)*\\.json$" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "removed": {
+      "$ref": "removed.schema.json"
+    }
+  }
+}

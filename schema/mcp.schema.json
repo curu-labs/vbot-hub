@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/curu-labs/vbot-hub/main/schema/mcp.schema.json",
+  "title": "VBot MCP / External App Catalog Entry",
+  "description": "Declarative external connector or Streamable HTTP MCP app metadata loaded by vbot-controld from vbot-hub/mcp/*.json. Public entries must never embed oauth_client_secret.",
+  "type": "object",
+  "required": [
+    "app_id",
+    "slug",
+    "title",
+    "description",
+    "kind",
+    "auth_type",
+    "endpoint_url"
+  ],
+  "additionalProperties": false,
+  "not": {
+    "required": ["oauth_client_secret"]
+  },
+  "properties": {
+    "app_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable global app identifier (e.g. builtin-github)."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Lowercase kebab-case slug matching the filename <slug>.json."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "^icons/[a-z0-9]+(-[a-z0-9]+)*\\.svg$",
+      "description": "Optional relative SVG icon path under mcp/icons/."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["github", "gitea", "coder", "mcp_http"]
+    },
+    "auth_type": {
+      "type": "string",
+      "enum": ["token", "oauth", "none"]
+    },
+    "endpoint_url": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1
+    },
+    "token_header": {
+      "type": "string"
+    },
+    "token_prefix": {
+      "type": "string"
+    },
+    "headers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "token_hint": {
+      "type": "string"
+    },
+    "oauth_authorize_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "oauth_token_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "oauth_token_body": {
+      "type": "string",
+      "enum": ["form", "json"]
+    },
+    "oauth_scopes": {
+      "type": "string"
+    },
+    "oauth_client_id": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

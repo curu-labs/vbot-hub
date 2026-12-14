@@ -14,7 +14,9 @@
 | [`bots/`](bots/) | 兼容 `vcoderbot.grok/1` 规范的声明式岗位包（JSON），包含角色指令、工具白名单、审批规则、配套入门技能与建议例行任务 |
 | [`skills/`](skills/) | 带 YAML 头部的标准 Markdown 技能文档（单篇上限 32KB），遵循 `^[a-z0-9]+(-[a-z0-9]+)*$` 命名规范 |
 | [`mcp/`](mcp/) | 预置外部服务与 Streamable HTTP MCP 应用目录定义（JSON），可直接由 `vbot-controld` 启动加载或由管理员导入 |
-| [`catalog.json`](catalog.json) | 自动生成的岗位、技能与 MCP 应用索引清单（含 SHA-256 摘要），由 [`scripts/validate.mjs`](scripts/validate.mjs) 维护并受 CI 守卫 |
+| [`schema/`](schema/) | `botspec` / `mcp` / `removed` / `catalog` 正式 JSON Schema（Draft 2020-12），由校验脚本强制检查字段边界 |
+| [`removed.json`](removed.json) | 显式下架墓碑清单（`bots` / `skills` / `mcp`）；`vbot-controld` 热同步时据此清理 `source='hub:*'` 旧记录且保留管理员覆盖项（`source='admin'`） |
+| [`catalog.json`](catalog.json) | 自动生成的岗位、技能、MCP 应用索引与下架墓碑清单（含 SHA-256 摘要），由 [`scripts/validate.mjs`](scripts/validate.mjs) 维护并受 CI 守卫 |
 
 ## 官方预置岗位包
 
@@ -23,7 +25,7 @@
 | [`bots/chief-assistant.json`](bots/chief-assistant.json) | 👑 **首席助理** — 常驻轻办公云电脑的目标澄清、文档交付、跨同事与 Coder 双核协同 | `assistant-getting-started` |
 | [`bots/swe-engineer.json`](bots/swe-engineer.json) | 🛠️ **SWE 工程师** — 连接常驻 K8s Coder 工作区，调度 `vcoder-cloud` 独立 Worktree 编码测试与 PR 提审 | `swe-onboarding` |
 | [`bots/pr-reviewer.json`](bots/pr-reviewer.json) | 🔍 **代码评审员** — 只读拉取 PR Diff、按 P0/P1 分层定位缺陷并复查关闭评审线程 | `codereview-onboarding` |
-| [`bots/oncall-sentinel.json`](bots/oncall-sentinel.json) | 📡 **巡检值班员** — 定时检查构建状态与异常日志，无异常时调用 `no_update` 静默结束 | 工作日晨间健康巡检（导入后默认暂停待试跑） |
+| [`bots/oncall-sentinel.json`](bots/oncall-sentinel.json) | 📡 **巡检值班员** — 定时检查构建状态与异常日志，无异常时直接静默结束 | 工作日晨间健康巡检（导入后默认暂停待试跑） |
 | [`bots/plane-pm.json`](bots/plane-pm.json) | 📋 **Plane 项目助理** — 同步工作项与迭代周期，写操作先审后改 | `plane-onboarding` |
 | [`bots/playtest-qa.json`](bots/playtest-qa.json) | 🧭 **体验走查测试员** — 云桌面浏览器快照走查、截图留证与人工接管协作 | `playtest-onboarding` |
 | [`bots/committer-guard.json`](bots/committer-guard.json) | ⚡ **代码提审把关员** — 核查敏感配置路径、测试完备度与发版检查单 | `committer-onboarding` |
@@ -55,6 +57,11 @@
 - 使用第三方品牌 logo 前，请确认其品牌使用规范。
 
 > 说明：`icon` 字段目前只由 hub 声明；`vbot-controld` 与 `vbot-app` 读取并展示它之前，界面行为不变。
+
+## 下架墓碑与版本发布约定
+
+- **显式下架（`removed.json`）**：下架官方岗位、技能或 MCP 目录项时，除删除对应文件外，需将其 slug 按字典序登记到 [`removed.json`](removed.json) 的对应数组，并重新运行 `node scripts/validate.mjs` 写入 `catalog.json` 的 `removed` 字段。`vbot-controld` 热同步时只清理来源为 `hub:*` / `seed:*` 的记录，绝不删除管理员在线覆盖项（`source='admin'`）。
+- **SemVer 标签钉死**：生产 K8s `git-sync`（`vbot-deploy/k8s/vbot-stack.yaml`）按不可变 SemVer tag（如 `v0.2.0`）拉取本仓库，避免跟踪漂移分支。
 
 ## 贡献与脱敏校验规范
 

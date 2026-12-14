@@ -17,6 +17,8 @@ const BOTS_DIR = path.join(ROOT, "bots");
 const SKILLS_DIR = path.join(ROOT, "skills");
 const MCP_DIR = path.join(ROOT, "mcp");
 const MCP_ICONS_DIR = path.join(MCP_DIR, "icons");
+const SCHEMA_DIR = path.join(ROOT, "schema");
+const REMOVED_PATH = path.join(ROOT, "removed.json");
 const CATALOG_PATH = path.join(ROOT, "catalog.json");
 
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -284,6 +286,84 @@ function validateMcpCatalogEntry(raw, fileLabel) {
   };
 }
 
+function validateSchemas() {
+  const requiredSchemas = [
+    "botspec.schema.json",
+    "mcp.schema.json",
+    "removed.schema.json",
+    "catalog.schema.json",
+  ];
+  const loaded = {};
+  for (const file of requiredSchemas) {
+    const abs = path.join(SCHEMA_DIR, file);
+    if (!fs.existsSync(abs)) {
+      throw new Error(`schema/${file}: required JSON Schema file is missing`);
+    }
+    const raw = fs.readFileSync(abs, "utf8");
+    const doc = JSON.parse(raw);
+    if (!doc.$schema || !doc.$id || doc.type !== "object") {
+      throw new Error(`schema/${file}: must declare '$schema', '$id', and 'type: "object"'`);
+    }
+    loaded[file] = doc;
+  }
+  return loaded;
+}
+
+function assertAllowedProperties(obj, schemaDoc, fileLabel) {
+  if (schemaDoc.additionalProperties !== false || !schemaDoc.properties) return;
+  const allowed = new Set(Object.keys(schemaDoc.properties));
+  for (const key of Object.keys(obj)) {
+    if (!allowed.has(key)) {
+      throw new Error(`${fileLabel}: unexpected property '${key}' not declared in schema`);
+    }
+  }
+}
+
+function validateRemoved(activeBots, activeSkills, activeMcp, removedSchema) {
+  const empty = { bots: [], skills: [], mcp: [] };
+  if (!fs.existsSync(REMOVED_PATH)) {
+    return empty;
+  }
+  const raw = fs.readFileSync(REMOVED_PATH, "utf8");
+  if (SECRET_RE.test(raw)) {
+    throw new Error("removed.json: potential credential/token pattern detected");
+  }
+  const doc = JSON.parse(raw);
+  assertAllowedProperties(doc, removedSchema, "removed.json");
+  const activeByKind = {
+    bots: new Set(activeBots.map((b) => b.id)),
+    skills: new Set(activeSkills.map((s) => s.name)),
+    mcp: new Set(activeMcp.map((m) => m.slug)),
+  };
+  const out = {};
+  for (const kind of ["bots", "skills", "mcp"]) {
+    if (!Array.isArray(doc[kind])) {
+      throw new Error(`removed.json: '${kind}' must be an array of slugs`);
+    }
+    const seen = new Set();
+    for (const slug of doc[kind]) {
+      if (typeof slug !== "string" || !SLUG_RE.test(slug)) {
+        throw new Error(`removed.json: '${kind}' contains invalid slug ${JSON.stringify(slug)}`);
+      }
+      if (seen.has(slug)) {
+        throw new Error(`removed.json: '${kind}' contains duplicate slug '${slug}'`);
+      }
+      if (activeByKind[kind].has(slug)) {
+        throw new Error(`removed.json: '${kind}' tombstone '${slug}' conflicts with an active entry`);
+      }
+      seen.add(slug);
+    }
+    const sorted = [...seen].sort();
+    if (sorted.some((v, idx) => v !== doc[kind][idx])) {
+      throw new Error(`removed.json: '${kind}' must be sorted lexicographically`);
+    }
+    out[kind] = sorted;
+  }
+  return out;
+}
+
+const schemas = validateSchemas();
+
 const skillFiles = fs.readdirSync(SKILLS_DIR).filter((f) => f.endsWith(".md")).sort();
 const skills = skillFiles.map((f) => {
   const entry = parseSkillMarkdown(fs.readFileSync(path.join(SKILLS_DIR, f), "utf8"), f);
@@ -295,9 +375,11 @@ const skills = skillFiles.map((f) => {
 
 const publicSkillNames = new Set(skills.map((s) => s.name));
 const botFiles = fs.readdirSync(BOTS_DIR).filter((f) => f.endsWith(".json")).sort();
-const bots = botFiles.map((f) =>
-  validateBotSpec(fs.readFileSync(path.join(BOTS_DIR, f), "utf8"), f, publicSkillNames),
-);
+const bots = botFiles.map((f) => {
+  const raw = fs.readFileSync(path.join(BOTS_DIR, f), "utf8");
+  assertAllowedProperties(JSON.parse(raw), schemas["botspec.schema.json"], f);
+  return validateBotSpec(raw, f, publicSkillNames);
+});
 const primaryBots = bots.filter((b) => b.default_primary);
 if (primaryBots.length > 1) {
   throw new Error(
@@ -308,9 +390,16 @@ if (primaryBots.length > 1) {
 const mcpFiles = fs.existsSync(MCP_DIR)
   ? fs.readdirSync(MCP_DIR).filter((f) => f.endsWith(".json")).sort()
   : [];
-const mcp = mcpFiles.map((f) => validateMcpCatalogEntry(fs.readFileSync(path.join(MCP_DIR, f), "utf8"), f));
+const mcp = mcpFiles.map((f) => {
+  const raw = fs.readFileSync(path.join(MCP_DIR, f), "utf8");
+  assertAllowedProperties(JSON.parse(raw), schemas["mcp.schema.json"], f);
+  return validateMcpCatalogEntry(raw, f);
+});
 
-const catalogJson = JSON.stringify({ version: 1, bots, skills, mcp }, null, 2) + "\n";
+const removed = validateRemoved(bots, skills, mcp, schemas["removed.schema.json"]);
+const catalogObj = { version: 1, bots, skills, mcp, removed };
+assertAllowedProperties(catalogObj, schemas["catalog.schema.json"], "catalog.json");
+const catalogJson = JSON.stringify(catalogObj, null, 2) + "\n";
 
 if (process.argv.includes("--check")) {
   if (!fs.existsSync(CATALOG_PATH)) {
@@ -323,11 +412,11 @@ if (process.argv.includes("--check")) {
     process.exit(1);
   }
   console.log(
-    `Validated ${bots.length} bots, ${skills.length} skills, and ${mcp.length} MCP/app entries (catalog.json up to date).`,
+    `Validated ${bots.length} bots, ${skills.length} skills, ${mcp.length} MCP/app entries, and ${Object.keys(schemas).length} schemas (removed: bots=${removed.bots.length}, skills=${removed.skills.length}, mcp=${removed.mcp.length}; catalog.json up to date).`,
   );
 } else {
   fs.writeFileSync(CATALOG_PATH, catalogJson, "utf8");
   console.log(
-    `Validated ${bots.length} bots, ${skills.length} skills, and ${mcp.length} MCP/app entries; wrote catalog.json.`,
+    `Validated ${bots.length} bots, ${skills.length} skills, ${mcp.length} MCP/app entries, and ${Object.keys(schemas).length} schemas (removed: bots=${removed.bots.length}, skills=${removed.skills.length}, mcp=${removed.mcp.length}); wrote catalog.json.`,
   );
 }

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/curu-labs/vbot-hub/main/schema/removed.schema.json",
+  "title": "VBot Hub Tombstones (removed.json)",
+  "description": "Explicit tombstone list of retired hub-managed bot templates, public skills, and MCP catalog slugs. vbot-controld deletes matching source='hub:*' records during hub sync while preserving admin-owned ('source=admin') overrides.",
+  "type": "object",
+  "required": ["bots", "skills", "mcp"],
+  "additionalProperties": false,
+  "properties": {
+    "bots": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "description": "Retired bot template slugs (without .json or builtin- prefix)."
+    },
+    "skills": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "description": "Retired public skill slugs (matching frontmatter name)."
+    },
+    "mcp": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "description": "Retired MCP/app catalog slugs."
+    }
+  }
+}

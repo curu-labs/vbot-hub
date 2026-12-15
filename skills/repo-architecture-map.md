@@ -11,7 +11,7 @@ description: 用户想看某个仓库的架构图、目录结构梳理或模块�
 
 ## 步骤
 
-1. **确认目标仓库**：确认目标仓库（`owner/repo` 或本地/Coder 工作区路径）与默认分支。若访问远端源码服务尚未连接或授权，先调用 `app_connect` 或 `app_grant` 提示并申请一次；若用户在 K8s Coder 常驻工作区中有该仓库，可通过 `coder_workspaces_list` 与 `vcoder_task_dispatch` 在只读/隔离 Worktree 中分析，或直接用 `Read` / `Glob` / `Grep` 分析当前工作区代码。
+1. **确认目标仓库**：利用已知仓库和分支信息，先从可用文件或用户提供的目录与清单开始。资料不全时限定结论范围，只有需要远端来源时才申请连接或授权。若用户在 K8s Coder 常驻工作区中有该仓库，可通过 `coder_workspaces_list` 与 `vcoder_task_dispatch` 在只读/隔离 Worktree 中分析，或直接用 `Read` / `Glob` / `Grep` 分析当前工作区代码。
 2. **轻量只读采集**：
    - 读取根目录 `README*` 与核心架构文档；
    - 读取工程与工作区清单（`go.mod`、`package.json`、`pnpm-workspace.yaml`、`Cargo.toml`、`pyproject.toml`、`Makefile` 等）；

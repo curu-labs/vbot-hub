@@ -1,0 +1,18 @@
+{
+  "app_id": "builtin-github-issues",
+  "slug": "github-issues",
+  "title": "GitHub Issues MCP",
+  "icon": "icons/github.svg",
+  "description": "通过 GitHub 官方远程 MCP 查询仓库 Issue 列表和积压。仅请求 list_issues，按实际返回的分页和字段判断覆盖范围。已有导出或已授权的只读来源足够时无需另接服务。",
+  "kind": "mcp_http",
+  "auth_type": "token",
+  "endpoint_url": "https://api.githubcopilot.com/mcp/readonly",
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "headers": {
+    "X-MCP-Readonly": "true",
+    "X-MCP-Tools": "list_issues"
+  },
+  "token_hint": "连接会长期保存在你的账号下。请使用仅能读取目标仓库 Issues 的细粒度令牌。访问范围取决于令牌，不能由对话限制。此连接与原 GitHub 连接分开授权。",
+  "enabled": true
+}

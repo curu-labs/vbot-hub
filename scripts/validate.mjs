@@ -8,6 +8,7 @@
  *   node scripts/validate.mjs --check  # CI read-only validation (fails if catalog.json is stale)
  */
 import crypto from "node:crypto";
+import { checkQuestionExamples } from "./question-examples.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -103,6 +104,7 @@ function parseSkillMarkdown(raw, fileLabel) {
   if (SECRET_RE.test(raw)) {
     throw new Error(`${fileLabel}: potential credential/token pattern detected`);
   }
+  checkQuestionExamples(body, fileLabel);
   const retiredInSkill = body.match(RETIRED_TEXT_RE);
   if (retiredInSkill) {
     throw new Error(`${fileLabel}: references retired tool primitive '${retiredInSkill[0]}'`);
@@ -140,6 +142,13 @@ function validateBotSpec(raw, fileLabel, publicSkillNames) {
       if (RETIRED_TOOLS.has(tool)) {
         throw new Error(`${fileLabel}: 'tools_allowlist' contains retired tool '${tool}'`);
       }
+    }
+  }
+  checkQuestionExamples(spec.instructions, fileLabel);
+  const bundled = new Set(spec.skills.map((s) => s?.name).filter(Boolean));
+  for (const [, skill] of spec.instructions.matchAll(/\bskill_load\(\s*["']([^"']+)["']\s*\)/g)) {
+    if (!publicSkillNames.has(skill) && !bundled.has(skill)) {
+      throw new Error(`${fileLabel}: skill_load references missing skill '${skill}'`);
     }
   }
   const retiredInInstructions = spec.instructions.match(RETIRED_TEXT_RE);
@@ -185,7 +194,6 @@ function validateBotSpec(raw, fileLabel, publicSkillNames) {
     if (typeof spec.getting_started !== "string" || !SLUG_RE.test(spec.getting_started)) {
       throw new Error(`${fileLabel}: 'getting_started' must be a valid skill slug`);
     }
-    const bundled = new Set(spec.skills.map((s) => s?.name).filter(Boolean));
     if (!publicSkillNames.has(spec.getting_started) && !bundled.has(spec.getting_started)) {
       throw new Error(`${fileLabel}: 'getting_started' skill '${spec.getting_started}' not found in skills/ or bundled skills`);
     }

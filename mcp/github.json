@@ -3,7 +3,7 @@
   "slug": "github",
   "title": "GitHub",
   "icon": "icons/github.svg",
-  "description": "读取仓库、Issue 与 Pull Request；支持零密钥进沙箱的 PR 评审与 swe/* 分支提审（亦可启用 GitHub 设备码登录）",
+  "description": "查询可访问的仓库和 Pull Request，读取变更与评审线程，支持按审批提交评审意见与 swe/* 分支提审。",
   "kind": "github",
   "auth_type": "token",
   "endpoint_url": "https://api.github.com",

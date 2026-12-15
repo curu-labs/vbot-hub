@@ -26,16 +26,17 @@
 | [`bots/swe-engineer.json`](bots/swe-engineer.json) | 🛠️ **SWE 工程师** — 连接常驻 K8s Coder 工作区，调度 `vcoder-cloud` 独立 Worktree 编码测试与 PR 提审 | `swe-onboarding` |
 | [`bots/pr-reviewer.json`](bots/pr-reviewer.json) | 🔍 **代码评审员** — 只读拉取 PR Diff、按 P0/P1 分层定位缺陷并复查关闭评审线程 | `codereview-onboarding` |
 | [`bots/oncall-sentinel.json`](bots/oncall-sentinel.json) | 📡 **巡检值班员** — 定时检查构建状态与异常日志，无异常时直接静默结束 | 工作日晨间健康巡检（导入后默认暂停待试跑） |
-| [`bots/plane-pm.json`](bots/plane-pm.json) | 📋 **Plane 项目助理** — 同步工作项与迭代周期，写操作先审后改 | `plane-onboarding` |
+| [`bots/plane-pm.json`](bots/plane-pm.json) | 📋 **Plane 项目助理** — 根据计划和纪要判断延期风险，建单先预览确认 | `plane-onboarding`、`plane-work-items`、`plane-weekly-report` |
 | [`bots/playtest-qa.json`](bots/playtest-qa.json) | 🧭 **体验走查测试员** — 云桌面浏览器快照走查、截图留证与人工接管协作 | `playtest-onboarding` |
 | [`bots/committer-guard.json`](bots/committer-guard.json) | ⚡ **代码提审把关员** — 核查敏感配置路径、测试完备度与发版检查单 | `committer-onboarding` |
-| [`bots/feishu-concierge.json`](bots/feishu-concierge.json) | 📊 **飞书外勤管家** — 扫码建应用、配对绑定私聊与外出推送模式管理 | `feishu-onboarding` |
+| [`bots/feishu-concierge.json`](bots/feishu-concierge.json) | 📊 **飞书外勤管家** — 从用户粘贴的消息整理待回复项和拟答，按需绑定个人私聊与外出提醒 | `feishu-onboarding` |
 
 ## 预置外部服务与 MCP 应用目录（`mcp/`）
 
 | 配置文件 | 类型 (`kind`) | 鉴权模式 | 说明 |
 | :--- | :---: | :---: | :--- |
 | [`mcp/github.json`](mcp/github.json) | `github` | `token` (+ Device Flow) | GitHub 仓库、PR Diff 拉取与零密钥分支提审 |
+| [`mcp/github-issues.json`](mcp/github-issues.json) | `mcp_http` | `token` | [GitHub 官方远程 MCP](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md) 的只读 Issue 列表，需独立授权 |
 | [`mcp/gitea.json`](mcp/gitea.json) | `gitea` | `token` | Gitea 仓库、行内评审线程收口与受控分支推送 |
 | [`mcp/coder.json`](mcp/coder.json) | `coder` | `token` | 连接个人常驻 K8s Coder 工作区，协同 `vcoder-cloud` 派单编码 |
 | [`mcp/feishu.json`](mcp/feishu.json) | `mcp_http` | `oauth` | 飞书云文档与知识库 Streamable HTTP MCP |
@@ -65,10 +66,15 @@
 
 ## 贡献与脱敏校验规范
 
+岗位指令写明如何判断结果质量、哪些操作需要确认与审批。具体做法放进按需加载的技能，已有任务时跳过入门介绍。岗位指令中的 `skill_load("技能名")` 必须能找到对应的公共或内嵌技能。
+
+结构化问题示例使用标记为 `json AskUserQuestion` 的代码块，参见 [Plane 工作项](skills/plane-work-items.md)。每次 1–4 题，每道选择题 2–10 个带 `label` 的选项对象。多选使用 `input_type` 值 `multi_select`。校验脚本离线检查示例，实际工具定义以控制面为准。
+
 提交新岗位包、技能或 MCP 目录项前，请确认零敏感凭据并在根目录执行：
 
 ```bash
 node scripts/validate.mjs
+node --test scripts/*.test.mjs
 node scripts/validate.mjs --check
 ```
 

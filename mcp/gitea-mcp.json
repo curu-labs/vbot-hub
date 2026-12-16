@@ -1,0 +1,14 @@
+{
+  "app_id": "builtin-gitea-mcp",
+  "slug": "gitea-mcp",
+  "title": "Gitea (MCP)",
+  "icon": "icons/gitea.svg",
+  "description": "在代码评审之外，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批（服务地址请按实际 Gitea 实例修改）",
+  "kind": "mcp_http",
+  "auth_type": "token",
+  "endpoint_url": "https://gitea.cn/mcp",
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "token_hint": "在 Gitea → 设置 → 应用 → 生成新令牌（按需勾选 repository / issue / pull_request 等权限）粘贴至此",
+  "enabled": true
+}

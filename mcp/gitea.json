@@ -3,7 +3,7 @@
   "slug": "gitea",
   "title": "Gitea",
   "icon": "icons/gitea.svg",
-  "description": "读取自建或云端 Gitea 仓库、PR Diff、行内评审线程收口与受控分支推送",
+  "description": "查看自建或云端 Gitea 的仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位",
   "kind": "gitea",
   "auth_type": "token",
   "endpoint_url": "https://gitea.cn/api/v1",

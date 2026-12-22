@@ -3,12 +3,12 @@
   "slug": "github",
   "title": "GitHub",
   "icon": "icons/github.svg",
-  "description": "查看仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位（亦可使用 GitHub 设备码登录）",
+  "description": "查看仓库与 Pull Request、提交代码评审，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批（也可使用 GitHub 设备码登录）",
   "kind": "github",
   "auth_type": "token",
-  "endpoint_url": "https://api.github.com",
+  "endpoint_url": "https://api.githubcopilot.com/mcp/",
   "token_header": "Authorization",
   "token_prefix": "Bearer ",
-  "token_hint": "在 GitHub → Settings → Developer settings → Personal access tokens 创建令牌粘贴至此（或使用设备码登录）",
+  "token_hint": "在 GitHub → Settings → Developer settings → Personal access tokens 创建令牌粘贴至此（或使用设备码登录）；只做代码评审需 Pull requests 读写，要改文件、管 Issue / Actions 请同时勾选 Contents、Issues、Actions 等权限",
   "enabled": true
 }

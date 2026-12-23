@@ -3,12 +3,12 @@
   "slug": "gitea",
   "title": "Gitea",
   "icon": "icons/gitea.svg",
-  "description": "查看自建或云端 Gitea 的仓库与 Pull Request、提交代码评审，还能改文件、建分支、管 Issue；写操作需你审批（服务地址请按实际 Gitea 实例修改）",
+  "description": "查看自建或云端 Gitea 的仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位",
   "kind": "gitea",
   "auth_type": "token",
-  "endpoint_url": "https://gitea.cn/mcp",
+  "endpoint_url": "https://gitea.cn/api/v1",
   "token_header": "Authorization",
-  "token_prefix": "Bearer ",
-  "token_hint": "在 Gitea → 设置 → 应用 → 生成新令牌（按需勾选 repository / issue / pull_request 等权限）粘贴至此；需在 Gitea 同一域名下部署 gitea-mcp 服务（/mcp）",
+  "token_prefix": "",
+  "token_hint": "在 Gitea → 设置 → 应用 → 生成新令牌（勾选 repo / issue / pull_request）粘贴至此",
   "enabled": true
 }

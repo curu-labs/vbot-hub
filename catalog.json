@@ -223,17 +223,43 @@
       "sha256": "2f04f30f8a5c3d02a715245739e25a160ea98cbc2e3f17feca919c4d7f5561d3"
     },
     {
+      "app_id": "builtin-gitea-mcp",
+      "slug": "gitea-mcp",
+      "title": "Gitea (MCP)",
+      "icon": "icons/gitea.svg",
+      "icon_sha256": "2989da5c9a899815de8987e7c11a808c3c682f91b100a73d9702edc63444d865",
+      "description": "在代码评审之外，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批（服务地址请按实际 Gitea 实例修改）",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "https://gitea.cn/mcp",
+      "path": "mcp/gitea-mcp.json",
+      "sha256": "9202dd79d1119c0ef80191e9f1c0ee63bc07ce729f6180db357379608ccd0d87"
+    },
+    {
       "app_id": "builtin-gitea",
       "slug": "gitea",
       "title": "Gitea",
       "icon": "icons/gitea.svg",
       "icon_sha256": "2989da5c9a899815de8987e7c11a808c3c682f91b100a73d9702edc63444d865",
-      "description": "查看自建或云端 Gitea 的仓库与 Pull Request、提交代码评审，还能改文件、建分支、管 Issue；写操作需你审批（服务地址请按实际 Gitea 实例修改）",
+      "description": "查看自建或云端 Gitea 的仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位",
       "kind": "gitea",
       "auth_type": "token",
-      "endpoint_url": "https://gitea.cn/mcp",
+      "endpoint_url": "https://gitea.cn/api/v1",
       "path": "mcp/gitea.json",
-      "sha256": "ad960ed271a78b77efbee81352e85fd51b9a834f5eba4125016382a914f6c7ca"
+      "sha256": "b24ecf878947b077528443acd93742144a69938bb05547aedfdbacab88fa27bc"
+    },
+    {
+      "app_id": "builtin-github-mcp",
+      "slug": "github-mcp",
+      "title": "GitHub (MCP)",
+      "icon": "icons/github.svg",
+      "icon_sha256": "43b184a1a649368b3cd6a589cddb89eecd10f5e1dee3881af8c8fe07a1968194",
+      "description": "在代码评审之外，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "https://api.githubcopilot.com/mcp/",
+      "path": "mcp/github-mcp.json",
+      "sha256": "81a9056c53408ee02656b5edd813bae2f3e1cb4b6f2ae101be9d1c3a34349949"
     },
     {
       "app_id": "builtin-github",
@@ -241,12 +267,12 @@
       "title": "GitHub",
       "icon": "icons/github.svg",
       "icon_sha256": "43b184a1a649368b3cd6a589cddb89eecd10f5e1dee3881af8c8fe07a1968194",
-      "description": "查看仓库与 Pull Request、提交代码评审，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批（也可使用 GitHub 设备码登录）",
+      "description": "查看仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位（亦可使用 GitHub 设备码登录）",
       "kind": "github",
       "auth_type": "token",
-      "endpoint_url": "https://api.githubcopilot.com/mcp/",
+      "endpoint_url": "https://api.github.com",
       "path": "mcp/github.json",
-      "sha256": "9d5e2468f1d926b6c57f9e3f302eafaf537c752f7381e22dd7a581cf3217cbfc"
+      "sha256": "3c09bfeaca6426bf9bfc6164cec6eda1e6b40ad26c67cd46dc5c0e8dafe0531b"
     },
     {
       "app_id": "builtin-jira",
@@ -304,9 +330,6 @@
   "removed": {
     "bots": [],
     "skills": [],
-    "mcp": [
-      "gitea-mcp",
-      "github-mcp"
-    ]
+    "mcp": []
   }
 }

@@ -1,8 +1,5 @@
 {
   "bots": [],
   "skills": [],
-  "mcp": [
-    "gitea-mcp",
-    "github-mcp"
-  ]
+  "mcp": []
 }

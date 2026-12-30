@@ -78,6 +78,13 @@ function sha256(text) {
   return crypto.createHash("sha256").update(text, "utf8").digest("hex");
 }
 
+// Fingerprints are computed over LF-normalized content so a catalog generated in a CRLF
+// working tree (Windows, core.autocrlf=true) verifies against the LF blobs GitHub serves
+// and vice versa. controld's hub publishing gate uses the same contract.
+function fileSha256(raw) {
+  return sha256(raw.replace(/\r\n/g, "\n"));
+}
+
 function parseSkillMarkdown(raw, fileLabel) {
   const t = raw.replace(/\r\n/g, "\n").replace(/^\ufeff/, "").replace(/^\n+/, "");
   if (!t.startsWith("---\n")) {
@@ -238,7 +245,7 @@ function validateBotSpec(raw, fileLabel, publicSkillNames) {
     path: `bots/${id}.json`,
     skill_count: spec.skills.length,
     routine_count: spec.routines.length,
-    sha256: sha256(raw),
+    sha256: fileSha256(raw),
   };
 }
 
@@ -316,7 +323,7 @@ function validateMcpCatalogEntry(raw, fileLabel) {
     auth_type: app.auth_type,
     endpoint_url: app.endpoint_url,
     path: `mcp/${slug}.json`,
-    sha256: sha256(raw),
+    sha256: fileSha256(raw),
   };
 }
 
@@ -496,7 +503,7 @@ function validatePluginEntry(raw, fileLabel) {
     provider: decl.provider ?? "vbot",
     format: decl.format,
     path: `plugins/${slug}.json`,
-    sha256: sha256(raw),
+    sha256: fileSha256(raw),
   };
 }
 

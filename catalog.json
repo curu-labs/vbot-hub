@@ -11,7 +11,7 @@
       "path": "bots/chief-assistant.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "4e76f9855b53897a10fbafab50fe90e38a330713d8c1b77d21fedf49e41eaa54"
+      "sha256": "82df08b881199e689af49f009541dd03385e74e15b42696e3c40c2a7e51151ce"
     },
     {
       "id": "committer-guard",
@@ -23,7 +23,7 @@
       "path": "bots/committer-guard.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "ba66fe16c50bb5e85094c0f4846e06e905f63e00bb60f3a32ca3746c0df66640"
+      "sha256": "c62091c420df1e8f9510d882167a87cbf755e2487da17ed8db04a18af791e462"
     },
     {
       "id": "feishu-concierge",
@@ -35,7 +35,7 @@
       "path": "bots/feishu-concierge.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "cbf1356872d603dbd17caf819e3583267df5ac05a6b53e148555e6ba004a63c7"
+      "sha256": "d9bf2c2c122cc99072fb57907765b0755159aeebb3723351468109d5a511ab04"
     },
     {
       "id": "oncall-sentinel",
@@ -47,7 +47,7 @@
       "path": "bots/oncall-sentinel.json",
       "skill_count": 0,
       "routine_count": 1,
-      "sha256": "3bc4e72e19cec965a7987e2474213e85a0703891353a1e420d9b8febe480e2c9"
+      "sha256": "61b4a7560a8119c485223b7e453d2e76719c284732d8c103f6c8f239fa72497e"
     },
     {
       "id": "plane-pm",
@@ -59,7 +59,7 @@
       "path": "bots/plane-pm.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "70c56085e1afbb481d0add67b1fc93879e231e0375fa5e09b95d121287260975"
+      "sha256": "cbb51e92e117d317061770ab9c787b26d49f46562bb3c7e44a65d220554e766a"
     },
     {
       "id": "playtest-qa",
@@ -71,7 +71,7 @@
       "path": "bots/playtest-qa.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "bbcabe8f6e93f77823477240433bfaba47c212cbe86f96fd8634ae000b252f4d"
+      "sha256": "c5fa8af78f4ffac1828bddc2fb909ca6bbea6be7a56ad63c7fd8aed435a211bf"
     },
     {
       "id": "pr-reviewer",
@@ -83,7 +83,7 @@
       "path": "bots/pr-reviewer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "cee7ffa0af56cf1740d54dbcc27674c523437c8c5304dcd8b7b06eea2224e244"
+      "sha256": "cc4bc9ceed986695914901c878edac55993a5a53fb75c5ff50d3fde684da3e8f"
     },
     {
       "id": "swe-engineer",
@@ -95,7 +95,7 @@
       "path": "bots/swe-engineer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "ad61f63a7ed74125a7a85b7f8d74ae39d2a1891aa2bed9944cec8227ac6ad4ad"
+      "sha256": "0c9b37649dd69dbf89a50bae66b5d7e805eb0e649319c961cf3837a49fe0f632"
     }
   ],
   "skills": [
@@ -194,7 +194,7 @@
       "auth_type": "token",
       "endpoint_url": "https://coder.example.com",
       "path": "mcp/coder.json",
-      "sha256": "dac4ffc74a40fda9accfc5afa687dab50211b0db3bd941aad87f6b0ac3c4a138"
+      "sha256": "5237fa094f09ade1f9473b77b9e9f8eb03b29863e1bbc85c992a0b2087abb5bd"
     },
     {
       "app_id": "builtin-confluence",
@@ -207,7 +207,7 @@
       "auth_type": "token",
       "endpoint_url": "http://confluence-mcp/mcp",
       "path": "mcp/confluence.json",
-      "sha256": "88e69c41ba0807eb789a67822348d594104318f86e35d9288d20f1b43b8e0407"
+      "sha256": "8ab1c13f18062b0820ae964b4863cc7b76afed9d27f3b748268a7da435c87dae"
     },
     {
       "app_id": "builtin-feishu",
@@ -220,7 +220,7 @@
       "auth_type": "oauth",
       "endpoint_url": "https://mcp.feishu.cn/mcp",
       "path": "mcp/feishu.json",
-      "sha256": "612f307f529490f2fe0fc38b79028252d2f024cd6023dae88aecfcc817ddaa24"
+      "sha256": "2f04f30f8a5c3d02a715245739e25a160ea98cbc2e3f17feca919c4d7f5561d3"
     },
     {
       "app_id": "builtin-gitea-mcp",
@@ -233,7 +233,7 @@
       "auth_type": "token",
       "endpoint_url": "https://gitea.cn/mcp",
       "path": "mcp/gitea-mcp.json",
-      "sha256": "baea12fa4feaadd033b165efd3ee1059a2407706e71c3a1c5c7de06f83d7c95d"
+      "sha256": "9202dd79d1119c0ef80191e9f1c0ee63bc07ce729f6180db357379608ccd0d87"
     },
     {
       "app_id": "builtin-github-mcp",
@@ -246,7 +246,7 @@
       "auth_type": "token",
       "endpoint_url": "https://api.githubcopilot.com/mcp/",
       "path": "mcp/github-mcp.json",
-      "sha256": "e9a6862156fc87cb22e6d146ef4a0d06e15764349260dd3b8792094a9f0a14f2"
+      "sha256": "81a9056c53408ee02656b5edd813bae2f3e1cb4b6f2ae101be9d1c3a34349949"
     },
     {
       "app_id": "builtin-jira",
@@ -259,7 +259,7 @@
       "auth_type": "token",
       "endpoint_url": "http://jira-mcp/mcp",
       "path": "mcp/jira.json",
-      "sha256": "adbac233d5a57ab6f7dd5f6202f1bae1ee7ffa63960af6bcc7823852e54e9568"
+      "sha256": "b80f8bfe1be0611e76de58b425ae8a6d8f8d01acf7d82d1da6be17f5598be7ba"
     },
     {
       "app_id": "builtin-plane",
@@ -272,7 +272,7 @@
       "auth_type": "token",
       "endpoint_url": "https://mcp.plane.so/http/mcp",
       "path": "mcp/plane.json",
-      "sha256": "6f1d6c0648113c34bf44426075a19f3192e37ddaa172395531e8e9b0d734445b"
+      "sha256": "264b88f82077275996138cb1e7aafb0c925487165946e2ac853601b56dc90f05"
     },
     {
       "app_id": "builtin-postman",
@@ -285,7 +285,7 @@
       "auth_type": "token",
       "endpoint_url": "https://mcp.postman.com/mcp",
       "path": "mcp/postman.json",
-      "sha256": "528f66880c8acfa92bba0cbb0a6117b9a16c46a97c1fda52aebcae92730d8058"
+      "sha256": "e6aec4a86f18eb55f1ed7426a8dd5c376610e07a98cbb019d8f11d2442bb3132"
     },
     {
       "app_id": "builtin-rancher",
@@ -298,7 +298,7 @@
       "auth_type": "token",
       "endpoint_url": "https://mock.rancher.mcp",
       "path": "mcp/rancher.json",
-      "sha256": "664a6f64620b934be1207f6392182590df95e3deb6e6558b1dcc7cfb6d997898"
+      "sha256": "63bb4d0da682f9add1499db4eabe96b5d06bab972f4cd1a0e7b027b6d025c5c7"
     }
   ],
   "plugins": [

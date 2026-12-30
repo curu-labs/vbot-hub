@@ -5,7 +5,7 @@
   "icon": "icons/jira.svg",
   "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准（默认接入 Atlassian 远程 MCP 一键授权，企业自建可在后台修改地址）",
   "kind": "mcp_http",
-  "auth_type": "mcp_oauth",
+  "auth_type": "oauth",
   "endpoint_url": "https://mcp.atlassian.com/v1/mcp",
   "token_header": "Authorization",
   "token_prefix": "Bearer ",

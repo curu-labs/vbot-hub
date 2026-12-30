@@ -204,10 +204,10 @@
       "icon_sha256": "b737d7172f7e93889cf41fea5bfb72a1d58e710989a440123b0e48ca653d4b38",
       "description": "搜索和读取 Confluence 知识库页面、评论与架构文档，新建或修改页面需用户批准（默认接入 Atlassian 远程 MCP 一键授权，企业自建可在后台修改地址）",
       "kind": "mcp_http",
-      "auth_type": "mcp_oauth",
+      "auth_type": "oauth",
       "endpoint_url": "https://mcp.atlassian.com/v1/mcp",
       "path": "mcp/confluence.json",
-      "sha256": "02b80ca3e8027a07c39a0256dcabf73aff018b25f0ded678f98265179152768b"
+      "sha256": "6c9efb0ffe749daef2fa66d5374a8063a46cab39ded877bd83aa4ffdd219a2ff"
     },
     {
       "app_id": "builtin-feishu",
@@ -256,10 +256,10 @@
       "icon_sha256": "43b184a1a649368b3cd6a589cddb89eecd10f5e1dee3881af8c8fe07a1968194",
       "description": "在代码评审之外，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批",
       "kind": "mcp_http",
-      "auth_type": "mcp_oauth",
+      "auth_type": "oauth",
       "endpoint_url": "https://api.githubcopilot.com/mcp/",
       "path": "mcp/github-mcp.json",
-      "sha256": "3dea3806b25d4609d56b50cfdb49386ee0bfc6063a64a1848765997ad96cc830"
+      "sha256": "0b2fe7d3a7c1dfe1a3ca4697ca4b93068538f406842d2445aceea2faf1a635b4"
     },
     {
       "app_id": "builtin-github",
@@ -282,10 +282,10 @@
       "icon_sha256": "b4a9a7446d5590854ed3b3d2a31e2504314fba78b4e23eea9dca5f8b90993944",
       "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准（默认接入 Atlassian 远程 MCP 一键授权，企业自建可在后台修改地址）",
       "kind": "mcp_http",
-      "auth_type": "mcp_oauth",
+      "auth_type": "oauth",
       "endpoint_url": "https://mcp.atlassian.com/v1/mcp",
       "path": "mcp/jira.json",
-      "sha256": "21294da83374d662f639166162fae0f0d32f1fdceafd5a898680022a9c11b559"
+      "sha256": "929a740b3f6ea6adcefdacf175e1a7eb9e17645e93e04d27b57dc9877819fcec"
     },
     {
       "app_id": "builtin-plane",

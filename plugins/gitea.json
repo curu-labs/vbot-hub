@@ -6,6 +6,8 @@
   "icon": "icons/gitea.svg",
   "description": "查看自建或云端 Gitea 的仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位",
   "provider": "vbot",
+  "host_app": "gitea-mcp",
+  "endpoint_from_host": "/api/v1",
   "auth": {
     "type": "token",
     "default_endpoint": "https://gitea.com/api/v1",

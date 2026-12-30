@@ -33,6 +33,16 @@
       "enum": ["vbot", "official"],
       "description": "vbot = platform-built; official = third-party official. Rendered as a source label in the client."
     },
+    "host_app": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Optional host application slug (an mcp/<slug>.json entry). When set, this plugin is NOT a standalone app: its tools ride on the host connection and share its credential and grants (e.g. github -> github-mcp)."
+    },
+    "endpoint_from_host": {
+      "type": "string",
+      "pattern": "^/",
+      "description": "Only with host_app. REST base URL = host connection origin + this path (e.g. /api/v1 for Gitea). Omit to use auth.default_endpoint."
+    },
     "auth": {
       "type": "object",
       "required": ["type", "default_endpoint"],

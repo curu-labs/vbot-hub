@@ -697,6 +697,18 @@ const plugins = pluginFiles.map((f) => {
 });
 validatePluginFamily(plugins);
 
+// host_app 必须指向已上架的 mcp 条目；附加插件不再作为独立应用出现。
+const mcpSlugs = new Set(mcp.map((e) => e.slug));
+for (const f of pluginFiles) {
+  const decl = JSON.parse(fs.readFileSync(path.join(PLUGINS_DIR, f), "utf8"));
+  if (decl.host_app !== undefined && !mcpSlugs.has(decl.host_app)) {
+    throw new Error(`${f}: host_app '${decl.host_app}' 不在 mcp/ 目录中`);
+  }
+  if (decl.endpoint_from_host !== undefined && decl.host_app === undefined) {
+    throw new Error(`${f}: endpoint_from_host requires host_app`);
+  }
+}
+
 // Bot plugin references must point at a real package and at tools it declares.
 const pluginToolNames = new Map(
   pluginFiles.map((f) => {

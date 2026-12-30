@@ -312,7 +312,7 @@
       "provider": "vbot",
       "format": "vbot.plugin/1",
       "path": "plugins/gitea.json",
-      "sha256": "b6bdaa26f6584f51ca7c063aee13a8d2c9703f962308f2f1ca6b32b3284ee8b5"
+      "sha256": "c816f328c401fd985e417b8acc76e0fa712148a877f6b84b8300909e0a27879b"
     },
     {
       "slug": "github",
@@ -324,7 +324,7 @@
       "provider": "vbot",
       "format": "vbot.plugin/1",
       "path": "plugins/github.json",
-      "sha256": "30f73386c034e8d11fe9d18fd540ccc89c29f2eaf819606dd0230e647a7fbdca"
+      "sha256": "a2260230bf64d3fc52fab642c0f8d58447bc98c54012a9e89f6d0ecfcb8c3f3c"
     }
   ],
   "removed": {

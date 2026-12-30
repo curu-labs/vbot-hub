@@ -6,6 +6,7 @@
   "icon": "icons/github.svg",
   "description": "查看仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位",
   "provider": "vbot",
+  "host_app": "github-mcp",
   "auth": {
     "type": "token",
     "default_endpoint": "https://api.github.com",

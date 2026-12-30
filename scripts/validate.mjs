@@ -25,7 +25,7 @@ const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SECRET_RE = /\b(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|PMAK-[A-Za-z0-9-]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,})\b/;
 
 const VALID_MCP_KINDS = new Set(["github", "gitea", "coder", "mcp_http"]);
-const VALID_AUTH_TYPES = new Set(["token", "oauth", "none"]);
+const VALID_AUTH_TYPES = new Set(["token", "oauth", "mcp_oauth", "none"]);
 const RETIRED_TOOLS = new Set([
   "send_message",
   "handoff",
@@ -267,6 +267,9 @@ function validateMcpCatalogEntry(raw, fileLabel) {
     throw new Error(`${fileLabel}: public catalog JSON must never embed 'oauth_client_secret'`);
   }
   new URL(app.endpoint_url);
+  if (app.token_create_url !== undefined) {
+    new URL(app.token_create_url);
+  }
   const iconEntry = {};
   if (app.icon !== undefined) {
     iconEntry.icon = app.icon;

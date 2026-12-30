@@ -202,12 +202,12 @@
       "title": "Confluence",
       "icon": "icons/confluence.svg",
       "icon_sha256": "b737d7172f7e93889cf41fea5bfb72a1d58e710989a440123b0e48ca653d4b38",
-      "description": "搜索和读取 Confluence 知识库页面、评论与架构文档，新建或修改页面需用户批准",
+      "description": "搜索和读取 Confluence 知识库页面、评论与架构文档，新建或修改页面需用户批准（默认接入 Atlassian 远程 MCP 一键授权，企业自建可在后台修改地址）",
       "kind": "mcp_http",
-      "auth_type": "token",
-      "endpoint_url": "http://confluence-mcp/mcp",
+      "auth_type": "mcp_oauth",
+      "endpoint_url": "https://mcp.atlassian.com/v1/mcp",
       "path": "mcp/confluence.json",
-      "sha256": "8ab1c13f18062b0820ae964b4863cc7b76afed9d27f3b748268a7da435c87dae"
+      "sha256": "02b80ca3e8027a07c39a0256dcabf73aff018b25f0ded678f98265179152768b"
     },
     {
       "app_id": "builtin-feishu",
@@ -233,7 +233,7 @@
       "auth_type": "token",
       "endpoint_url": "https://gitea.cn/mcp",
       "path": "mcp/gitea-mcp.json",
-      "sha256": "9202dd79d1119c0ef80191e9f1c0ee63bc07ce729f6180db357379608ccd0d87"
+      "sha256": "beac882ddcf3f6ed06e836c5852a6a7c414e3c2392fb7eb6c51187a824b1820a"
     },
     {
       "app_id": "builtin-gitea",
@@ -246,7 +246,7 @@
       "auth_type": "token",
       "endpoint_url": "https://gitea.cn/api/v1",
       "path": "mcp/gitea.json",
-      "sha256": "b24ecf878947b077528443acd93742144a69938bb05547aedfdbacab88fa27bc"
+      "sha256": "fdeacc805d4b629ed73de44f6d022050147569b02877468289d6d4cc04d3ab8f"
     },
     {
       "app_id": "builtin-github-mcp",
@@ -256,10 +256,10 @@
       "icon_sha256": "43b184a1a649368b3cd6a589cddb89eecd10f5e1dee3881af8c8fe07a1968194",
       "description": "在代码评审之外，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批",
       "kind": "mcp_http",
-      "auth_type": "token",
+      "auth_type": "mcp_oauth",
       "endpoint_url": "https://api.githubcopilot.com/mcp/",
       "path": "mcp/github-mcp.json",
-      "sha256": "81a9056c53408ee02656b5edd813bae2f3e1cb4b6f2ae101be9d1c3a34349949"
+      "sha256": "3dea3806b25d4609d56b50cfdb49386ee0bfc6063a64a1848765997ad96cc830"
     },
     {
       "app_id": "builtin-github",
@@ -272,7 +272,7 @@
       "auth_type": "token",
       "endpoint_url": "https://api.github.com",
       "path": "mcp/github.json",
-      "sha256": "3c09bfeaca6426bf9bfc6164cec6eda1e6b40ad26c67cd46dc5c0e8dafe0531b"
+      "sha256": "eb47f2d5e1fa0bd1f5a1a875359d76dcd89985d83e182234de2f18789f8d39ac"
     },
     {
       "app_id": "builtin-jira",
@@ -280,12 +280,12 @@
       "title": "Jira",
       "icon": "icons/jira.svg",
       "icon_sha256": "b4a9a7446d5590854ed3b3d2a31e2504314fba78b4e23eea9dca5f8b90993944",
-      "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准",
+      "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准（默认接入 Atlassian 远程 MCP 一键授权，企业自建可在后台修改地址）",
       "kind": "mcp_http",
-      "auth_type": "token",
-      "endpoint_url": "http://jira-mcp/mcp",
+      "auth_type": "mcp_oauth",
+      "endpoint_url": "https://mcp.atlassian.com/v1/mcp",
       "path": "mcp/jira.json",
-      "sha256": "b80f8bfe1be0611e76de58b425ae8a6d8f8d01acf7d82d1da6be17f5598be7ba"
+      "sha256": "21294da83374d662f639166162fae0f0d32f1fdceafd5a898680022a9c11b559"
     },
     {
       "app_id": "builtin-plane",
@@ -298,7 +298,7 @@
       "auth_type": "token",
       "endpoint_url": "https://mcp.plane.so/http/mcp",
       "path": "mcp/plane.json",
-      "sha256": "264b88f82077275996138cb1e7aafb0c925487165946e2ac853601b56dc90f05"
+      "sha256": "6a80dc0d91588c1795b72cff5a4e839a6a2025316cb21327f9868a94d896d694"
     },
     {
       "app_id": "builtin-postman",
@@ -311,7 +311,7 @@
       "auth_type": "token",
       "endpoint_url": "https://mcp.postman.com/mcp",
       "path": "mcp/postman.json",
-      "sha256": "e6aec4a86f18eb55f1ed7426a8dd5c376610e07a98cbb019d8f11d2442bb3132"
+      "sha256": "c9f3c9543aa86cb987c85f6f5868e4207a8d53097a4f24fda3c24900f7e0d604"
     },
     {
       "app_id": "builtin-rancher",

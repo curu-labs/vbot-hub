@@ -9,6 +9,10 @@
   "endpoint_url": "https://gitea.cn/mcp",
   "token_header": "Authorization",
   "token_prefix": "Bearer ",
-  "token_hint": "在 Gitea → 设置 → 应用 → 生成新令牌（按需勾选 repository / issue / pull_request 等权限）粘贴至此",
+  "oauth_authorize_path": "/login/oauth/authorize",
+  "oauth_token_path": "/login/oauth/access_token",
+  "oauth_scopes": "read:user read:repository write:issue write:repository",
+  "token_create_url": "https://gitea.cn/user/settings/applications",
+  "token_hint": "在 Gitea → 设置 → 应用 → 生成新令牌（按需勾选 repository / issue / pull_request 等权限）粘贴至此；企业管理员也可在后台切换为 OAuth 一键登录",
   "enabled": true
 }

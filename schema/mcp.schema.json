@@ -69,6 +69,11 @@
     "token_hint": {
       "type": "string"
     },
+    "token_create_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional direct link for users to generate a personal access token with preselected scopes."
+    },
     "oauth_authorize_url": {
       "type": "string",
       "format": "uri"
@@ -76,6 +81,14 @@
     "oauth_token_url": {
       "type": "string",
       "format": "uri"
+    },
+    "oauth_authorize_path": {
+      "type": "string",
+      "description": "Optional relative OAuth authorize path derived from a self-hosted instance endpoint_url (e.g. /login/oauth/authorize)."
+    },
+    "oauth_token_path": {
+      "type": "string",
+      "description": "Optional relative OAuth token path derived from a self-hosted instance endpoint_url (e.g. /login/oauth/access_token)."
     },
     "oauth_token_body": {
       "type": "string",

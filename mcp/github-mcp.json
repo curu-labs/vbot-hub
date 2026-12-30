@@ -5,10 +5,11 @@
   "icon": "icons/github.svg",
   "description": "在代码评审之外，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批",
   "kind": "mcp_http",
-  "auth_type": "token",
+  "auth_type": "oauth",
   "endpoint_url": "https://api.githubcopilot.com/mcp/",
   "token_header": "Authorization",
   "token_prefix": "Bearer ",
-  "token_hint": "在 GitHub → Settings → Developer settings → Personal access tokens 创建令牌粘贴至此",
+  "token_create_url": "https://github.com/settings/personal-access-tokens/new",
+  "token_hint": "支持一键网页授权或设备码登录；如需手动连接，可在 GitHub 生成个人访问令牌粘贴至此",
   "enabled": true
 }

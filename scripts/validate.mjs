@@ -267,6 +267,9 @@ function validateMcpCatalogEntry(raw, fileLabel) {
     throw new Error(`${fileLabel}: public catalog JSON must never embed 'oauth_client_secret'`);
   }
   new URL(app.endpoint_url);
+  if (app.token_create_url !== undefined) {
+    new URL(app.token_create_url);
+  }
   const iconEntry = {};
   if (app.icon !== undefined) {
     iconEntry.icon = app.icon;

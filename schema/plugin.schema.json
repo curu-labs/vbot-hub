@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/curu-labs/vbot-hub/main/schema/plugin.schema.json",
+  "title": "VBot Declarative Plugin Package (vbot.plugin/1)",
+  "description": "A declarative plugin describes a platform's tools as data: which HTTP endpoint each tool calls, how to fill the request from user parameters, and how to map the response back. vbot-controld's plugin engine interprets the declaration; declarations carry no executable logic (no conditionals, no loops beyond the restricted body_list primitive). Public packages must never embed credentials.",
+  "type": "object",
+  "required": ["format", "slug", "title", "description", "auth", "tools"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "vbot.plugin/1",
+      "description": "Declaration format version. Adding a primitive bumps this value; older declarations stay executable."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Lowercase kebab-case slug matching the filename <slug>.json and the connection slug."
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Optional same-capability family label. Packages sharing a family MUST expose the same tool name set, input schemas, and policy metadata; validate.mjs enforces this so cross-platform tools stay behaviourally equivalent."
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "icon": {
+      "type": "string",
+      "pattern": "^icons/[a-z0-9]+(-[a-z0-9]+)*\\.svg$",
+      "description": "Optional relative SVG icon path under plugins/icons/ (same rules as mcp/icons/)."
+    },
+    "description": { "type": "string", "minLength": 1 },
+    "provider": {
+      "type": "string",
+      "enum": ["vbot", "official"],
+      "description": "vbot = platform-built; official = third-party official. Rendered as a source label in the client."
+    },
+    "auth": {
+      "type": "object",
+      "required": ["type", "default_endpoint"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["token", "oauth", "none"] },
+        "default_endpoint": {
+          "type": "string",
+          "format": "uri",
+          "description": "The platform's real API base URL (not a plugin service URL — there is no plugin service). Gitea packages include /api/v1 here."
+        },
+        "token_header": { "type": "string" },
+        "token_prefix": { "type": "string" },
+        "token_hint": { "type": "string" }
+      }
+    },
+    "dispatch": {
+      "type": "object",
+      "required": ["capable", "forge_kind"],
+      "additionalProperties": false,
+      "properties": {
+        "capable": {
+          "type": "boolean",
+          "description": "When true, connections of this plugin may be selected by the vcoder dispatch pipeline (read at runtime from plugin_declarations)."
+        },
+        "forge_kind": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+$",
+          "description": "Literal sent to vcoder-cloud as forge_kind (github / gitea)."
+        }
+      }
+    },
+    "secret_bindings": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "description": "Credential alias -> connection slug mapping, used by the secret_ref primitive (dispatch-type packages only)."
+    },
+    "probe": { "$ref": "#/$defs/request" },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/tool" }
+    }
+  },
+  "$defs": {
+    "request": {
+      "type": "object",
+      "required": ["method", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+        "path": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Absolute path template. Secret refs are forbidden here."
+        },
+        "query": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Query parameter templates. Secret refs are forbidden here."
+        },
+        "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "body": { "type": "object" }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "required": ["name", "request"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+          "description": "Tool name the model sees (snake_case). Existing names (repo_list, pr_fetch, ...) are kept so bot prompts, skills and tools_allowlist need no changes."
+        },
+        "description": { "type": "string" },
+        "write": { "type": "boolean", "description": "true -> approval required by default." },
+        "always_confirm": {
+          "type": "boolean",
+          "description": "true -> always requires confirmation; ToolPerms=allow cannot bypass it. Requires write=true."
+        },
+        "taint": { "type": "boolean", "description": "true -> result marks the turn as untrusted input." },
+        "input_schema": { "type": "object", "description": "JSON Schema for the tool arguments." },
+        "derivations": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/derivation" }
+        },
+        "pre_requests": {
+          "type": "array",
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/preRequest" }
+        },
+        "request": { "$ref": "#/$defs/request" },
+        "pagination": { "$ref": "#/$defs/pagination" },
+        "filter": { "type": "array", "items": { "$ref": "#/$defs/filterRule" } },
+        "response_map": { "$ref": "#/$defs/responseMap" },
+        "body_list": { "$ref": "#/$defs/bodyList" },
+        "preview": { "$ref": "#/$defs/preview" },
+        "success_text": { "type": "string" },
+        "effects": { "$ref": "#/$defs/effects" }
+      }
+    },
+    "derivation": {
+      "type": "object",
+      "required": ["from", "op"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "type": "string" },
+        "op": { "type": "string", "enum": ["split_prefix", "split_suffix", "trim", "lower", "upper"] },
+        "sep": { "type": "string" }
+      }
+    },
+    "preRequest": {
+      "type": "object",
+      "required": ["id", "request"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+        "request": { "$ref": "#/$defs/request" },
+        "extract": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Variable name -> JSONPath into the pre-request response."
+        }
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "required": ["page_param", "page_size"],
+      "additionalProperties": false,
+      "properties": {
+        "page_param": { "type": "string" },
+        "per_page_param": { "type": "string" },
+        "page_size": { "type": "integer", "minimum": 1 },
+        "max_fetch": { "type": "integer", "minimum": 0 },
+        "items_path": { "type": "string" },
+        "stop_when": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["page_shorter_than_page_size", "limit_reached", "empty_page"]
+          }
+        }
+      }
+    },
+    "filterRule": {
+      "type": "object",
+      "required": ["field", "op"],
+      "additionalProperties": false,
+      "properties": {
+        "field": { "type": "string" },
+        "op": {
+          "type": "string",
+          "enum": ["eq", "eq_ignore_case", "contains", "prefix", "suffix", "in", "neq"]
+        },
+        "arg": { "type": "string" },
+        "optional": { "type": "boolean" }
+      }
+    },
+    "responseMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["list", "object"] },
+        "items_path": { "type": "string" },
+        "fields": { "type": "object", "additionalProperties": { "type": "string" } },
+        "fallbacks": { "type": "object", "additionalProperties": { "type": "string" } },
+        "coerce": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "enum": ["int", "bool", "string"] }
+        },
+        "extras": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "output name -> variable-table path (e.g. \"files.items\" for a pre-request extract). Merges pre-request results into the output; requires type=object."
+        }
+      }
+    },
+    "bodyList": {
+      "type": "object",
+      "required": ["from", "item"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "type": "string", "description": "Array-typed argument name." },
+        "item": { "type": "object", "description": "Per-item transformation template; placeholders reference the current item's fields only." },
+        "item_required": { "type": "array", "items": { "type": "string" } },
+        "skip_invalid": { "type": "boolean" }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "fields": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "on_success": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "enum": ["deliverable", "track_task"] },
+              "kind": { "type": "string" },
+              "name": { "type": "string" },
+              "target_ref": { "type": "string" },
+              "remote_id": { "type": "string" },
+              "title": { "type": "string" },
+              "timeout": { "type": "string" },
+              "poll": { "type": "string" },
+              "on_fail": { "type": "string", "enum": ["best_effort", "fail_call"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

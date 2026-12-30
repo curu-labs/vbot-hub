@@ -4,7 +4,7 @@
   "title": "VBot Hub Tombstones (removed.json)",
   "description": "Explicit tombstone list of retired hub-managed bot templates, public skills, and MCP catalog slugs. vbot-controld deletes matching source='hub:*' records during hub sync while preserving admin-owned ('source=admin') overrides.",
   "type": "object",
-  "required": ["bots", "skills", "mcp"],
+  "required": ["bots", "skills", "mcp", "plugins"],
   "additionalProperties": false,
   "properties": {
     "bots": {
@@ -33,6 +33,15 @@
         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       },
       "description": "Retired MCP/app catalog slugs."
+    },
+    "plugins": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "description": "Retired declarative plugin slugs."
     }
   }
 }

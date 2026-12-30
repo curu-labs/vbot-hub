@@ -1,0 +1,235 @@
+{
+  "format": "vbot.plugin/1",
+  "slug": "github",
+  "family": "code-review",
+  "title": "GitHub 代码评审",
+  "icon": "icons/github.svg",
+  "description": "查看仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位",
+  "provider": "vbot",
+  "auth": {
+    "type": "token",
+    "default_endpoint": "https://api.github.com",
+    "token_header": "Authorization",
+    "token_prefix": "Bearer ",
+    "token_hint": "在 GitHub → Settings → Developer settings → Personal access tokens 创建令牌"
+  },
+  "dispatch": { "capable": true, "forge_kind": "github" },
+  "probe": { "method": "GET", "path": "/user" },
+  "tools": [
+    {
+      "name": "repo_list",
+      "description": "只读列出已授权 GitHub 连接下可访问的最近更新代码仓库列表。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "connection_id": { "type": "string", "description": "可选指定代码托管连接 ID" },
+          "limit": { "type": "integer", "description": "返回数量上限（默认 30，最大 50）", "minimum": 1, "maximum": 50 }
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/user/repos",
+        "query": {
+          "affiliation": "owner,collaborator,organization_member",
+          "sort": "updated",
+          "direction": "desc",
+          "per_page": "{limit|30}",
+          "page": "1"
+        }
+      },
+      "response_map": {
+        "type": "list",
+        "fields": {
+          "full_name": "$.full_name",
+          "html_url": "$.html_url",
+          "default_branch": "$.default_branch",
+          "private": "$.private"
+        },
+        "coerce": { "private": "bool" }
+      }
+    },
+    {
+      "name": "pr_list",
+      "description": "只读列出指定 GitHub 仓库的 Pull Request 列表，支持按状态、作者或标题关键词筛选。",
+      "input_schema": {
+        "type": "object",
+        "required": ["repo"],
+        "properties": {
+          "repo": { "type": "string", "description": "目标仓库 owner/repo" },
+          "state": { "type": "string", "enum": ["open", "closed", "all"], "description": "默认 open" },
+          "author": { "type": "string", "description": "可选按作者筛选" },
+          "query": { "type": "string", "description": "可选按标题关键词筛选" },
+          "limit": { "type": "integer", "description": "返回条数上限（默认 20，最大 50）", "minimum": 1, "maximum": 50 },
+          "connection_id": { "type": "string", "description": "可选指定连接 ID" }
+        }
+      },
+      "derivations": {
+        "owner": { "from": "repo", "op": "split_prefix", "sep": "/" },
+        "name": { "from": "repo", "op": "split_suffix", "sep": "/" }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/repos/{owner}/{name}/pulls",
+        "query": { "state": "{state|open}", "sort": "updated", "direction": "desc" }
+      },
+      "pagination": { "page_param": "page", "per_page_param": "per_page", "page_size": 30, "max_fetch": 150 },
+      "filter": [
+        { "field": "$.user.login", "op": "eq_ignore_case", "arg": "{{author}}", "optional": true },
+        { "field": "$.title", "op": "contains", "arg": "{{query}}", "optional": true }
+      ],
+      "response_map": {
+        "type": "list",
+        "fields": {
+          "number": "$.number",
+          "title": "$.title",
+          "state": "$.state",
+          "draft": "$.draft",
+          "user": "$.user.login",
+          "head": "$.head.ref",
+          "base": "$.base.ref",
+          "html_url": "$.html_url"
+        },
+        "coerce": { "number": "int", "draft": "bool" }
+      }
+    },
+    {
+      "name": "pr_fetch",
+      "description": "只读拉取 GitHub 仓库指定 Pull Request 的标题、描述、分支信息、文件级 Patch Diff 与历史行内评审线程。",
+      "taint": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["repo", "pr_number"],
+        "properties": {
+          "repo": { "type": "string", "description": "目标仓库 owner/repo" },
+          "pr_number": { "type": "integer", "description": "PR 编号（正整数）", "minimum": 1 },
+          "connection_id": { "type": "string", "description": "可选指定连接 ID" }
+        }
+      },
+      "derivations": {
+        "owner": { "from": "repo", "op": "split_prefix", "sep": "/" },
+        "name": { "from": "repo", "op": "split_suffix", "sep": "/" }
+      },
+      "pre_requests": [
+        {
+          "id": "files",
+          "request": {
+            "method": "GET",
+            "path": "/repos/{owner}/{name}/pulls/{pr_number}/files",
+            "query": { "per_page": "100" }
+          },
+          "extract": { "items": "$[*]" }
+        },
+        {
+          "id": "threads",
+          "request": {
+            "method": "GET",
+            "path": "/repos/{owner}/{name}/pulls/{pr_number}/comments",
+            "query": { "per_page": "100" }
+          },
+          "extract": { "items": "$[*]" }
+        }
+      ],
+      "request": { "method": "GET", "path": "/repos/{owner}/{name}/pulls/{pr_number}" },
+      "response_map": {
+        "type": "object",
+        "fields": {
+          "number": "$.number",
+          "title": "$.title",
+          "state": "$.state",
+          "html_url": "$.html_url",
+          "user": "$.user.login",
+          "head": "$.head.ref",
+          "base": "$.base.ref",
+          "body": "$.body"
+        },
+        "extras": { "files": "files.items", "prior_threads": "threads.items" },
+        "coerce": { "number": "int" }
+      }
+    },
+    {
+      "name": "pr_comment",
+      "description": "向 GitHub Pull Request 提交结构化审查结论与行级评审意见（触发待办收件箱审批，用户微调批准后发出）。",
+      "write": true,
+      "always_confirm": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["repo", "pr_number", "body"],
+        "properties": {
+          "repo": { "type": "string", "description": "目标仓库 owner/repo" },
+          "pr_number": { "type": "integer", "description": "PR 编号", "minimum": 1 },
+          "event": { "type": "string", "enum": ["COMMENT", "REQUEST_CHANGES", "APPROVE"], "description": "评审结论类型，默认 COMMENT" },
+          "body": { "type": "string", "description": "结构化总评 Markdown" },
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "line", "body"],
+              "properties": {
+                "path": { "type": "string" },
+                "line": { "type": "integer" },
+                "body": { "type": "string" }
+              }
+            }
+          },
+          "connection_id": { "type": "string", "description": "可选指定连接 ID" }
+        }
+      },
+      "derivations": {
+        "owner": { "from": "repo", "op": "split_prefix", "sep": "/" },
+        "name": { "from": "repo", "op": "split_suffix", "sep": "/" }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/repos/{owner}/{name}/pulls/{pr_number}/reviews",
+        "body": { "event": "{event|COMMENT}", "body": "{body}" }
+      },
+      "body_list": {
+        "from": "comments",
+        "item": { "path": "{path}", "line": "{line}", "side": "RIGHT", "body": "{body}" },
+        "item_required": ["path", "line", "body"],
+        "skip_invalid": true
+      },
+      "preview": {
+        "title": "向 {repo}#{pr_number} 发布代码评审结论（{event|COMMENT}）",
+        "fields": {
+          "repo": "{repo}",
+          "pr_number": "{pr_number}",
+          "event": "{event|COMMENT}",
+          "inline_count": "{comments|0}"
+        }
+      },
+      "success_text": "已向 {repo}#{pr_number} 发布代码评审结论（{event|COMMENT}）"
+    },
+    {
+      "name": "pr_resolve_thread",
+      "description": "在二次评审 PR 并确认上一轮指出的问题已修复后，将对应的历史行内评审线程回复确认已解决。",
+      "write": true,
+      "always_confirm": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["repo", "pr_number", "thread_id"],
+        "properties": {
+          "repo": { "type": "string", "description": "目标仓库 owner/repo" },
+          "pr_number": { "type": "integer", "description": "PR 编号", "minimum": 1 },
+          "thread_id": { "type": "string", "description": "pr_fetch 返回的 prior_threads[].thread_id" },
+          "note": { "type": "string", "description": "可选解决确认说明" },
+          "connection_id": { "type": "string", "description": "可选指定连接 ID" }
+        }
+      },
+      "derivations": {
+        "owner": { "from": "repo", "op": "split_prefix", "sep": "/" },
+        "name": { "from": "repo", "op": "split_suffix", "sep": "/" }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/repos/{owner}/{name}/pulls/{pr_number}/comments/{thread_id}/replies",
+        "body": { "body": "{{note|✅ Verified fixed in latest commit.}}" }
+      },
+      "preview": {
+        "title": "回复 GitHub PR {repo}#{pr_number} 评审线程 {thread_id} 确认修复",
+        "fields": { "repo": "{repo}", "pr_number": "{pr_number}", "thread_id": "{thread_id}" }
+      },
+      "success_text": "已在 GitHub PR {repo}#{pr_number} 评审线程 {thread_id} 回复确认修复"
+    }
+  ]
+}

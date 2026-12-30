@@ -1,5 +1,6 @@
 {
   "bots": [],
   "skills": [],
-  "mcp": []
+  "mcp": ["gitea", "github"],
+  "plugins": []
 }

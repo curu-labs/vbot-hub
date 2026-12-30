@@ -17,6 +17,7 @@ const BOTS_DIR = path.join(ROOT, "bots");
 const SKILLS_DIR = path.join(ROOT, "skills");
 const MCP_DIR = path.join(ROOT, "mcp");
 const MCP_ICONS_DIR = path.join(MCP_DIR, "icons");
+const PLUGINS_DIR = path.join(ROOT, "plugins");
 const SCHEMA_DIR = path.join(ROOT, "schema");
 const REMOVED_PATH = path.join(ROOT, "removed.json");
 const CATALOG_PATH = path.join(ROOT, "catalog.json");
@@ -26,6 +27,18 @@ const SECRET_RE = /\b(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-
 
 const VALID_MCP_KINDS = new Set(["github", "gitea", "coder", "mcp_http"]);
 const VALID_AUTH_TYPES = new Set(["token", "oauth", "none"]);
+
+// Declarative plugin vocabulary (must stay in sync with vbot-controld/control/plugins).
+const PLUGIN_FORMAT = "vbot.plugin/1";
+const PLUGIN_DERIVATION_OPS = new Set(["split_prefix", "split_suffix", "trim", "lower", "upper"]);
+const PLUGIN_FILTER_OPS = new Set(["eq", "eq_ignore_case", "contains", "prefix", "suffix", "in", "neq"]);
+const PLUGIN_STOP_POLICIES = new Set(["page_shorter_than_page_size", "limit_reached", "empty_page"]);
+const PLUGIN_COERCE_TYPES = new Set(["int", "bool", "string"]);
+const PLUGIN_HTTP_METHODS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE"]);
+const PLUGIN_EFFECT_TYPES = new Set(["deliverable", "track_task"]);
+const PLUGIN_TOOL_NAME_RE = /^[a-z0-9]+(_[a-z0-9]+)*$/;
+const PLUGIN_SECRET_REF_RE = /\$\{secret:([a-z0-9-]+)\.([a-z0-9_]+)\}/g;
+const PLUGIN_TEMPLATE_RE = /\{\{?([a-z0-9_.]+)(?:\|[^}]*)?\}?\}/g;
 const RETIRED_TOOLS = new Set([
   "send_message",
   "handoff",
@@ -286,10 +299,259 @@ function validateMcpCatalogEntry(raw, fileLabel) {
   };
 }
 
+/**
+ * Collects the variable names a plugin tool may reference in templates: its
+ * input_schema properties, derivations, and pre_request extracts ("<id>.<name>").
+ */
+function pluginDeclaredVars(tool) {
+  const vars = new Set();
+  for (const name of Object.keys(tool.input_schema?.properties ?? {})) vars.add(name);
+  for (const name of Object.keys(tool.derivations ?? {})) vars.add(name);
+  for (const pre of tool.pre_requests ?? []) {
+    for (const name of Object.keys(pre.extract ?? {})) vars.add(`${pre.id}.${name}`);
+  }
+  return vars;
+}
+
+/**
+ * Rejects template variables that the tool did not declare. Secret refs are
+ * checked separately (they are only legal in body values and declared headers).
+ */
+function checkPluginTemplateVars(tpl, vars, fileLabel, where) {
+  for (const m of tpl.matchAll(PLUGIN_TEMPLATE_RE)) {
+    if (!vars.has(m[1])) {
+      throw new Error(`${fileLabel}: ${where} references undeclared template variable '${m[1]}'`);
+    }
+  }
+}
+
+function checkPluginRequest(req, vars, fileLabel, where) {
+  if (!PLUGIN_HTTP_METHODS.has(String(req.method).toUpperCase())) {
+    throw new Error(`${fileLabel}: ${where} has unsupported method '${req.method}'`);
+  }
+  if (typeof req.path !== "string" || !req.path.startsWith("/")) {
+    throw new Error(`${fileLabel}: ${where} path must be absolute (start with /)`);
+  }
+  if (req.path.includes("${secret:")) {
+    throw new Error(`${fileLabel}: ${where} path must not contain secret refs`);
+  }
+  for (const [k, v] of Object.entries(req.query ?? {})) {
+    if (v.includes("${secret:")) {
+      throw new Error(`${fileLabel}: ${where} query '${k}' must not contain secret refs`);
+    }
+    checkPluginTemplateVars(v, vars, fileLabel, `${where} query '${k}'`);
+  }
+  checkPluginTemplateVars(req.path, vars, fileLabel, `${where} path`);
+  const walk = (v, label) => {
+    if (typeof v === "string") return checkPluginTemplateVars(v, vars, fileLabel, label);
+    if (v && typeof v === "object") {
+      for (const [k, item] of Object.entries(v)) walk(item, `${label}.${k}`);
+    }
+  };
+  for (const [k, v] of Object.entries(req.body ?? {})) walk(v, `${where} body`);
+}
+
+function validatePluginTool(tool, fileLabel) {
+  if (!PLUGIN_TOOL_NAME_RE.test(tool.name)) {
+    throw new Error(`${fileLabel}: tool name '${tool.name}' must be snake_case`);
+  }
+  const vars = pluginDeclaredVars(tool);
+  checkPluginTemplateVars(tool.success_text ?? "", vars, fileLabel, `tool '${tool.name}' success_text`);
+  for (const t of Object.values(tool.preview?.fields ?? {})) {
+    checkPluginTemplateVars(t, vars, fileLabel, `tool '${tool.name}' preview`);
+  }
+  checkPluginTemplateVars(tool.preview?.title ?? "", vars, fileLabel, `tool '${tool.name}' preview title`);
+  if ((tool.pre_requests ?? []).length > 5) {
+    throw new Error(`${fileLabel}: tool '${tool.name}' has more than 5 pre_requests`);
+  }
+  for (const pre of tool.pre_requests ?? []) {
+    if (!PLUGIN_TOOL_NAME_RE.test(pre.id)) {
+      throw new Error(`${fileLabel}: pre_request id '${pre.id}' must be snake_case`);
+    }
+    checkPluginRequest(pre.request, vars, fileLabel, `tool '${tool.name}' pre_request '${pre.id}'`);
+  }
+  checkPluginRequest(tool.request, vars, fileLabel, `tool '${tool.name}' request`);
+  for (const [name, d] of Object.entries(tool.derivations ?? {})) {
+    if (!PLUGIN_DERIVATION_OPS.has(d.op)) {
+      throw new Error(`${fileLabel}: derivation '${name}' has unsupported op '${d.op}'`);
+    }
+    if ((d.op === "split_prefix" || d.op === "split_suffix") && !d.sep) {
+      throw new Error(`${fileLabel}: derivation '${name}' requires 'sep'`);
+    }
+  }
+  if (tool.pagination) {
+    if (!tool.pagination.page_param || !(tool.pagination.page_size > 0)) {
+      throw new Error(`${fileLabel}: tool '${tool.name}' pagination needs page_param and a positive page_size`);
+    }
+    for (const p of tool.pagination.stop_when ?? []) {
+      if (!PLUGIN_STOP_POLICIES.has(p)) {
+        throw new Error(`${fileLabel}: tool '${tool.name}' has unknown stop_when policy '${p}'`);
+      }
+    }
+  }
+  for (const rule of tool.filter ?? []) {
+    if (!PLUGIN_FILTER_OPS.has(rule.op)) {
+      throw new Error(`${fileLabel}: tool '${tool.name}' has unknown filter op '${rule.op}'`);
+    }
+  }
+  if (tool.response_map) {
+    for (const c of Object.values(tool.response_map.coerce ?? {})) {
+      if (!PLUGIN_COERCE_TYPES.has(c)) {
+        throw new Error(`${fileLabel}: tool '${tool.name}' has unknown coerce type '${c}'`);
+      }
+    }
+    if (Object.keys(tool.response_map.extras ?? {}).length > 0 && tool.response_map.type !== "object") {
+      throw new Error(`${fileLabel}: tool '${tool.name}' response_map.extras requires type=object`);
+    }
+    for (const out of Object.keys(tool.response_map.extras ?? {})) {
+      if (tool.response_map.fields && out in tool.response_map.fields) {
+        throw new Error(`${fileLabel}: tool '${tool.name}' response_map.extras key '${out}' clashes with a mapped field`);
+      }
+    }
+  }
+  if (tool.body_list) {
+    if (!tool.body_list.from || !tool.body_list.item || Object.keys(tool.body_list.item).length === 0) {
+      throw new Error(`${fileLabel}: tool '${tool.name}' body_list needs 'from' and a non-empty 'item'`);
+    }
+  }
+  for (const eff of tool.effects?.on_success ?? []) {
+    if (!PLUGIN_EFFECT_TYPES.has(eff.type)) {
+      throw new Error(`${fileLabel}: tool '${tool.name}' has unknown effect type '${eff.type}'`);
+    }
+  }
+  if (tool.always_confirm && !tool.write) {
+    throw new Error(`${fileLabel}: tool '${tool.name}' sets always_confirm without write=true`);
+  }
+}
+
+function validatePluginEntry(raw, fileLabel) {
+  if (SECRET_RE.test(raw)) {
+    throw new Error(`${fileLabel}: potential credential/token pattern detected`);
+  }
+  const decl = JSON.parse(raw);
+  const slug = path.basename(fileLabel, ".json");
+  if (!SLUG_RE.test(slug) || decl.slug !== slug) {
+    throw new Error(`${fileLabel}: 'slug' (${decl.slug}) must match lowercase kebab-case filename '${slug}'`);
+  }
+  if (decl.format !== PLUGIN_FORMAT) {
+    throw new Error(`${fileLabel}: unsupported format '${decl.format}' (expected '${PLUGIN_FORMAT}')`);
+  }
+  if (!decl.title || !decl.description || !decl.auth || !Array.isArray(decl.tools) || decl.tools.length === 0) {
+    throw new Error(`${fileLabel}: 'title', 'description', 'auth' and a non-empty 'tools' array are required`);
+  }
+  if (decl.tools.length > 32) {
+    throw new Error(`${fileLabel}: too many tools (${decl.tools.length}, max 32)`);
+  }
+  if (!VALID_AUTH_TYPES.has(decl.auth.type)) {
+    throw new Error(`${fileLabel}: unsupported auth.type '${decl.auth.type}'`);
+  }
+  new URL(decl.auth.default_endpoint);
+  if (decl.auth.default_endpoint.includes("@")) {
+    throw new Error(`${fileLabel}: default_endpoint must not embed credentials in userinfo`);
+  }
+  if (decl.dispatch && !decl.dispatch.forge_kind) {
+    throw new Error(`${fileLabel}: dispatch.forge_kind is required when dispatch is present`);
+  }
+  if (decl.probe) checkPluginRequest(decl.probe, new Set(), fileLabel, "probe");
+  const seen = new Set();
+  for (const tool of decl.tools) {
+    if (seen.has(tool.name)) {
+      throw new Error(`${fileLabel}: duplicate tool name '${tool.name}'`);
+    }
+    seen.add(tool.name);
+    validatePluginTool(tool, fileLabel);
+  }
+  const iconEntry = {};
+  if (decl.icon !== undefined) {
+    iconEntry.icon = decl.icon;
+    iconEntry.icon_sha256 = validatePluginIcon(decl.icon, slug, fileLabel);
+  }
+  return {
+    slug: decl.slug,
+    family: decl.family ?? "",
+    title: decl.title,
+    ...iconEntry,
+    description: decl.description,
+    provider: decl.provider ?? "vbot",
+    format: decl.format,
+    path: `plugins/${slug}.json`,
+    sha256: sha256(raw),
+  };
+}
+
+/**
+ * Family lint: packages sharing a family must expose the same tool-name set,
+ * the same input_schema per tool, and the same write/always_confirm/taint
+ * policy metadata. request/response_map implementation details may differ.
+ */
+function validatePluginFamily(plugins) {
+  const byFamily = new Map();
+  for (const p of plugins) {
+    if (!p.family) continue;
+    if (!byFamily.has(p.family)) byFamily.set(p.family, []);
+    byFamily.get(p.family).push(p);
+  }
+  for (const [family, members] of byFamily) {
+    if (members.length < 2) continue;
+    const sigOf = (p) => {
+      const decl = JSON.parse(fs.readFileSync(path.join(PLUGINS_DIR, `${p.slug}.json`), "utf8"));
+      const tools = Object.fromEntries(
+        decl.tools.map((t) => [
+          t.name,
+          {
+            schema: JSON.stringify(t.input_schema ?? null),
+            write: Boolean(t.write),
+            always_confirm: Boolean(t.always_confirm),
+            taint: Boolean(t.taint),
+          },
+        ]),
+      );
+      return JSON.stringify(tools);
+    };
+    const base = members[0];
+    const baseSig = sigOf(base);
+    for (const other of members.slice(1)) {
+      if (sigOf(other) !== baseSig) {
+        throw new Error(
+          `plugins/${other.slug}.json: family '${family}' mismatch with plugins/${base.slug}.json — tool names, input schemas and policy metadata must be identical across a family`,
+        );
+      }
+    }
+  }
+}
+
+function validatePluginIcon(icon, slug, fileLabel) {
+  if (typeof icon !== "string" || !MCP_ICON_RE.test(icon)) {
+    throw new Error(`${fileLabel}: 'icon' must match 'icons/<kebab-case>.svg' (got ${JSON.stringify(icon)})`);
+  }
+  const abs = path.resolve(PLUGINS_DIR, icon);
+  if (path.dirname(abs) !== path.join(PLUGINS_DIR, "icons")) {
+    throw new Error(`${fileLabel}: 'icon' must resolve inside plugins/icons/`);
+  }
+  if (!fs.existsSync(abs)) {
+    throw new Error(`${fileLabel}: icon file '${icon}' does not exist`);
+  }
+  const svg = fs.readFileSync(abs, "utf8");
+  const size = Buffer.byteLength(svg);
+  if (size > MAX_MCP_ICON_BYTES) {
+    throw new Error(`${fileLabel}: icon '${icon}' is ${size} bytes (max ${MAX_MCP_ICON_BYTES})`);
+  }
+  for (const [re, label] of UNSAFE_SVG_RES) {
+    if (re.test(svg)) {
+      throw new Error(`${fileLabel}: icon '${icon}' contains disallowed ${label}`);
+    }
+  }
+  if (SECRET_RE.test(svg)) {
+    throw new Error(`${fileLabel}: icon '${icon}' contains a potential credential/token pattern`);
+  }
+  return sha256(svg.replace(/\r\n/g, "\n"));
+}
+
 function validateSchemas() {
   const requiredSchemas = [
     "botspec.schema.json",
     "mcp.schema.json",
+    "plugin.schema.json",
     "removed.schema.json",
     "catalog.schema.json",
   ];
@@ -319,8 +581,8 @@ function assertAllowedProperties(obj, schemaDoc, fileLabel) {
   }
 }
 
-function validateRemoved(activeBots, activeSkills, activeMcp, removedSchema) {
-  const empty = { bots: [], skills: [], mcp: [] };
+function validateRemoved(activeBots, activeSkills, activeMcp, activePlugins, removedSchema) {
+  const empty = { bots: [], skills: [], mcp: [], plugins: [] };
   if (!fs.existsSync(REMOVED_PATH)) {
     return empty;
   }
@@ -334,9 +596,10 @@ function validateRemoved(activeBots, activeSkills, activeMcp, removedSchema) {
     bots: new Set(activeBots.map((b) => b.id)),
     skills: new Set(activeSkills.map((s) => s.name)),
     mcp: new Set(activeMcp.map((m) => m.slug)),
+    plugins: new Set(activePlugins.map((p) => p.slug)),
   };
   const out = {};
-  for (const kind of ["bots", "skills", "mcp"]) {
+  for (const kind of ["bots", "skills", "mcp", "plugins"]) {
     if (!Array.isArray(doc[kind])) {
       throw new Error(`removed.json: '${kind}' must be an array of slugs`);
     }
@@ -396,8 +659,18 @@ const mcp = mcpFiles.map((f) => {
   return validateMcpCatalogEntry(raw, f);
 });
 
-const removed = validateRemoved(bots, skills, mcp, schemas["removed.schema.json"]);
-const catalogObj = { version: 1, bots, skills, mcp, removed };
+const pluginFiles = fs.existsSync(PLUGINS_DIR)
+  ? fs.readdirSync(PLUGINS_DIR).filter((f) => f.endsWith(".json")).sort()
+  : [];
+const plugins = pluginFiles.map((f) => {
+  const raw = fs.readFileSync(path.join(PLUGINS_DIR, f), "utf8");
+  assertAllowedProperties(JSON.parse(raw), schemas["plugin.schema.json"], f);
+  return validatePluginEntry(raw, f);
+});
+validatePluginFamily(plugins);
+
+const removed = validateRemoved(bots, skills, mcp, plugins, schemas["removed.schema.json"]);
+const catalogObj = { version: 1, bots, skills, mcp, plugins, removed };
 assertAllowedProperties(catalogObj, schemas["catalog.schema.json"], "catalog.json");
 const catalogJson = JSON.stringify(catalogObj, null, 2) + "\n";
 
@@ -412,11 +685,11 @@ if (process.argv.includes("--check")) {
     process.exit(1);
   }
   console.log(
-    `Validated ${bots.length} bots, ${skills.length} skills, ${mcp.length} MCP/app entries, and ${Object.keys(schemas).length} schemas (removed: bots=${removed.bots.length}, skills=${removed.skills.length}, mcp=${removed.mcp.length}; catalog.json up to date).`,
+    `Validated ${bots.length} bots, ${skills.length} skills, ${mcp.length} MCP/app entries, ${plugins.length} plugins, and ${Object.keys(schemas).length} schemas (removed: bots=${removed.bots.length}, skills=${removed.skills.length}, mcp=${removed.mcp.length}, plugins=${removed.plugins.length}; catalog.json up to date).`,
   );
 } else {
   fs.writeFileSync(CATALOG_PATH, catalogJson, "utf8");
   console.log(
-    `Validated ${bots.length} bots, ${skills.length} skills, ${mcp.length} MCP/app entries, and ${Object.keys(schemas).length} schemas (removed: bots=${removed.bots.length}, skills=${removed.skills.length}, mcp=${removed.mcp.length}); wrote catalog.json.`,
+    `Validated ${bots.length} bots, ${skills.length} skills, ${mcp.length} MCP/app entries, ${plugins.length} plugins, and ${Object.keys(schemas).length} schemas (removed: bots=${removed.bots.length}, skills=${removed.skills.length}, mcp=${removed.mcp.length}, plugins=${removed.plugins.length}); wrote catalog.json.`,
   );
 }

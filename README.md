@@ -14,9 +14,10 @@
 | [`bots/`](bots/) | 兼容 `vcoderbot.grok/1` 规范的声明式岗位包（JSON），包含角色指令、工具白名单、审批规则、配套入门技能与建议例行任务 |
 | [`skills/`](skills/) | 带 YAML 头部的标准 Markdown 技能文档（单篇上限 32KB），遵循 `^[a-z0-9]+(-[a-z0-9]+)*$` 命名规范 |
 | [`mcp/`](mcp/) | 预置外部服务与 Streamable HTTP MCP 应用目录定义（JSON），可直接由 `vbot-controld` 启动加载或由管理员导入 |
-| [`schema/`](schema/) | `botspec` / `mcp` / `removed` / `catalog` 正式 JSON Schema（Draft 2020-12），由校验脚本强制检查字段边界 |
-| [`removed.json`](removed.json) | 显式下架墓碑清单（`bots` / `skills` / `mcp`）；`vbot-controld` 热同步时据此清理 `source='hub:*'` 旧记录且保留管理员覆盖项（`source='admin'`） |
-| [`catalog.json`](catalog.json) | 自动生成的岗位、技能、MCP 应用索引与下架墓碑清单（含 SHA-256 摘要），由 [`scripts/validate.mjs`](scripts/validate.mjs) 维护并受 CI 守卫 |
+| [`plugins/`](plugins/) | 声明式插件包（`vbot.plugin/1`）：用数据描述平台工具的 HTTP 调用与响应映射，由控制面插件引擎解释执行 |
+| [`schema/`](schema/) | `botspec` / `mcp` / `plugin` / `removed` / `catalog` 正式 JSON Schema（Draft 2020-12），由校验脚本强制检查字段边界 |
+| [`removed.json`](removed.json) | 显式下架墓碑清单（`bots` / `skills` / `mcp` / `plugins`）；`vbot-controld` 热同步时据此清理 `source='hub:*'` 旧记录且保留管理员覆盖项（`source='admin'`） |
+| [`catalog.json`](catalog.json) | 自动生成的岗位、技能、MCP 应用、插件索引与下架墓碑清单（含 SHA-256 摘要），由 [`scripts/validate.mjs`](scripts/validate.mjs) 维护并受 CI 守卫 |
 
 ## 官方预置岗位包
 
@@ -31,7 +32,30 @@
 | [`bots/committer-guard.json`](bots/committer-guard.json) | ⚡ **代码提审把关员** — 核查敏感配置路径、测试完备度与发版检查单 | `committer-onboarding` |
 | [`bots/feishu-concierge.json`](bots/feishu-concierge.json) | 📊 **飞书外勤管家** — 扫码建应用、配对绑定私聊与外出推送模式管理 | `feishu-onboarding` |
 
-## 预置外部服务与 MCP 应用目录（`mcp/`）
+## 声明式插件（`plugins/`）
+
+`plugins/<slug>.json` 是**声明式插件包**：用数据描述某平台的一组工具各调哪个 HTTP 接口、怎么填参数、怎么解读响应，由 `vbot-controld` 的插件引擎（`control/plugins`）解释执行。插件作者写数据、不写代码；接新平台只需往此目录加一个 JSON，git-sync 同步即生效，无需发布控制面。
+
+- 格式为 `vbot.plugin/1`（见 [`schema/plugin.schema.json`](schema/plugin.schema.json)）；新增原语时升版本号，旧声明永远可执行
+- **一平台一包**：`slug` 即连接标识，与 `mcp/` 条目并列；同族包用 `family` 标签标注，`validate.mjs` 强制同族包暴露相同的工具名集合、`input_schema` 与策略元数据
+- 工具名保持声明原名（`repo_list`、`pr_fetch` …），Bot 提示词、skill 正文与 `tools_allowlist` 引用无需改动
+- 写操作用 `write: true` + `always_confirm: true` 声明强制确认，用户无法通过连接或权限设置绕过
+- 声明只承载"REST 调用 + JSON 变换"：不支持条件分支、通用循环（仅 `body_list` 受限特例）、本地文件输入与非 HTTP 协议——这类需求请写独立 MCP 服务并以 `mcp/` 条目接入
+
+当前预置：`github.json`、`gitea.json`（`family: code-review`，评审五件套）。
+
+### 选型规则：新能力放哪里
+
+| 需求形态 | 接入方式 | 是否需要发布控制面 |
+| :--- | :--- | :--- |
+| 对方已提供 MCP 服务 | `mcp/` 加 `kind=mcp_http` 条目 | 否 |
+| 对方只有 REST API，逻辑是"调接口 + 处理 JSON" | `plugins/` 加声明包 | 否 |
+| 需要复杂逻辑、多服务共用工具、或非 HTTP 协议 | 写独立 MCP 服务，再按第一行接入 | 否（服务独立发布） |
+| 需要平台深集成（审批交互、Agent 运行时） | 控制面原生实现 | 是 |
+
+拿不准时先试声明式，表达不了再升级。
+
+
 
 | 配置文件 | 类型 (`kind`) | 鉴权模式 | 说明 |
 | :--- | :---: | :---: | :--- |

@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/curu-labs/vbot-hub/main/schema/catalog.schema.json",
   "title": "VBot Hub Catalog Index (catalog.json)",
-  "description": "Generated index manifest for bots, skills, MCP catalog entries, and tombstones maintained by scripts/validate.mjs.",
+  "description": "Generated index manifest for bots, skills, MCP catalog entries, declarative plugins, and tombstones maintained by scripts/validate.mjs.",
   "type": "object",
-  "required": ["version", "bots", "skills", "mcp", "removed"],
+  "required": ["version", "bots", "skills", "mcp", "plugins", "removed"],
   "additionalProperties": false,
   "properties": {
     "version": {
@@ -82,6 +82,35 @@
           "auth_type": { "type": "string", "enum": ["token", "oauth", "none"] },
           "endpoint_url": { "type": "string", "format": "uri" },
           "path": { "type": "string", "pattern": "^mcp/[a-z0-9]+(-[a-z0-9]+)*\\.json$" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "family",
+          "title",
+          "description",
+          "provider",
+          "format",
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "family": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "icon": { "type": "string", "pattern": "^icons/[a-z0-9]+(-[a-z0-9]+)*\\.svg$" },
+          "icon_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "description": { "type": "string", "minLength": 1 },
+          "provider": { "type": "string", "enum": ["vbot", "official"] },
+          "format": { "type": "string" },
+          "path": { "type": "string", "pattern": "^plugins/[a-z0-9]+(-[a-z0-9]+)*\\.json$" },
           "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
         }
       }

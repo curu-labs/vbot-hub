@@ -1,0 +1,233 @@
+{
+  "format": "vbot.plugin/1",
+  "slug": "gitea",
+  "family": "code-review",
+  "title": "Gitea 代码评审",
+  "icon": "icons/gitea.svg",
+  "description": "查看自建或云端 Gitea 的仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位",
+  "provider": "vbot",
+  "auth": {
+    "type": "token",
+    "default_endpoint": "https://gitea.com/api/v1",
+    "token_header": "Authorization",
+    "token_prefix": "token ",
+    "token_hint": "在 Gitea → 设置 → 应用 → 生成令牌 创建访问令牌"
+  },
+  "dispatch": { "capable": true, "forge_kind": "gitea" },
+  "probe": { "method": "GET", "path": "/user" },
+  "tools": [
+    {
+      "name": "repo_list",
+      "description": "只读列出已授权 Gitea 连接下可访问的最近更新代码仓库列表。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "connection_id": { "type": "string", "description": "可选指定代码托管连接 ID" },
+          "limit": { "type": "integer", "description": "返回数量上限（默认 30，最大 50）", "minimum": 1, "maximum": 50 }
+        }
+      },
+      "pre_requests": [
+        { "id": "me", "request": { "method": "GET", "path": "/user" }, "extract": { "uid": "$.id" } }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/repos/search",
+        "query": {
+          "uid": "{{me.uid}}",
+          "private": "true",
+          "sort": "updated",
+          "order": "desc",
+          "limit": "{limit|30}",
+          "page": "1"
+        }
+      },
+      "response_map": {
+        "type": "list",
+        "items_path": "$.data",
+        "fields": {
+          "full_name": "$.full_name",
+          "html_url": "$.html_url",
+          "default_branch": "$.default_branch",
+          "private": "$.private"
+        },
+        "coerce": { "private": "bool" }
+      }
+    },
+    {
+      "name": "pr_list",
+      "description": "只读列出指定 Gitea 仓库的 Pull Request 列表，支持按状态、作者或标题关键词筛选。",
+      "input_schema": {
+        "type": "object",
+        "required": ["repo"],
+        "properties": {
+          "repo": { "type": "string", "description": "目标仓库 owner/repo" },
+          "state": { "type": "string", "enum": ["open", "closed", "all"], "description": "默认 open" },
+          "author": { "type": "string", "description": "可选按作者筛选" },
+          "query": { "type": "string", "description": "可选按标题关键词筛选" },
+          "limit": { "type": "integer", "description": "返回条数上限（默认 20，最大 50）", "minimum": 1, "maximum": 50 },
+          "connection_id": { "type": "string", "description": "可选指定连接 ID" }
+        }
+      },
+      "derivations": {
+        "owner": { "from": "repo", "op": "split_prefix", "sep": "/" },
+        "name": { "from": "repo", "op": "split_suffix", "sep": "/" }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/repos/{owner}/{name}/pulls",
+        "query": { "state": "{state|open}", "sort": "recentupdate" }
+      },
+      "pagination": { "page_param": "page", "per_page_param": "limit", "page_size": 30, "max_fetch": 150 },
+      "filter": [
+        { "field": "$.user.login", "op": "eq_ignore_case", "arg": "{{author}}", "optional": true },
+        { "field": "$.title", "op": "contains", "arg": "{{query}}", "optional": true }
+      ],
+      "response_map": {
+        "type": "list",
+        "fields": {
+          "number": "$.number",
+          "title": "$.title",
+          "state": "$.state",
+          "user": "$.user.login",
+          "head": "$.head.ref",
+          "base": "$.base.ref",
+          "html_url": "$.html_url"
+        },
+        "fallbacks": { "number": "$.index" },
+        "coerce": { "number": "int" }
+      }
+    },
+    {
+      "name": "pr_fetch",
+      "description": "只读拉取 Gitea 仓库指定 Pull Request 的标题、描述、分支信息、文件级 Patch Diff 与历史行内评审线程。",
+      "taint": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["repo", "pr_number"],
+        "properties": {
+          "repo": { "type": "string", "description": "目标仓库 owner/repo" },
+          "pr_number": { "type": "integer", "description": "PR 编号（正整数）", "minimum": 1 },
+          "connection_id": { "type": "string", "description": "可选指定连接 ID" }
+        }
+      },
+      "derivations": {
+        "owner": { "from": "repo", "op": "split_prefix", "sep": "/" },
+        "name": { "from": "repo", "op": "split_suffix", "sep": "/" }
+      },
+      "pre_requests": [
+        {
+          "id": "files",
+          "request": { "method": "GET", "path": "/repos/{owner}/{name}/pulls/{pr_number}/files" },
+          "extract": { "items": "$[*]" }
+        },
+        {
+          "id": "threads",
+          "request": { "method": "GET", "path": "/repos/{owner}/{name}/pulls/{pr_number}/comments" },
+          "extract": { "items": "$[*]" }
+        }
+      ],
+      "request": { "method": "GET", "path": "/repos/{owner}/{name}/pulls/{pr_number}" },
+      "response_map": {
+        "type": "object",
+        "fields": {
+          "number": "$.number",
+          "title": "$.title",
+          "state": "$.state",
+          "html_url": "$.html_url",
+          "user": "$.user.login",
+          "head": "$.head.ref",
+          "base": "$.base.ref",
+          "body": "$.body"
+        },
+        "fallbacks": { "number": "$.index" },
+        "extras": { "files": "files.items", "prior_threads": "threads.items" },
+        "coerce": { "number": "int" }
+      }
+    },
+    {
+      "name": "pr_comment",
+      "description": "向 Gitea Pull Request 提交结构化审查结论与行级评审意见（触发待办收件箱审批，用户微调批准后发出）。",
+      "write": true,
+      "always_confirm": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["repo", "pr_number", "body"],
+        "properties": {
+          "repo": { "type": "string", "description": "目标仓库 owner/repo" },
+          "pr_number": { "type": "integer", "description": "PR 编号", "minimum": 1 },
+          "event": { "type": "string", "enum": ["COMMENT", "REQUEST_CHANGES", "APPROVE"], "description": "评审结论类型，默认 COMMENT" },
+          "body": { "type": "string", "description": "结构化总评 Markdown" },
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "line", "body"],
+              "properties": {
+                "path": { "type": "string" },
+                "line": { "type": "integer" },
+                "body": { "type": "string" }
+              }
+            }
+          },
+          "connection_id": { "type": "string", "description": "可选指定连接 ID" }
+        }
+      },
+      "derivations": {
+        "owner": { "from": "repo", "op": "split_prefix", "sep": "/" },
+        "name": { "from": "repo", "op": "split_suffix", "sep": "/" }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/repos/{owner}/{name}/pulls/{pr_number}/reviews",
+        "body": { "event": "{event|COMMENT}", "body": "{body}" }
+      },
+      "body_list": {
+        "from": "comments",
+        "item": { "path": "{path}", "new_position": "{line}", "body": "{body}" },
+        "item_required": ["path", "line", "body"],
+        "skip_invalid": true
+      },
+      "preview": {
+        "title": "向 {repo}#{pr_number} 发布代码评审结论（{event|COMMENT}）",
+        "fields": {
+          "repo": "{repo}",
+          "pr_number": "{pr_number}",
+          "event": "{event|COMMENT}",
+          "inline_count": "{comments|0}"
+        }
+      },
+      "success_text": "已向 {repo}#{pr_number} 发布代码评审结论（{event|COMMENT}）"
+    },
+    {
+      "name": "pr_resolve_thread",
+      "description": "在二次评审 PR 并确认上一轮指出的问题已修复后，将对应的历史行内评审线程标记为已解决。",
+      "write": true,
+      "always_confirm": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["repo", "pr_number", "thread_id"],
+        "properties": {
+          "repo": { "type": "string", "description": "目标仓库 owner/repo" },
+          "pr_number": { "type": "integer", "description": "PR 编号", "minimum": 1 },
+          "thread_id": { "type": "string", "description": "pr_fetch 返回的 prior_threads[].thread_id" },
+          "note": { "type": "string", "description": "可选解决确认说明" },
+          "connection_id": { "type": "string", "description": "可选指定连接 ID" }
+        }
+      },
+      "derivations": {
+        "owner": { "from": "repo", "op": "split_prefix", "sep": "/" },
+        "name": { "from": "repo", "op": "split_suffix", "sep": "/" }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/repos/{owner}/{name}/pulls/comments/{thread_id}/resolve",
+        "body": {}
+      },
+      "preview": {
+        "title": "将 Gitea PR {repo}#{pr_number} 评审线程 {thread_id} 标记为已解决",
+        "fields": { "repo": "{repo}", "pr_number": "{pr_number}", "thread_id": "{thread_id}" }
+      },
+      "success_text": "已将 Gitea PR {repo}#{pr_number} 的评审线程 {thread_id} 标记为已解决"
+    }
+  ]
+}

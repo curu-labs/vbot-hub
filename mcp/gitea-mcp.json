@@ -7,6 +7,7 @@
   "kind": "mcp_http",
   "auth_type": "token",
   "endpoint_url": "https://gitea.cn/mcp",
+  "provides": ["code_host"],
   "token_header": "Authorization",
   "token_prefix": "Bearer ",
   "oauth_authorize_path": "/login/oauth/authorize",

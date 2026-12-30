@@ -1,0 +1,17 @@
+{
+  "app_id": "builtin-tavily-search",
+  "slug": "tavily-search",
+  "title": "Tavily 网页搜索",
+  "icon": "icons/search.svg",
+  "description": "联网检索最新网页、技术文档与新闻摘要（平台共享模式：管理员配置一次 Tavily API Key，全员 AI 同事免配置即可联网搜索）",
+  "kind": "mcp_http",
+  "auth_type": "token",
+  "scope": "platform",
+  "provides": ["web_search"],
+  "endpoint_url": "https://mcp.tavily.com/mcp/",
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "token_create_url": "https://app.tavily.com/home",
+  "token_hint": "在 Tavily 控制台创建 API Key 后，由管理员在「应用目录」中填入平台共享凭据（全员共用，无需个人配置）",
+  "enabled": true
+}

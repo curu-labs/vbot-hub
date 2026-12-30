@@ -7,6 +7,13 @@
   "kind": "github",
   "auth_type": "token",
   "endpoint_url": "https://api.github.com",
+  "probe_path": "/user",
+  "provides": ["code_host"],
+  "device_flow": {
+    "device_code_url": "https://github.com/login/device/code",
+    "token_url": "https://github.com/login/oauth/access_token",
+    "scope": "repo read:org"
+  },
   "token_header": "Authorization",
   "token_prefix": "Bearer ",
   "token_create_url": "https://github.com/settings/tokens/new?scopes=repo,read:org&description=VBot",

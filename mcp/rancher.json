@@ -6,7 +6,7 @@
   "description": "查询与管理 Rancher Kubernetes 集群和工作负载，默认开启审批保护",
   "kind": "mcp_http",
   "auth_type": "token",
-  "endpoint_url": "https://mock.rancher.mcp",
+  "endpoint_url": "https://rancher.example.com/mcp",
   "token_header": "R_token",
   "token_prefix": "",
   "token_hint": "在 Rancher → API & Keys 生成个人 Bearer Token 粘贴至此",

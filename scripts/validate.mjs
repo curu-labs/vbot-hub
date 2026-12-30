@@ -194,6 +194,27 @@ function validateBotSpec(raw, fileLabel, publicSkillNames) {
   if (spec.default_primary !== undefined && typeof spec.default_primary !== "boolean") {
     throw new Error(`${fileLabel}: 'default_primary' must be a boolean when provided`);
   }
+  if (spec.plugins !== undefined) {
+    if (!Array.isArray(spec.plugins)) {
+      throw new Error(`${fileLabel}: 'plugins' must be an array`);
+    }
+    const seenApps = new Set();
+    for (const ref of spec.plugins) {
+      if (!ref || typeof ref !== "object" || Object.keys(ref).some((k) => k !== "app" && k !== "tools")) {
+        throw new Error(`${fileLabel}: every plugins entry must be an object with only 'app' and 'tools'`);
+      }
+      if (typeof ref.app !== "string" || !SLUG_RE.test(ref.app)) {
+        throw new Error(`${fileLabel}: plugins entry 'app' must be a lowercase kebab-case slug`);
+      }
+      if (seenApps.has(ref.app)) {
+        throw new Error(`${fileLabel}: duplicate plugins entry for '${ref.app}'`);
+      }
+      seenApps.add(ref.app);
+      if (!Array.isArray(ref.tools) || ref.tools.length === 0 || ref.tools.some((t) => typeof t !== "string" || !t.trim())) {
+        throw new Error(`${fileLabel}: plugins entry '${ref.app}' must list at least one tool name`);
+      }
+    }
+  }
   if (spec.getting_started !== undefined) {
     if (typeof spec.getting_started !== "string" || !SLUG_RE.test(spec.getting_started)) {
       throw new Error(`${fileLabel}: 'getting_started' must be a valid skill slug`);
@@ -668,6 +689,28 @@ const plugins = pluginFiles.map((f) => {
   return validatePluginEntry(raw, f);
 });
 validatePluginFamily(plugins);
+
+// Bot plugin references must point at a real package and at tools it declares.
+const pluginToolNames = new Map(
+  pluginFiles.map((f) => {
+    const decl = JSON.parse(fs.readFileSync(path.join(PLUGINS_DIR, f), "utf8"));
+    return [decl.slug, new Set(decl.tools.map((t) => t.name))];
+  }),
+);
+for (const f of botFiles) {
+  const spec = JSON.parse(fs.readFileSync(path.join(BOTS_DIR, f), "utf8"));
+  for (const ref of spec.plugins ?? []) {
+    const declared = pluginToolNames.get(ref.app);
+    if (!declared) {
+      throw new Error(`${f}: plugins entry references unknown plugin '${ref.app}' (no plugins/${ref.app}.json)`);
+    }
+    for (const tool of ref.tools) {
+      if (!declared.has(tool)) {
+        throw new Error(`${f}: plugins entry '${ref.app}' lists undeclared tool '${tool}'`);
+      }
+    }
+  }
+}
 
 const removed = validateRemoved(bots, skills, mcp, plugins, schemas["removed.schema.json"]);
 const catalogObj = { version: 1, bots, skills, mcp, plugins, removed };

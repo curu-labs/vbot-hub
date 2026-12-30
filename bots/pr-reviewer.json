@@ -27,6 +27,9 @@
   ],
   "skills": [],
   "routines": [],
-  "plugins": [],
+  "plugins": [
+    {"app": "github", "tools": ["repo_list", "pr_list", "pr_fetch", "pr_comment", "pr_resolve_thread"]},
+    {"app": "gitea", "tools": ["repo_list", "pr_list", "pr_fetch", "pr_comment", "pr_resolve_thread"]}
+  ],
   "memories": []
 }

@@ -132,8 +132,29 @@
     },
     "plugins": {
       "type": "array",
-      "items": {},
-      "description": "Reserved declarative plugin descriptors."
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["app", "tools"],
+        "properties": {
+          "app": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Plugin slug; must match a plugins/<slug>.json package."
+          },
+          "tools": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Declared tool names granted on create; any declared tool not listed is denied. Must exist in the plugin package."
+          }
+        }
+      },
+      "description": "Declarative plugin tools this bot uses. Hub templates auto-grant these on create (user-confirmed); imported specs never auto-grant."
     },
     "memories": {
       "type": "array",

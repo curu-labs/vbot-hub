@@ -23,7 +23,7 @@
       "path": "bots/committer-guard.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "85254108a47b25995273f45a57bd155cf8e575508698550358a4a44f97db7c42"
+      "sha256": "ba66fe16c50bb5e85094c0f4846e06e905f63e00bb60f3a32ca3746c0df66640"
     },
     {
       "id": "feishu-concierge",
@@ -83,7 +83,7 @@
       "path": "bots/pr-reviewer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "f16e16d8e3d1b19e98a619faef53b4b78848a97757ad864cd72d93d051c58dc5"
+      "sha256": "cee7ffa0af56cf1740d54dbcc27674c523437c8c5304dcd8b7b06eea2224e244"
     },
     {
       "id": "swe-engineer",
@@ -95,7 +95,7 @@
       "path": "bots/swe-engineer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "26aecf6cf476476e41125891773269d4ed893ce70a11a9cc06d90ebc82cdab9d"
+      "sha256": "ad61f63a7ed74125a7a85b7f8d74ae39d2a1891aa2bed9944cec8227ac6ad4ad"
     }
   ],
   "skills": [

@@ -43,7 +43,7 @@
     },
     "kind": {
       "type": "string",
-      "enum": ["mcp_http", "coder"]
+      "enum": ["mcp_http", "http_api"]
     },
     "auth_type": {
       "type": "string",

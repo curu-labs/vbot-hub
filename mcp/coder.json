@@ -3,7 +3,7 @@
   "slug": "coder",
   "title": "K8s Coder",
   "description": "连接个人常驻 K8s Coder 远程研发工作区，供办公同事向 VCoder Cloud 派发独立 Git Worktree 编程任务并一键跳转 Web IDE",
-  "kind": "coder",
+  "kind": "http_api",
   "auth_type": "token",
   "endpoint_url": "https://coder.example.com",
   "probe_path": "/api/v2/users/me",

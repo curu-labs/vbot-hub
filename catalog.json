@@ -11,7 +11,7 @@
       "path": "bots/chief-assistant.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "82df08b881199e689af49f009541dd03385e74e15b42696e3c40c2a7e51151ce"
+      "sha256": "3c8303600d90e07df42516331b8309fe0e4424307aeae4b423a86df7fc295895"
     },
     {
       "id": "committer-guard",
@@ -23,7 +23,7 @@
       "path": "bots/committer-guard.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "3ee324bb3533100942eecfd8f80b0b874212f7158ecb3a0aa4a844ecd104c63c"
+      "sha256": "e06544f42d107517bd540db7b64b4810211a4830fdc7290bc2f8798e0a515927"
     },
     {
       "id": "feishu-concierge",
@@ -35,7 +35,7 @@
       "path": "bots/feishu-concierge.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "d9bf2c2c122cc99072fb57907765b0755159aeebb3723351468109d5a511ab04"
+      "sha256": "32e8b05bf3356c8fe705a0b64c2c981d54cf5068f3b8d7d1df47e252a3c842de"
     },
     {
       "id": "oncall-sentinel",
@@ -95,7 +95,7 @@
       "path": "bots/swe-engineer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "6af5191a67bff3bf6b7d1e1efcb7332326c32b8491f8fde2789d37b416a7cf0f"
+      "sha256": "9be75f5f94d154ba8c07f1b77887a0ea6a3a117f288bb33a9c102d756d834fca"
     }
   ],
   "skills": [
@@ -109,7 +109,7 @@
       "name": "branch-stop-loss",
       "description": "主分支变红、误合或发布异常需要止损、回滚或清理过期分支时使用。",
       "path": "skills/branch-stop-loss.md",
-      "sha256": "20b8a5c1c081b58c9c823fada6b070b6111bc32b98f0b821a1666e6901920e4f"
+      "sha256": "f854ff32ac75d729d65995f38f76c2129beacaa4381f59dd27d741f3ab281d17"
     },
     {
       "name": "codereview-onboarding",
@@ -139,7 +139,7 @@
       "name": "feishu-onboarding",
       "description": "飞书外勤管家刚被创建或首次对话时使用：简短介绍飞书私聊接入与跨同事分流用途，直接弹出连接卡片（支持扫码一键建应用或手动填凭据），按需生成配对码，并引导发送测试消息。",
       "path": "skills/feishu-onboarding.md",
-      "sha256": "d32ab24c27506dfb9c810f55a9d3f653f3860debdabaccd10b363077c8b90a26"
+      "sha256": "f7560f4a5a9f05cab1ebae5c127374416b7d825f66ee69025c5bfacfd638d5ca"
     },
     {
       "name": "plane-onboarding",
@@ -163,19 +163,19 @@
       "name": "repo-architecture-map",
       "description": "用户想看某个仓库的架构图、目录结构梳理或模块依赖图时使用。",
       "path": "skills/repo-architecture-map.md",
-      "sha256": "867d2237eb4f5655e5fa9c034e63042dbf6f0a4b5c2db9b28b98e3dddf5df3d9"
+      "sha256": "b7dd9bb94c8a6048b3e8eb155f92de85d705f6448c1b9428c4ff922bdd651732"
     },
     {
       "name": "repo-governance-audit",
       "description": "巡检仓库治理状态（分支保护、CODEOWNERS、密钥/依赖风险、超大 diff、直推主分支）时使用。",
       "path": "skills/repo-governance-audit.md",
-      "sha256": "ff08285c96f76e7c6f8e3994127482ca0a4f3e1846aa1a6fe5252a54dba7c3d1"
+      "sha256": "4ef095d6bdedd2effadb1dd276bb4bac6e95bdf8cce9af1873878a4211b99744"
     },
     {
       "name": "swe-onboarding",
       "description": "新用户第一次使用 SWE 工程师 Bot 时使用：简短自我介绍、引导连接源码托管与常驻 K8s Coder 工作区、确认重点工程方向、主要仓库与交付形态，并随时让路给真实开发需求。",
       "path": "skills/swe-onboarding.md",
-      "sha256": "14c7b061b0e33cd396094bda6d560d650d1acb566e3a420503a39fd30e1f18ac"
+      "sha256": "8be8b16e8d419cc39936414a5dd7a05e8832f43b436a49e9705d462bb297159e"
     },
     {
       "name": "write-skill",
@@ -190,11 +190,11 @@
       "slug": "coder",
       "title": "K8s Coder",
       "description": "连接个人常驻 K8s Coder 远程研发工作区，供办公同事向 VCoder Cloud 派发独立 Git Worktree 编程任务并一键跳转 Web IDE",
-      "kind": "coder",
+      "kind": "http_api",
       "auth_type": "token",
       "endpoint_url": "https://coder.example.com",
       "path": "mcp/coder.json",
-      "sha256": "5b7130c035e23cee2919382358dc82decbb663822bfc6a5359bc0c3640c87b95"
+      "sha256": "198d6da870a45b92b4f78877e45f635efd3cfbe04aff07dbb0d6ad5fa2d75c50"
     },
     {
       "app_id": "builtin-confluence",

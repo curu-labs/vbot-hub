@@ -1,0 +1,16 @@
+{
+  "app_id": "builtin-linear",
+  "slug": "linear",
+  "title": "Linear",
+  "icon": "icons/linear.svg",
+  "description": "官方远程 Linear MCP：查询与创建 Issue、项目、周期与评论，支持一键 OAuth 网页授权",
+  "kind": "mcp_http",
+  "auth_type": "oauth",
+  "endpoint_url": "https://mcp.linear.app/mcp",
+  "provides": ["issue_tracker"],
+  "always_confirm": ["delete_issue"],
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "token_hint": "点击「一键登录授权」完成 OAuth 授权；如需手动连接，可在 Linear Settings → API 生成 Personal API Key 粘贴至此",
+  "enabled": true
+}

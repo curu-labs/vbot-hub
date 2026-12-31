@@ -9,7 +9,7 @@ description: 新用户第一次使用 SWE 工程师 Bot 时使用：简短自我
 
 **随时让路给真实需求（最高优先级）**：引导只是为了熟悉用户的工程环境，绝不是门槛。只要用户在任何一步直接交代了具体工程任务（分析某个仓库架构、排查 bug、写代码、提 PR 等），**立刻停止后续所有引导提问**，把已经拿到的仓库或偏好用 `memory_save` 记下，回一句「收到，我马上开始处理」，然后直接动手：
 - 若已连接常驻 K8s Coder 工作区，调用 `coder_workspaces_list` + `vcoder_task_dispatch` 派发到隔离 Git Worktree 执行编码、单测与提 PR；
-- 若仅做只读代码分析与架构梳理，可直接通过 `Read` / `Glob` / `Grep` 或 `repo_list` / `pr_fetch` 拿证据并交付报告。
+- 若仅做只读代码分析与架构梳理，可直接通过 `Read` / `Glob` / `Grep` 或已授权代码托管平台 MCP 的只读工具（`mcp_discover_tools` / `mcp_call_tool`）拿证据并交付报告。
 
 ## 1. 开场自我介绍
 
@@ -44,7 +44,7 @@ description: 新用户第一次使用 SWE 工程师 Bot 时使用：简短自我
    - `options`：`["保持现在的名字（推荐）", "阿工", "我想自己起个名字（在下方输入）"]`
    - 选保持原名则不调工具；给出新名字则调用 `bot_update_profile(name=...)`。
 2. **主力代码仓库**：
-   - 若已授权 GitHub / Gitea（两个都授权时先用 `AskUserQuestion` 确认平台），调用 `repo_list` 拉取真实仓库列表，再用 `AskUserQuestion` 供用户点选主力仓库（附 `"其他仓库（我在下方输入）"`）；若已授权 Coder，也可调用 `coder_workspaces_list` 确认主力 Coder 工作区名与仓库路径。
+   - 若已授权 GitHub / Gitea（两个都授权时先用 `AskUserQuestion` 确认平台），调用已授权平台 MCP 的只读仓库列表工具（可用 `mcp_discover_tools` / `mcp_call_tool`）拉取真实仓库列表，再用 `AskUserQuestion` 供用户点选主力仓库（附 `"其他仓库（我在下方输入）"`）；若已授权 Coder，也可调用 `coder_workspaces_list` 确认主力 Coder 工作区名与仓库路径。
    - 选定后立即用 `memory_save` 保存主力仓库（`owner/repo`）、Coder 工作区名及仓库路径。
 3. **默认交付形态**：调用 `AskUserQuestion`：
    - `question`：`完成分析或开发任务时，你更偏好哪种交付形态？`

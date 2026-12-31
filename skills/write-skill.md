@@ -15,7 +15,7 @@ description: 用户想把一套验证过的做事步骤固化保存为可复用�
    - **必须写成「什么时候用」的触发条件句**（例如：「准备发版、整理待发布变更、核对发布检查项或起草 Release Notes 时使用」），保持一句话精炼直观，不要写成冗长空泛的功能宣传语。
 3. **规范技能命名（`name`）**：只使用小写英文字母、数字与连字符（kebab-case），如 `weekly-release-check`、`incident-triage`，长度不超过 64 字节。
 4. **组织清晰的 Markdown 正文（`body`）**：
-   - 写清目标、前置输入、分步操作规程、引用的真实工具名（如 `AskUserQuestion`、`deliver_file`、`pr_fetch` 等）、期望产出格式以及常见防坑边界；
+   - 写清目标、前置输入、分步操作规程、引用的真实工具名（如 `AskUserQuestion`、`deliver_file`、`mcp_discover_tools` 等）、期望产出格式以及常见防坑边界；
    - **安全红线**：严禁在技能正文中写入任何 API Key、Token、密码、私密内网凭据或个人隐私信息。
 5. **调用 `skill_save(name, description, body)` 提交审批**：
    - 系统会向用户弹出完整技能预览审批卡，用户确认批准后立即落库生效；

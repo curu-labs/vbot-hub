@@ -1,0 +1,15 @@
+{
+  "app_id": "builtin-sentry",
+  "slug": "sentry",
+  "title": "Sentry",
+  "icon": "icons/sentry.svg",
+  "description": "官方远程 Sentry MCP：排查线上异常堆栈、Issue 趋势与发布回归，支持一键 OAuth 网页授权",
+  "kind": "mcp_http",
+  "auth_type": "oauth",
+  "endpoint_url": "https://mcp.sentry.dev/mcp",
+  "provides": ["error_tracking"],
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "token_hint": "点击「一键登录授权」完成 OAuth 授权；适合值班排障与 SWE 根因定位",
+  "enabled": true
+}

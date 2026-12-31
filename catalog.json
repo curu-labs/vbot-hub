@@ -23,7 +23,7 @@
       "path": "bots/committer-guard.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "69ec875c44ba8870450d02e3d99e94eecff4c38c26c8037a2734a52051c83bf6"
+      "sha256": "3ee324bb3533100942eecfd8f80b0b874212f7158ecb3a0aa4a844ecd104c63c"
     },
     {
       "id": "feishu-concierge",
@@ -79,11 +79,11 @@
       "avatar": "🔍",
       "role": "pr_review",
       "default_primary": false,
-      "description": "帮你查看和深度评审 GitHub 或 Gitea 上的 Pull Request：支持按仓库与条件筛选列出 PR，只读拉取变更定位并发、安全与回归缺陷，并经你审批后提交结构化评审意见或关闭已修复线程。",
+      "description": "帮你查看和深度评审 GitHub 或 Gitea 上的 Pull Request：支持通过已授权的代码托管 MCP 按仓库与条件筛选列出 PR，只读拉取变更定位并发、安全与回归缺陷，并经你审批后提交结构化评审意见。",
       "path": "bots/pr-reviewer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "6db4a91b038a5e17f0beb365b172236b0102693c707fb144c92b5ed56555b587"
+      "sha256": "781ce99d74b1590e02e0c890282c8901ced8c21adb00ba210e3ea8e747484c3c"
     },
     {
       "id": "swe-engineer",
@@ -95,7 +95,7 @@
       "path": "bots/swe-engineer.json",
       "skill_count": 0,
       "routine_count": 0,
-      "sha256": "90b6513b76a632ce17354d5502724379564e217ca6ef673a053dd8ad37bddce0"
+      "sha256": "6af5191a67bff3bf6b7d1e1efcb7332326c32b8491f8fde2789d37b416a7cf0f"
     }
   ],
   "skills": [
@@ -109,25 +109,25 @@
       "name": "branch-stop-loss",
       "description": "主分支变红、误合或发布异常需要止损、回滚或清理过期分支时使用。",
       "path": "skills/branch-stop-loss.md",
-      "sha256": "3a55ca971dbae2441e74ef0ea6ec80317e7790d86edb599f009ce1ecf9de742e"
+      "sha256": "20b8a5c1c081b58c9c823fada6b070b6111bc32b98f0b821a1666e6901920e4f"
     },
     {
       "name": "codereview-onboarding",
-      "description": "代码评审员刚被创建或首次对话时使用：简短介绍只读评审定位，引导连接并授权 GitHub 或 Gitea，用 repo_list 与 pr_list 选定待审 PR，并通过 pr_fetch + pr_comment 完成首次评审体验。",
+      "description": "代码评审员刚被创建或首次对话时使用：简短介绍只读评审定位，引导连接并授权 GitHub 或 Gitea MCP，选定目标仓库与待审 PR，并完成首次评审与受控评论体验。",
       "path": "skills/codereview-onboarding.md",
-      "sha256": "aef61706449a928ebfe1514c2d241ecdd65fd56fd5c6b94ce889fa18d5bcf5ac"
+      "sha256": "75d5164c4e7d8fcd7f2302362b168b211c3479d1a965242e5a749f0772c9b52b"
     },
     {
       "name": "committer-onboarding",
-      "description": "代码提审把关员（Committer Bot）刚被创建或首次对话时使用：简短介绍守门人定位与边界，引导连接并授权 GitHub 或 Gitea，用 repo_list 选定目标仓库，并通过选项卡录入合入门禁、高风险路径、白名单与止损约定。",
+      "description": "代码提审把关员（Committer Bot）刚被创建或首次对话时使用：简短介绍守门人定位与边界，引导连接并授权 GitHub 或 Gitea MCP，选定目标仓库，并通过选项卡录入合入门禁、高风险路径、白名单与止损约定。",
       "path": "skills/committer-onboarding.md",
-      "sha256": "913ebf819adf6aa1c92b27ab9092b7b865c570f6e53e80d583a25c1410b06695"
+      "sha256": "b16ebc75a5a4557063596eb8ba4e1104c2797c67fcd7f3fc422ae83ad3fbb05c"
     },
     {
       "name": "controlled-merge-check",
       "description": "评估一个 PR 能否合入、执行合入门禁核查与受控合入时使用。",
       "path": "skills/controlled-merge-check.md",
-      "sha256": "5c5ee2aee17239b794da31fdb2375fbd2e845302e408ab91646fd9cbb819a53a"
+      "sha256": "ea21846f69196dce8df00208bbbe163d3833508a080e7cd5d9d562c746498a94"
     },
     {
       "name": "export-bot-template",
@@ -157,7 +157,7 @@
       "name": "release-prep",
       "description": "准备发版、整理待发布变更、核对发布检查项、起草 Release Notes 或跟踪发布状态时使用。",
       "path": "skills/release-prep.md",
-      "sha256": "47484c1e7ae2595ee623f3c334a81884f2e90acdba31e9a5695a2ed0a8157218"
+      "sha256": "4ccaf8ae1bd6f59680d25a7b65b4be950007a00573b658fa654716fb9866c92c"
     },
     {
       "name": "repo-architecture-map",
@@ -169,19 +169,19 @@
       "name": "repo-governance-audit",
       "description": "巡检仓库治理状态（分支保护、CODEOWNERS、密钥/依赖风险、超大 diff、直推主分支）时使用。",
       "path": "skills/repo-governance-audit.md",
-      "sha256": "076adcbac98033613d919b104735adcb36311864f7d8a78725c3f42e429b5519"
+      "sha256": "ff08285c96f76e7c6f8e3994127482ca0a4f3e1846aa1a6fe5252a54dba7c3d1"
     },
     {
       "name": "swe-onboarding",
       "description": "新用户第一次使用 SWE 工程师 Bot 时使用：简短自我介绍、引导连接源码托管与常驻 K8s Coder 工作区、确认重点工程方向、主要仓库与交付形态，并随时让路给真实开发需求。",
       "path": "skills/swe-onboarding.md",
-      "sha256": "d4ba7fc89692f52f43bedd83df607186336bf4e5c5a5affe3fe5ab3352940ddd"
+      "sha256": "14c7b061b0e33cd396094bda6d560d650d1acb566e3a420503a39fd30e1f18ac"
     },
     {
       "name": "write-skill",
       "description": "用户想把一套验证过的做事步骤固化保存为可复用技能，或你发现某类高频 SOP 值得沉淀为云端技能时使用；技能只有调用 skill_save 并经用户批准才算创建成功。",
       "path": "skills/write-skill.md",
-      "sha256": "dfbb9c38d0727c02f74759afee00d593d9f0213811c9f2f2919b3a52282872bc"
+      "sha256": "f57ba91ec8ae57e1d23783d6bf973015e13d693676aae78f3faa6c7a64b79bad"
     }
   ],
   "mcp": [
@@ -223,43 +223,17 @@
       "sha256": "2f04f30f8a5c3d02a715245739e25a160ea98cbc2e3f17feca919c4d7f5561d3"
     },
     {
-      "app_id": "builtin-gitea-mcp",
-      "slug": "gitea-mcp",
-      "title": "Gitea (MCP)",
-      "icon": "icons/gitea.svg",
-      "icon_sha256": "2989da5c9a899815de8987e7c11a808c3c682f91b100a73d9702edc63444d865",
-      "description": "在代码评审之外，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批（服务地址请按实际 Gitea 实例修改）",
-      "kind": "mcp_http",
-      "auth_type": "token",
-      "endpoint_url": "https://gitea.cn/mcp",
-      "path": "mcp/gitea-mcp.json",
-      "sha256": "483af96cfddff78217df836dee24275fb4e01a4a8f9a5ed67deb056d143fe115"
-    },
-    {
       "app_id": "builtin-gitea",
       "slug": "gitea",
       "title": "Gitea",
       "icon": "icons/gitea.svg",
       "icon_sha256": "2989da5c9a899815de8987e7c11a808c3c682f91b100a73d9702edc63444d865",
-      "description": "查看自建或云端 Gitea 的仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位",
-      "kind": "gitea",
-      "auth_type": "token",
-      "endpoint_url": "https://gitea.cn/api/v1",
-      "path": "mcp/gitea.json",
-      "sha256": "1fb61148b456ba10aaee79b3116ca77a5f3ec007f7b639882452b33536535e6a"
-    },
-    {
-      "app_id": "builtin-github-mcp",
-      "slug": "github-mcp",
-      "title": "GitHub (MCP)",
-      "icon": "icons/github.svg",
-      "icon_sha256": "43b184a1a649368b3cd6a589cddb89eecd10f5e1dee3881af8c8fe07a1968194",
-      "description": "在代码评审之外，还能改文件、建分支、管 Issue、看 Actions；写操作需你审批",
+      "description": "标准 Gitea MCP：查看自建或云端 Gitea 的仓库、评审 Pull Request、管理 Issue 与分支；高风险写操作需你逐次审批（内网实例可在管理后台改配服务地址）",
       "kind": "mcp_http",
-      "auth_type": "oauth",
-      "endpoint_url": "https://api.githubcopilot.com/mcp/",
-      "path": "mcp/github-mcp.json",
-      "sha256": "7a24b78c530cdcedf6d813d80433f0d9eeb047f8bbfb7a627c1d68f92578c092"
+      "auth_type": "token",
+      "endpoint_url": "https://gitea.cn/mcp",
+      "path": "mcp/gitea.json",
+      "sha256": "4a35895f079d52279205cd31e70ac1facfacbf095c3a1c437491fc41cc9ed620"
     },
     {
       "app_id": "builtin-github",
@@ -267,12 +241,12 @@
       "title": "GitHub",
       "icon": "icons/github.svg",
       "icon_sha256": "43b184a1a649368b3cd6a589cddb89eecd10f5e1dee3881af8c8fe07a1968194",
-      "description": "查看仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位（亦可使用 GitHub 设备码登录）",
-      "kind": "github",
-      "auth_type": "token",
-      "endpoint_url": "https://api.github.com",
+      "description": "官方远程 GitHub MCP：查看仓库、评审 Pull Request、管理 Issue、查看 Actions 与分支；高风险写操作需你逐次审批",
+      "kind": "mcp_http",
+      "auth_type": "oauth",
+      "endpoint_url": "https://api.githubcopilot.com/mcp/",
       "path": "mcp/github.json",
-      "sha256": "5a0a49089b0c7b13a4ce65f4cb4bb18bebbbb2b244d1b0d065b245e01ac32cc5"
+      "sha256": "6f03facd77b1f9e583eb78d1e26c6c7da03ae33cbd60bd5ab14f9df64f32ed37"
     },
     {
       "app_id": "builtin-jira",
@@ -286,6 +260,32 @@
       "endpoint_url": "https://mcp.atlassian.com/v1/mcp",
       "path": "mcp/jira.json",
       "sha256": "929a740b3f6ea6adcefdacf175e1a7eb9e17645e93e04d27b57dc9877819fcec"
+    },
+    {
+      "app_id": "builtin-linear",
+      "slug": "linear",
+      "title": "Linear",
+      "icon": "icons/linear.svg",
+      "icon_sha256": "6ec0da06f9737c14a9c021d24b3e9acb166b57fca9d006876eb199ebf43dcb36",
+      "description": "官方远程 Linear MCP：查询与创建 Issue、项目、周期与评论，支持一键 OAuth 网页授权",
+      "kind": "mcp_http",
+      "auth_type": "oauth",
+      "endpoint_url": "https://mcp.linear.app/mcp",
+      "path": "mcp/linear.json",
+      "sha256": "99e7d6c2d5a103a80f5cc77f3f13e6ee2679aa35bb5441d4aae2a77d2ba5d2af"
+    },
+    {
+      "app_id": "builtin-notion",
+      "slug": "notion",
+      "title": "Notion",
+      "icon": "icons/notion.svg",
+      "icon_sha256": "e6688068c3024c73ca635a2ed04b6ead296c3e1a0e6de493b58a70aab89f9306",
+      "description": "官方远程 Notion MCP：检索知识库、阅读与更新文档和数据库，支持一键 OAuth 网页授权",
+      "kind": "mcp_http",
+      "auth_type": "oauth",
+      "endpoint_url": "https://mcp.notion.com/mcp",
+      "path": "mcp/notion.json",
+      "sha256": "71af6e026ad924de8320cc35da24a16c5684f4734753cab5395c046adb5b6f81"
     },
     {
       "app_id": "builtin-plane",
@@ -340,6 +340,19 @@
       "sha256": "1034084d55a6e7411c8097a31eca4375dbdef9839d25aba78935cdecc642fc3e"
     },
     {
+      "app_id": "builtin-sentry",
+      "slug": "sentry",
+      "title": "Sentry",
+      "icon": "icons/sentry.svg",
+      "icon_sha256": "b723550c7e3fdf562377437a20b67b82b0e7c5467f04cb613898fd6d0bd3422f",
+      "description": "官方远程 Sentry MCP：排查线上异常堆栈、Issue 趋势与发布回归，支持一键 OAuth 网页授权",
+      "kind": "mcp_http",
+      "auth_type": "oauth",
+      "endpoint_url": "https://mcp.sentry.dev/mcp",
+      "path": "mcp/sentry.json",
+      "sha256": "8a6256dca5c369f61506e880fec805d314113c2931fa6c2776e7ee2d802384b3"
+    },
+    {
       "app_id": "builtin-tavily-search",
       "slug": "tavily-search",
       "title": "Tavily 网页搜索",
@@ -356,6 +369,9 @@
   "removed": {
     "bots": [],
     "skills": [],
-    "mcp": []
+    "mcp": [
+      "gitea-mcp",
+      "github-mcp"
+    ]
   }
 }

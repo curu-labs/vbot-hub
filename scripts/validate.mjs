@@ -24,16 +24,21 @@ const CATALOG_PATH = path.join(ROOT, "catalog.json");
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SECRET_RE = /\b(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|PMAK-[A-Za-z0-9-]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,})\b/;
 
-const VALID_MCP_KINDS = new Set(["github", "gitea", "coder", "mcp_http"]);
+const VALID_MCP_KINDS = new Set(["coder", "mcp_http"]);
 const VALID_AUTH_TYPES = new Set(["token", "oauth", "none"]);
 const VALID_SCOPES = new Set(["user", "platform"]);
-const CAPABILITY_RE = /^[a-z0-9]+([_-][a-z0-9]+)*$/;
+const CAPABILITY_RE = /^[a-z0-9]+([_-][a-z0-9]+)*(:[a-z0-9]+([_-][a-z0-9]+)*)?$/;
 const RETIRED_TOOLS = new Set([
   "send_message",
   "handoff",
   "wait_for",
   "no_update",
   "swe_propose_pr",
+  "repo_list",
+  "pr_list",
+  "pr_fetch",
+  "pr_comment",
+  "pr_resolve_thread",
   "EnterWorktree",
   "ExitWorktree",
   "EnterPlanMode",
@@ -43,7 +48,7 @@ const RETIRED_TOOLS = new Set([
   "TaskStop",
   "Agent",
 ]);
-const RETIRED_TEXT_RE = /\b(send_message|handoff|no_update|swe_propose_pr|EnterWorktree|ExitWorktree|EnterPlanMode|ExitPlanMode|TodoWrite|TaskOutput|TaskStop)\b|wait_for\(/;
+const RETIRED_TEXT_RE = /\b(send_message|handoff|no_update|swe_propose_pr|repo_list|pr_list|pr_fetch|pr_comment|pr_resolve_thread|EnterWorktree|ExitWorktree|EnterPlanMode|ExitPlanMode|TodoWrite|TaskOutput|TaskStop)\b|wait_for\(/;
 
 const MAX_SKILL_NAME_BYTES = 64;
 const MAX_SKILL_DESC_BYTES = 1024;
@@ -272,6 +277,9 @@ function validateMcpCatalogEntry(raw, fileLabel) {
     throw new Error(`${fileLabel}: unsupported scope '${app.scope}' (expected 'user' or 'platform')`);
   }
   new URL(app.endpoint_url);
+  if (app.service_url !== undefined) {
+    new URL(app.service_url);
+  }
   if (app.token_create_url !== undefined) {
     new URL(app.token_create_url);
   }

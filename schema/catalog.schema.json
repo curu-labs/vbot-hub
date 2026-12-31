@@ -78,7 +78,7 @@
           "icon": { "type": "string", "pattern": "^icons/[a-z0-9]+(-[a-z0-9]+)*\\.svg$" },
           "icon_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
           "description": { "type": "string", "minLength": 1 },
-          "kind": { "type": "string", "enum": ["github", "gitea", "coder", "mcp_http"] },
+          "kind": { "type": "string", "enum": ["mcp_http", "http_api"] },
           "auth_type": { "type": "string", "enum": ["token", "oauth", "none"] },
           "endpoint_url": { "type": "string", "format": "uri" },
           "path": { "type": "string", "pattern": "^mcp/[a-z0-9]+(-[a-z0-9]+)*\\.json$" },

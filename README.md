@@ -35,9 +35,9 @@
 
 | 配置文件 | 类型 (`kind`) | 鉴权模式 | 说明 |
 | :--- | :---: | :---: | :--- |
-| [`mcp/github.json`](mcp/github.json) | `github` | `token` (+ Device Flow) | GitHub 仓库、PR Diff 拉取与零密钥分支提审 |
-| [`mcp/gitea.json`](mcp/gitea.json) | `gitea` | `token` | Gitea 仓库、行内评审线程收口与受控分支推送 |
-| [`mcp/coder.json`](mcp/coder.json) | `coder` | `token` | 连接个人常驻 K8s Coder 工作区，协同 `vcoder-cloud` 派单编码 |
+| [`mcp/github.json`](mcp/github.json) | `mcp_http` | `token` (+ Device Flow) | GitHub 仓库、PR Diff 拉取与零密钥分支提审 |
+| [`mcp/gitea.json`](mcp/gitea.json) | `mcp_http` | `token` | Gitea 仓库、行内评审线程收口与受控分支推送 |
+| [`mcp/coder.json`](mcp/coder.json) | `http_api` | `token` | 连接个人常驻 K8s Coder 工作区，协同远程任务引擎派单编码 |
 | [`mcp/feishu.json`](mcp/feishu.json) | `mcp_http` | `oauth` | 飞书云文档与知识库 Streamable HTTP MCP |
 | [`mcp/plane.json`](mcp/plane.json) | `mcp_http` | `token` | Plane 项目、工作项与迭代周期 MCP |
 | [`mcp/jira.json`](mcp/jira.json) | `mcp_http` | `token` | Jira 项目与工作项看板 MCP |

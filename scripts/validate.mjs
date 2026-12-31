@@ -24,7 +24,7 @@ const CATALOG_PATH = path.join(ROOT, "catalog.json");
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SECRET_RE = /\b(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|PMAK-[A-Za-z0-9-]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,})\b/;
 
-const VALID_MCP_KINDS = new Set(["coder", "mcp_http"]);
+const VALID_MCP_KINDS = new Set(["http_api", "mcp_http"]);
 const VALID_AUTH_TYPES = new Set(["token", "oauth", "none"]);
 const VALID_SCOPES = new Set(["user", "platform"]);
 const CAPABILITY_RE = /^[a-z0-9]+([_-][a-z0-9]+)*(:[a-z0-9]+([_-][a-z0-9]+)*)?$/;

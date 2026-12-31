@@ -43,7 +43,7 @@
     },
     "kind": {
       "type": "string",
-      "enum": ["github", "gitea", "coder", "mcp_http"]
+      "enum": ["mcp_http", "coder"]
     },
     "auth_type": {
       "type": "string",
@@ -60,6 +60,11 @@
       "format": "uri",
       "minLength": 1
     },
+    "service_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional upstream base URL when the MCP server endpoint differs from the primary service/Git API host (e.g. https://api.github.com for GitHub MCP or the Gitea instance URL when deploying a sidecar gitea-mcp-server)."
+    },
     "probe_path": {
       "type": "string",
       "description": "Optional relative HTTP GET path used to verify non-MCP credentials (e.g. /user or /api/v2/users/me)."
@@ -68,9 +73,9 @@
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$"
+        "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*(:[a-z0-9]+([_-][a-z0-9]+)*)?$"
       },
-      "description": "Declarative capability tags provided by this app (e.g. code_host, workspace_host, web_search)."
+      "description": "Declarative capability tags provided by this app (e.g. code_host, workspace_host, web_search, issue_tracker, knowledge_base, error_tracking)."
     },
     "always_confirm": {
       "type": "array",

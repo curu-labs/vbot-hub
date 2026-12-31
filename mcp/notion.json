@@ -1,0 +1,15 @@
+{
+  "app_id": "builtin-notion",
+  "slug": "notion",
+  "title": "Notion",
+  "icon": "icons/notion.svg",
+  "description": "官方远程 Notion MCP：检索知识库、阅读与更新文档和数据库，支持一键 OAuth 网页授权",
+  "kind": "mcp_http",
+  "auth_type": "oauth",
+  "endpoint_url": "https://mcp.notion.com/mcp",
+  "provides": ["knowledge_base"],
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "token_hint": "点击「一键登录授权」完成 OAuth 授权；写操作默认进入审批卡由你把关",
+  "enabled": true
+}

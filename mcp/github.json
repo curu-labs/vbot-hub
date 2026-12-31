@@ -3,12 +3,13 @@
   "slug": "github",
   "title": "GitHub",
   "icon": "icons/github.svg",
-  "description": "查看仓库与 Pull Request，并提交代码评审意见；适合代码评审类岗位（亦可使用 GitHub 设备码登录）",
-  "kind": "github",
-  "auth_type": "token",
-  "endpoint_url": "https://api.github.com",
-  "probe_path": "/user",
+  "description": "官方远程 GitHub MCP：查看仓库、评审 Pull Request、管理 Issue、查看 Actions 与分支；高风险写操作需你逐次审批",
+  "kind": "mcp_http",
+  "auth_type": "oauth",
+  "endpoint_url": "https://api.githubcopilot.com/mcp/",
+  "service_url": "https://api.github.com",
   "provides": ["code_host"],
+  "always_confirm": ["merge_pull_request", "delete_file", "push_files"],
   "device_flow": {
     "device_code_url": "https://github.com/login/device/code",
     "token_url": "https://github.com/login/oauth/access_token",
@@ -17,6 +18,6 @@
   "token_header": "Authorization",
   "token_prefix": "Bearer ",
   "token_create_url": "https://github.com/settings/tokens/new?scopes=repo,read:org&description=VBot",
-  "token_hint": "点击上方链接生成具备 repo 与 read:org 权限的个人访问令牌粘贴至此（或使用设备码登录）",
+  "token_hint": "支持一键网页授权或设备码登录；如需手动连接，可点击上方链接生成具备 repo 与 read:org 权限的个人访问令牌粘贴至此",
   "enabled": true
 }

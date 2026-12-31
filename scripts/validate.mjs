@@ -47,8 +47,17 @@ const RETIRED_TOOLS = new Set([
   "TaskOutput",
   "TaskStop",
   "Agent",
+  "notify_feishu",
+  "request_feishu_connect",
+  "request_feishu_pair_code",
+  "coder_workspaces_list",
+  "coder_workspace_wake",
+  "vcoder_task_dispatch",
+  "vcoder_task_status",
+  "vcoder_task_steer",
+  "vcoder_task_cancel",
 ]);
-const RETIRED_TEXT_RE = /\b(send_message|handoff|no_update|swe_propose_pr|repo_list|pr_list|pr_fetch|pr_comment|pr_resolve_thread|EnterWorktree|ExitWorktree|EnterPlanMode|ExitPlanMode|TodoWrite|TaskOutput|TaskStop)\b|wait_for\(/;
+const RETIRED_TEXT_RE = /\b(send_message|handoff|no_update|swe_propose_pr|repo_list|pr_list|pr_fetch|pr_comment|pr_resolve_thread|EnterWorktree|ExitWorktree|EnterPlanMode|ExitPlanMode|TodoWrite|TaskOutput|TaskStop|notify_feishu|request_feishu_connect|request_feishu_pair_code|coder_workspaces_list|coder_workspace_wake|vcoder_task_dispatch|vcoder_task_status|vcoder_task_steer|vcoder_task_cancel)\b|wait_for\(/;
 
 const MAX_SKILL_NAME_BYTES = 64;
 const MAX_SKILL_DESC_BYTES = 1024;

@@ -1,0 +1,16 @@
+{
+  "app_id": "builtin-searxng-search",
+  "slug": "searxng-search",
+  "title": "SearXNG 自建搜索",
+  "icon": "icons/search.svg",
+  "description": "面向企业内网与私有化部署的自建联网搜索 MCP（平台共享模式：管理员在后台配置内网 SearXNG MCP 地址即可全员免密钥使用）",
+  "kind": "mcp_http",
+  "auth_type": "none",
+  "scope": "platform",
+  "provides": ["web_search"],
+  "endpoint_url": "http://searxng-mcp/mcp",
+  "token_header": "Authorization",
+  "token_prefix": "Bearer ",
+  "token_hint": "企业管理员在管理后台将服务地址改为集群内可访问的 SearXNG MCP 地址后立即生效",
+  "enabled": true
+}

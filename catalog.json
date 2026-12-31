@@ -194,7 +194,7 @@
       "auth_type": "token",
       "endpoint_url": "https://coder.example.com",
       "path": "mcp/coder.json",
-      "sha256": "5237fa094f09ade1f9473b77b9e9f8eb03b29863e1bbc85c992a0b2087abb5bd"
+      "sha256": "5b7130c035e23cee2919382358dc82decbb663822bfc6a5359bc0c3640c87b95"
     },
     {
       "app_id": "builtin-confluence",
@@ -233,7 +233,7 @@
       "auth_type": "token",
       "endpoint_url": "https://gitea.cn/mcp",
       "path": "mcp/gitea-mcp.json",
-      "sha256": "beac882ddcf3f6ed06e836c5852a6a7c414e3c2392fb7eb6c51187a824b1820a"
+      "sha256": "483af96cfddff78217df836dee24275fb4e01a4a8f9a5ed67deb056d143fe115"
     },
     {
       "app_id": "builtin-gitea",
@@ -246,7 +246,7 @@
       "auth_type": "token",
       "endpoint_url": "https://gitea.cn/api/v1",
       "path": "mcp/gitea.json",
-      "sha256": "fdeacc805d4b629ed73de44f6d022050147569b02877468289d6d4cc04d3ab8f"
+      "sha256": "1fb61148b456ba10aaee79b3116ca77a5f3ec007f7b639882452b33536535e6a"
     },
     {
       "app_id": "builtin-github-mcp",
@@ -259,7 +259,7 @@
       "auth_type": "oauth",
       "endpoint_url": "https://api.githubcopilot.com/mcp/",
       "path": "mcp/github-mcp.json",
-      "sha256": "0b2fe7d3a7c1dfe1a3ca4697ca4b93068538f406842d2445aceea2faf1a635b4"
+      "sha256": "7a24b78c530cdcedf6d813d80433f0d9eeb047f8bbfb7a627c1d68f92578c092"
     },
     {
       "app_id": "builtin-github",
@@ -272,7 +272,7 @@
       "auth_type": "token",
       "endpoint_url": "https://api.github.com",
       "path": "mcp/github.json",
-      "sha256": "eb47f2d5e1fa0bd1f5a1a875359d76dcd89985d83e182234de2f18789f8d39ac"
+      "sha256": "5a0a49089b0c7b13a4ce65f4cb4bb18bebbbb2b244d1b0d065b245e01ac32cc5"
     },
     {
       "app_id": "builtin-jira",
@@ -322,9 +322,35 @@
       "description": "查询与管理 Rancher Kubernetes 集群和工作负载，默认开启审批保护",
       "kind": "mcp_http",
       "auth_type": "token",
-      "endpoint_url": "https://mock.rancher.mcp",
+      "endpoint_url": "https://rancher.example.com/mcp",
       "path": "mcp/rancher.json",
-      "sha256": "63bb4d0da682f9add1499db4eabe96b5d06bab972f4cd1a0e7b027b6d025c5c7"
+      "sha256": "64331ac82832b0a60e3ec931c045aad3bfb39a915df0bb870c5411104156ad74"
+    },
+    {
+      "app_id": "builtin-searxng-search",
+      "slug": "searxng-search",
+      "title": "SearXNG 自建搜索",
+      "icon": "icons/search.svg",
+      "icon_sha256": "dde27731d23371e9ba315b33c41ae691d5f63ccf009ad4103ba611bbf3ba48b4",
+      "description": "面向企业内网与私有化部署的自建联网搜索 MCP（平台共享模式：管理员在后台配置内网 SearXNG MCP 地址即可全员免密钥使用）",
+      "kind": "mcp_http",
+      "auth_type": "none",
+      "endpoint_url": "http://searxng-mcp/mcp",
+      "path": "mcp/searxng-search.json",
+      "sha256": "1034084d55a6e7411c8097a31eca4375dbdef9839d25aba78935cdecc642fc3e"
+    },
+    {
+      "app_id": "builtin-tavily-search",
+      "slug": "tavily-search",
+      "title": "Tavily 网页搜索",
+      "icon": "icons/search.svg",
+      "icon_sha256": "dde27731d23371e9ba315b33c41ae691d5f63ccf009ad4103ba611bbf3ba48b4",
+      "description": "联网检索最新网页、技术文档与新闻摘要（平台共享模式：管理员配置一次 Tavily API Key，全员 AI 同事免配置即可联网搜索）",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "https://mcp.tavily.com/mcp/",
+      "path": "mcp/tavily-search.json",
+      "sha256": "758a55e2c94562f1352805a9d5be7b69ca6f313ad7aac543677ed4f97aeb450a"
     }
   ],
   "removed": {

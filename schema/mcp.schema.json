@@ -49,10 +49,57 @@
       "type": "string",
       "enum": ["token", "oauth", "none"]
     },
+    "scope": {
+      "type": "string",
+      "enum": ["user", "platform"],
+      "default": "user",
+      "description": "Credential/tool ownership scope: 'user' (each user connects their own account) or 'platform' (admin configures one shared endpoint/credential for all employees)."
+    },
     "endpoint_url": {
       "type": "string",
       "format": "uri",
       "minLength": 1
+    },
+    "probe_path": {
+      "type": "string",
+      "description": "Optional relative HTTP GET path used to verify non-MCP credentials (e.g. /user or /api/v2/users/me)."
+    },
+    "provides": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+([_-][a-z0-9]+)*$"
+      },
+      "description": "Declarative capability tags provided by this app (e.g. code_host, workspace_host, web_search)."
+    },
+    "always_confirm": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Optional list of remote MCP tool names that must always require explicit user confirmation (cannot be bypassed by standing allow rules)."
+    },
+    "device_flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device_code_url", "token_url"],
+      "description": "Optional RFC 8628 OAuth 2.0 Device Authorization Grant endpoints.",
+      "properties": {
+        "device_code_url": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1
+        },
+        "token_url": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string"
+        }
+      }
     },
     "token_header": {
       "type": "string"

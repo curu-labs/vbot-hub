@@ -26,6 +26,8 @@ const SECRET_RE = /\b(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-
 
 const VALID_MCP_KINDS = new Set(["github", "gitea", "coder", "mcp_http"]);
 const VALID_AUTH_TYPES = new Set(["token", "oauth", "none"]);
+const VALID_SCOPES = new Set(["user", "platform"]);
+const CAPABILITY_RE = /^[a-z0-9]+([_-][a-z0-9]+)*$/;
 const RETIRED_TOOLS = new Set([
   "send_message",
   "handoff",
@@ -263,12 +265,40 @@ function validateMcpCatalogEntry(raw, fileLabel) {
   if (!VALID_AUTH_TYPES.has(app.auth_type)) {
     throw new Error(`${fileLabel}: unsupported auth_type '${app.auth_type}'`);
   }
-  if (app.oauth_client_secret) {
-    throw new Error(`${fileLabel}: public catalog JSON must never embed 'oauth_client_secret'`);
+  if (app.oauth_client_secret || app.platform_secret) {
+    throw new Error(`${fileLabel}: public catalog JSON must never embed secrets`);
+  }
+  if (app.scope !== undefined && !VALID_SCOPES.has(app.scope)) {
+    throw new Error(`${fileLabel}: unsupported scope '${app.scope}' (expected 'user' or 'platform')`);
   }
   new URL(app.endpoint_url);
   if (app.token_create_url !== undefined) {
     new URL(app.token_create_url);
+  }
+  if (app.probe_path !== undefined) {
+    if (typeof app.probe_path !== "string" || !app.probe_path.startsWith("/") || /\s/.test(app.probe_path)) {
+      throw new Error(`${fileLabel}: 'probe_path' must be a relative path starting with '/'`);
+    }
+  }
+  if (app.provides !== undefined) {
+    if (!Array.isArray(app.provides) || app.provides.some((c) => typeof c !== "string" || !CAPABILITY_RE.test(c))) {
+      throw new Error(`${fileLabel}: 'provides' must be an array of lowercase capability tags`);
+    }
+  }
+  if (app.always_confirm !== undefined) {
+    if (!Array.isArray(app.always_confirm) || app.always_confirm.some((t) => typeof t !== "string" || !t.trim())) {
+      throw new Error(`${fileLabel}: 'always_confirm' must be an array of non-empty tool names`);
+    }
+  }
+  if (app.device_flow !== undefined) {
+    if (!app.device_flow || typeof app.device_flow !== "object" || Array.isArray(app.device_flow)) {
+      throw new Error(`${fileLabel}: 'device_flow' must be an object`);
+    }
+    if (!app.device_flow.device_code_url || !app.device_flow.token_url) {
+      throw new Error(`${fileLabel}: 'device_flow' requires 'device_code_url' and 'token_url'`);
+    }
+    new URL(app.device_flow.device_code_url);
+    new URL(app.device_flow.token_url);
   }
   const iconEntry = {};
   if (app.icon !== undefined) {
